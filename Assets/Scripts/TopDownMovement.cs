@@ -21,6 +21,12 @@ public class TopDownMovement : MonoBehaviour
     {
         Vector2 direction = _input.ReadValue<Vector2>();
 
+        Move(direction);
+        Rotation(direction);
+    }
+
+    private void Move(Vector2 direction)
+    {
         Vector2 targetVelocity = direction * moveSpeed;
 
         float speed = Vector2.Dot(direction, rb.linearVelocity) == 0 
@@ -31,5 +37,15 @@ public class TopDownMovement : MonoBehaviour
             rb.linearVelocity,
             targetVelocity,
             speed * Time.fixedDeltaTime);
+    }
+
+    private void Rotation(Vector2 direction)
+    {
+        if (direction == Vector2.zero)
+            return;
+
+        float angle = Vector2.SignedAngle(-transform.up, direction);
+
+        rb.MoveRotation(rb.rotation + angle);
     }
 }
