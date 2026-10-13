@@ -14,9 +14,10 @@ public class Interactor : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D other)
     {
-        if (other.TryGetComponent(out IInteractable interactable))
-        {
-            interactable.Interact();
-        }
+        if (_input.WasPressedThisFrame())
+            if (other.TryGetComponent(out IInteractable interactable))
+            {
+                interactable.Interact();
+            }
     }
 }
