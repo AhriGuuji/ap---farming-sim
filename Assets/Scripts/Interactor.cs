@@ -18,7 +18,7 @@ public class Interactor : MonoBehaviour
         if (_input.WasPressedThisFrame())
             if (other.TryGetComponent(out IInteractable interactable))
             {
-                interactable.Interact(inventory.GetSelectedItem);
+                interactable.Interact(inventory?.GetSelectedItem);
             }
     }
 }

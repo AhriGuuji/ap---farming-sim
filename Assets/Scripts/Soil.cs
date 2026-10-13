@@ -6,6 +6,8 @@ public class Soil : MonoBehaviour, IInteractable
     [SerializeField] private SpriteRenderer sprite;
     [SerializeField] private Sprite normalSprite, plowedSprite;
     private bool _isPlowed;
+    private bool _isDamp;
+    private bool _isPlanted;
 
     private void Start()
     {
@@ -24,6 +26,8 @@ public class Soil : MonoBehaviour, IInteractable
     public void Dry()
     {
         _isPlowed = false;
+        _isDamp = false;
+        _isPlanted = false;
         sprite.sprite = normalSprite;
     }
 }
