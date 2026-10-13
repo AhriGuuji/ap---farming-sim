@@ -41,7 +41,9 @@ using System.Collections.Generic;
         /// </returns>
         public bool RemoveItem(int itemIndex)
         {
-            return Items.Remove(Items[itemIndex]);
+            Items[itemIndex] = null;
+
+            return true;
         }
 
         /// <summary>
@@ -57,18 +59,22 @@ using System.Collections.Generic;
         {
             for (int i = 0; i < Items.Capacity; i++)
             {
-                if(Items[i].Item == item)
+                if(Items[i]?.Item.FileCode == item.FileCode)
                 {
                     Items[i].IncrementQuantity();
                     return true;
                 }
+            }
 
+            for (int i = 0; i < Items.Capacity; i++)
+            {
                 if(Items[i] == null)
                 {
                     Items[i] = new InventorySlot(item, 1);
                     return true;
                 }
             }
+            
             return false;
         }
     }

@@ -5,6 +5,7 @@ public class Interactor : MonoBehaviour
 {
     [Header("Input System")]
     [SerializeField] private string inputName = "Interact";
+    [SerializeField] private PlayerInventory inventory;
     private InputAction _input;
 
     private void Start()
@@ -17,7 +18,7 @@ public class Interactor : MonoBehaviour
         if (_input.WasPressedThisFrame())
             if (other.TryGetComponent(out IInteractable interactable))
             {
-                interactable.Interact();
+                interactable.Interact(inventory.GetSelectedItem);
             }
     }
 }
