@@ -156,243 +156,265 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Untitled-4cc8_0
+      name: NPC_Sprite_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 127
-        width: 31
-        height: 57
+        y: 128
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c5252629521df2340800000000000000
-      internalID: 4841318083746484828
+      spriteID: a8a595824405aa849b47382f8e4d1f1a
+      internalID: -1226174045
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Untitled-4cc8_1
+      name: NPC_Sprite_1
       rect:
         serializedVersion: 2
-        x: 36
-        y: 127
-        width: 25
-        height: 57
+        x: 32
+        y: 128
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f4de8e81182f56800800000000000000
-      internalID: 605156361233821007
+      spriteID: 032754b51399313468c297b98c49065b
+      internalID: -1399835257
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Untitled-4cc8_2
+      name: NPC_Sprite_2
       rect:
         serializedVersion: 2
         x: 64
-        y: 127
+        y: 128
         width: 32
-        height: 57
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fe0bd0cdcafdb27a0800000000000000
-      internalID: -6400776511857774353
+      spriteID: a67610aa35476db498106346e0081c60
+      internalID: -7245078
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Untitled-4cc8_3
+      name: NPC_Sprite_3
       rect:
         serializedVersion: 2
-        x: 99
-        y: 127
-        width: 25
-        height: 57
+        x: 96
+        y: 128
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8f78d6f2433e61130800000000000000
-      internalID: 3537264370619615224
+      spriteID: aefb4dadcd8bc514a9b4d28e7849a1c1
+      internalID: 288141579
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Untitled-4cc8_4
+      name: NPC_Sprite_4
       rect:
         serializedVersion: 2
-        x: 3
-        y: 63
-        width: 28
-        height: 57
+        x: 0
+        y: 64
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 66d26da7850529460800000000000000
-      internalID: 7246943091340750182
+      spriteID: e2684cff1af0f724abff150fff94fb42
+      internalID: 173154690
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Untitled-4cc8_5
+      name: NPC_Sprite_5
       rect:
         serializedVersion: 2
-        x: 33
-        y: 63
-        width: 28
-        height: 57
+        x: 32
+        y: 64
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 30067747278c5fe60800000000000000
-      internalID: 7995517107371991043
+      spriteID: 813f6692f44b65543bc41b85212e025b
+      internalID: -629051190
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Untitled-4cc8_6
+      name: NPC_Sprite_6
       rect:
         serializedVersion: 2
-        x: 65
-        y: 63
-        width: 28
-        height: 57
+        x: 64
+        y: 64
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9e7241baf9b2c2860800000000000000
-      internalID: 7506422643689793513
+      spriteID: 74a94d1ea8467334fa23eeaaa5526301
+      internalID: 1054628752
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Untitled-4cc8_7
+      name: NPC_Sprite_7
       rect:
         serializedVersion: 2
-        x: 99
-        y: 63
-        width: 28
-        height: 57
+        x: 96
+        y: 64
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 46f5bdc7d180fd070800000000000000
-      internalID: 8133228374796230500
+      spriteID: c91428c9f462d994b808da54069438fd
+      internalID: 2116243644
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Untitled-4cc8_8
+      name: NPC_Sprite_8
       rect:
         serializedVersion: 2
-        x: 2
+        x: 0
         y: 0
-        width: 31
-        height: 56
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 327517b41157ca470800000000000000
-      internalID: 8407223321534486307
+      spriteID: dba301127b7764548952aa9bf23fee13
+      internalID: -1758178343
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Untitled-4cc8_9
+      name: NPC_Sprite_9
       rect:
         serializedVersion: 2
-        x: 35
+        x: 32
         y: 0
-        width: 58
-        height: 56
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 693a53e969d7287f0800000000000000
-      internalID: -611788513516084330
+      spriteID: 84d7162582ed61d46ba9ee8f6b300938
+      internalID: 557464072
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Untitled-4cc8_10
+      name: NPC_Sprite_10
       rect:
         serializedVersion: 2
-        x: 95
+        x: 64
         y: 0
-        width: 31
-        height: 56
+        width: 32
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 73e36c447a6b42060800000000000000
-      internalID: 6927862956332301879
+      spriteID: 17470364b5fb9b84cb4a1df69ab0546c
+      internalID: 486884291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Sprite_11
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 32
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48f3bbb991b71e649b8db70c45a8530e
+      internalID: -728979868
       vertices: []
       indices: 
       edges: []
@@ -401,7 +423,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 4fa06219647d90c41a5a55807d2dc912
     internalID: 0
     vertices: []
     indices: 
@@ -409,19 +431,22 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":32.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Untitled-4cc8_0: 4841318083746484828
-      Untitled-4cc8_1: 605156361233821007
-      Untitled-4cc8_10: 6927862956332301879
-      Untitled-4cc8_2: -6400776511857774353
-      Untitled-4cc8_3: 3537264370619615224
-      Untitled-4cc8_4: 7246943091340750182
-      Untitled-4cc8_5: 7995517107371991043
-      Untitled-4cc8_6: 7506422643689793513
-      Untitled-4cc8_7: 8133228374796230500
-      Untitled-4cc8_8: 8407223321534486307
-      Untitled-4cc8_9: -611788513516084330
+      NPC_Sprite_0: -1226174045
+      NPC_Sprite_1: -1399835257
+      NPC_Sprite_10: 486884291
+      NPC_Sprite_11: -728979868
+      NPC_Sprite_2: -7245078
+      NPC_Sprite_3: 288141579
+      NPC_Sprite_4: 173154690
+      NPC_Sprite_5: -629051190
+      NPC_Sprite_6: 1054628752
+      NPC_Sprite_7: 2116243644
+      NPC_Sprite_8: -1758178343
+      NPC_Sprite_9: 557464072
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
