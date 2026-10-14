@@ -17,7 +17,7 @@ public class Soil : MonoBehaviour, IInteractable
 
     private void Start()
     {
-        Dry();
+        Reset();
     }
 
     public ItemData Interact(Item item = null)
@@ -36,11 +36,11 @@ public class Soil : MonoBehaviour, IInteractable
             OnInteract?.Invoke();
             StartCoroutine(Soiling());
         }
-        if (item.ItemType == ItemType.Plantable && _isPlowed)
+        if (item.ItemType == ItemType.Plantable && _isPlowed && !_isPlanted)
         {
             _isPlanted = true;
             OnInteract?.Invoke();
-            Instantiate(item.Prefab);
+            Instantiate(item.Prefab, transform);
             StartCoroutine(Soiling());
         }
 
@@ -54,12 +54,18 @@ public class Soil : MonoBehaviour, IInteractable
         OnStoppingInteract?.Invoke();
     }
 
-    public void Dry()
+    public void Reset()
     {
         _isPlowed = false;
         _isDamp = false;
         _isPlanted = false;
         sprite.sprite = normalSprite;
+    }
+
+    public void Dry()
+    {
+        _isDamp = false;
+        sprite.sprite = plowedSprite;
     }
 
     public bool IsWet() => _isDamp;

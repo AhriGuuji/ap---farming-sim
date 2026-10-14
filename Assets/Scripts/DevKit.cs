@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
 using System.Collections;
 
 public class DevKit : MonoBehaviour
@@ -7,6 +8,7 @@ public class DevKit : MonoBehaviour
     [Header("Inventory Cheats")]
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private ItemData hoe, watering, seed;
+    [SerializeField] private List<Seed> seeds;
 
     IEnumerator Start()
     {
@@ -32,5 +34,10 @@ public class DevKit : MonoBehaviour
         {
             
         }
+    }
+
+    public void AddSeed(Seed seed)
+    {
+        seeds.Add(seed);
     }
 }
