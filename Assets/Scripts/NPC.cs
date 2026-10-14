@@ -4,8 +4,10 @@ using Yarn.Unity;
 public class NPC : MonoBehaviour, IInteractable
 {
     [SerializeField] private DialogueRunner dialogueRunner;
+    public event Action OnInteract;
+    public event Action OnStoppingInteract;
 
-    public void Interact(Item item)
+    public ItemData Interact(Item item)
     {
         dialogueRunner.StartDialogue("NPC");
     }
