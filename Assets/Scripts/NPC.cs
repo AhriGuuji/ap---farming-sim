@@ -1,5 +1,6 @@
 using UnityEngine;
 using Yarn.Unity;
+using System;
 
 public class NPC : MonoBehaviour, IInteractable
 {
@@ -10,6 +11,7 @@ public class NPC : MonoBehaviour, IInteractable
     public ItemData Interact(Item item)
     {
         dialogueRunner.StartDialogue("NPC");
+        return null;
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
