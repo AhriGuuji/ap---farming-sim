@@ -1,0 +1,21 @@
+﻿title: NPC
+tags: 
+position: -145,-144
+---
+NPC: Hello
+-> Hello, how are you?
+    <<jump Response>>
+-> Goodbye.
+    <<jump Goodbye>>
+===
+
+title: Response
+---
+NPC: I'm fine thank you.
+===
+
+title: Goodbye
+position: -389,56
+---
+NPC: Goodbye.
+===
