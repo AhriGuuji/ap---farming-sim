@@ -4,9 +4,9 @@ using System.Collections;
 
 public class Soil : MonoBehaviour, IInteractable
 {
-    [SerializeField] private ItemData tool;
+    [SerializeField] private ItemData hoeTool, waterTool;
     [SerializeField] private SpriteRenderer sprite;
-    [SerializeField] private Sprite normalSprite, plowedSprite;
+    [SerializeField] private Sprite normalSprite, plowedSprite, dampSprite;
     [SerializeField] private float animationDuration = 0.2f;
     private bool _isPlowed;
     private bool _isDamp;
@@ -20,18 +20,34 @@ public class Soil : MonoBehaviour, IInteractable
         Dry();
     }
 
-    public void Interact(Item item = null)
+    public ItemData Interact(Item item = null)
     {
-        if (item.FileCode == tool.FileCode && !_isPlowed)
+        if (item.FileCode == hoeTool.FileCode && !_isPlowed)
         {
             _isPlowed = true;
             sprite.sprite = plowedSprite;
             OnInteract?.Invoke();
-            StartCoroutine(Plowned());
+            StartCoroutine(Soiling());
         }
+        if (item.FileCode == waterTool.FileCode && _isPlowed && !_isDamp)
+        {
+            _isDamp = true;
+            sprite.sprite = dampSprite;
+            OnInteract?.Invoke();
+            StartCoroutine(Soiling());
+        }
+        if (item.ItemType == ItemType.Plantable && _isPlowed)
+        {
+            _isPlanted = true;
+            OnInteract?.Invoke();
+            Instantiate(item.Prefab);
+            StartCoroutine(Soiling());
+        }
+
+        return null;
     }
 
-    private IEnumerator Plowned()
+    private IEnumerator Soiling()
     {
         yield return new WaitForSeconds(animationDuration);
 
@@ -45,4 +61,6 @@ public class Soil : MonoBehaviour, IInteractable
         _isPlanted = false;
         sprite.sprite = normalSprite;
     }
+
+    public bool IsWet() => _isDamp;
 }
