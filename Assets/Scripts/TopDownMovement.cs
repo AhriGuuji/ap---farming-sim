@@ -11,15 +11,22 @@ public class TopDownMovement : MonoBehaviour
     [SerializeField] private float deacceleration;
     [SerializeField] private Rigidbody2D rb;
     private InputAction _input;
+    private bool _doingTask;
 
     private void Start()
     {
         _input = InputSystem.actions.FindAction(inputName);
+        _doingTask = false;
     }
 
     private void FixedUpdate()
     {
         Vector2 direction = _input.ReadValue<Vector2>();
+
+        Debug.Log("My value is: " + _doingTask);
+
+        if (_doingTask) 
+            direction = Vector2.zero;
 
         Move(direction);
         Rotation(direction);
@@ -47,5 +54,15 @@ public class TopDownMovement : MonoBehaviour
         float angle = Vector2.SignedAngle(-transform.up, direction);
 
         rb.MoveRotation(rb.rotation + angle);
+    }
+
+    public void StartTask()
+    {
+        _doingTask = true;
+    }
+
+    public void QuitTask()
+    {
+        _doingTask = false;
     }
 }

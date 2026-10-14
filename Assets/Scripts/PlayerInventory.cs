@@ -22,10 +22,6 @@ public class PlayerInventory : MonoBehaviour
     private void Start()
     {
         _inventory = new Inventory(inventorySize);
-        for (int i = 0; i < inventorySize; i++)
-                {
-                    Debug.Log ("I have: " + _inventory.Items[i] + " at "+  i);
-                }
 
         _selectedIndex = 0;
 

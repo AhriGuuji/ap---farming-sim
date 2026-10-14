@@ -1,4 +1,9 @@
+using System;
+
 public interface IInteractable
 {
-    public abstract void Interact(Item item = null);
+    public void Interact(Item item = null);
+
+    public event Action OnInteract;
+    public event Action OnStoppingInteract;
 }

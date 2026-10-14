@@ -18,7 +18,7 @@ public class UIInventory : MonoBehaviour
     {
         for (int i = 0; i < slots.Count(); i++)
         {
-            slots[i].sprite = inventory.GetItems[i]?.Item.Sprite;
+            slots[i].sprite = inventory?.GetItems[i]?.Item?.Sprite;
             selectableSlots[i].enabled = false;
         }
 
