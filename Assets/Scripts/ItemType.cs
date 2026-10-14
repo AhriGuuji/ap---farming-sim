@@ -3,5 +3,5 @@
 /// </summary>
 public enum ItemType
 {
-    Container, Tool, Consumable
+    Container, Tool, Consumable, Plantable
 }

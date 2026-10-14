@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Yarn.Unity;
 public class DialogueTrigger : MonoBehaviour
 {
@@ -6,7 +7,8 @@ public class DialogueTrigger : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.E))
+
+        if (Keyboard.current.eKey.wasPressedThisFrame) 
         {
             dialogueRunner.StartDialogue("NPC");
         }

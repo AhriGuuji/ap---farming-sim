@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   Name: Hoe
   FileCode: hoe
-  Sprite: {fileID: 1813684852305000008, guid: 107f61a9026c1af44bd8fdc99a4beaf0, type: 3}
+  Sprite: {fileID: 1898131727845652424, guid: 073100ebb37eb484685f15e7225cef5c, type: 3}
   Type: 1
   Weight: 1
   Value: 1
   MaxWeight: 0
+  Prefab: {fileID: 0}

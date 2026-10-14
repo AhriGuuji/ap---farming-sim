@@ -17,6 +17,7 @@ public abstract class Item
         Weight = itemData.Weight;
         MaxWeight = itemData.MaxWeight;
         Sprite = itemData.Sprite;
+        Prefab = itemData.Prefab;
     }
         
     /// <summary>
@@ -67,4 +68,6 @@ public abstract class Item
     /// </summary>
     /// <returns>Max Weight</returns>
     public float MaxWeight { get; protected set; }
+
+    public GameObject Prefab { get; protected set; }
 }

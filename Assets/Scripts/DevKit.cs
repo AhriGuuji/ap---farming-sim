@@ -6,7 +6,7 @@ public class DevKit : MonoBehaviour
 {
     [Header("Inventory Cheats")]
     [SerializeField] private PlayerInventory inventory;
-    [SerializeField] private ItemData hoe;
+    [SerializeField] private ItemData hoe, watering, seed;
 
     IEnumerator Start()
     {
@@ -24,6 +24,13 @@ public class DevKit : MonoBehaviour
         if (Keyboard.current.iKey.wasPressedThisFrame)
         {
             inventory.AddItem(new FarmingItem(hoe));
+            inventory.AddItem(new FarmingItem(watering));
+            inventory.AddItem(new FarmingItem(seed));
+        }
+
+        if (Keyboard.current.oKey.wasPressedThisFrame)
+        {
+            
         }
     }
 }
