@@ -51,7 +51,7 @@ public class Seed : MonoBehaviour, IInteractable
         if (_isDrop)
         {
             Destroy(gameObject);
-            _thisSoil.Dry();
+            _thisSoil.Reset();
             Debug.Log("Got it");
             return wheat;
         }
