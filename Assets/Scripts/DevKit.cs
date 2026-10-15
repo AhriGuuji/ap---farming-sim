@@ -57,4 +57,9 @@ public class DevKit : MonoBehaviour
     {
         seeds.Add(seed);
     }
+
+    public void RemoveSeed(Seed seed)
+    {
+        seeds.Remove(seed);
+    }
 }

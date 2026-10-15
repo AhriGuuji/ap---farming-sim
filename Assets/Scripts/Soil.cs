@@ -18,7 +18,7 @@ public class Soil : MonoBehaviour, IInteractable
 
     private void Start()
     {
-        Reset();
+        ResetSoil(null);
     }
 
     public ItemData Interact(Item item = null)
@@ -58,8 +58,9 @@ public class Soil : MonoBehaviour, IInteractable
         OnStoppingInteract?.Invoke();
     }
 
-    public void Reset()
+    public void ResetSoil(Seed seed)
     {
+        devOnly.RemoveSeed(seed);
         _isPlowed = false;
         _isDamp = false;
         _isPlanted = false;
