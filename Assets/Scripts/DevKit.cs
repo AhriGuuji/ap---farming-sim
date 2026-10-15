@@ -9,6 +9,8 @@ public class DevKit : MonoBehaviour
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private ItemData hoe, watering, seed;
     [SerializeField] private List<Seed> seeds;
+    [SerializeField] private List<Soil> soils;
+    [SerializeField] private GameObject rain;
 
     IEnumerator Start()
     {
@@ -32,7 +34,22 @@ public class DevKit : MonoBehaviour
 
         if (Keyboard.current.oKey.wasPressedThisFrame)
         {
-            
+            rain.SetActive(false);
+            foreach(Seed seed in seeds)
+                seed.PassDay();
+        }
+
+        if (Keyboard.current.pKey.wasPressedThisFrame)
+        {
+            rain.SetActive(true);
+            foreach(Soil soil in soils)
+                if (soil.IsPlowed())
+                    soil.Wet();
+        }
+
+        if (Keyboard.current.lKey.wasPressedThisFrame)
+        {
+            rain.SetActive(false);
         }
     }
 

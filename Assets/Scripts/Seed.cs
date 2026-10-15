@@ -25,15 +25,19 @@ public class Seed : MonoBehaviour, IInteractable
     public void PassDay()
     {
         bool isDamp = _thisSoil.IsWet();
+        Debug.Log("Day: " + _dayCounter);
 
         if (isDamp)
         {
             if (_dayCounter <= daysToGrow)
             {
-                spriteRenderer.sprite = stages[_dayCounter];
+                spriteRenderer.sprite = stages[Mathf.Clamp(_dayCounter, 0, daysToGrow)];
             }
-            if (_dayCounter == daysToGrow)
+            if (_dayCounter >= daysToGrow)
                 _isCollectable = true;
+
+            _thisSoil.Dry();
+            _dayCounter++;
         }
     }
 
@@ -42,12 +46,21 @@ public class Seed : MonoBehaviour, IInteractable
         if (item.FileCode == tool.FileCode && _isCollectable)
         {
             _isDrop = true;
+            Debug.Log("Dropped");
         }
         if (_isDrop)
         {
+            Destroy(gameObject);
+            _thisSoil.Dry();
+            Debug.Log("Got it");
             return wheat;
         }
 
         return null;
+    }
+
+    public void SetSoil(Soil soil)
+    {
+        _thisSoil = soil;
     }
 }

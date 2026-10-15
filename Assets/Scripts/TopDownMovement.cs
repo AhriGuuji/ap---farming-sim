@@ -10,6 +10,11 @@ public class TopDownMovement : MonoBehaviour
     [SerializeField] private float acceleration;
     [SerializeField] private float deacceleration;
     [SerializeField] private Rigidbody2D rb;
+    [SerializeField] private GameObject interactor;
+    [SerializeField] private Animator _anim;
+    [SerializeField] private string walkXAnim = "Walk";
+    [SerializeField] private string walkYAnim = "Climb";
+    [SerializeField] private string rotAnim = "Rotation";
     private InputAction _input;
     private bool _doingTask;
 
@@ -23,8 +28,6 @@ public class TopDownMovement : MonoBehaviour
     {
         Vector2 direction = _input.ReadValue<Vector2>();
 
-        Debug.Log("My value is: " + _doingTask);
-
         if (_doingTask) 
             direction = Vector2.zero;
 
@@ -36,6 +39,10 @@ public class TopDownMovement : MonoBehaviour
     {
         Vector2 targetVelocity = direction * moveSpeed;
 
+        _anim.SetFloat(walkXAnim, targetVelocity.x);
+        _anim.SetFloat(walkYAnim, targetVelocity.y);
+        rb.linearVelocity = targetVelocity;
+        /*
         float speed = Vector2.Dot(direction, rb.linearVelocity) == 0 
             ? deacceleration 
             : acceleration;
@@ -43,7 +50,7 @@ public class TopDownMovement : MonoBehaviour
         rb.linearVelocity = Vector2.MoveTowards(
             rb.linearVelocity,
             targetVelocity,
-            speed * Time.fixedDeltaTime);
+            speed * Time.fixedDeltaTime);*/
     }
 
     private void Rotation(Vector2 direction)
@@ -52,8 +59,9 @@ public class TopDownMovement : MonoBehaviour
             return;
 
         float angle = Vector2.SignedAngle(-transform.up, direction);
-
-        rb.MoveRotation(rb.rotation + angle);
+        _anim.SetFloat(rotAnim, angle);
+        interactor.transform.rotation = Quaternion.Euler(0f, 0f, angle);
+        //rb.MoveRotation(rb.rotation + angle);
     }
 
     public void StartTask()

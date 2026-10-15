@@ -42,7 +42,8 @@ public class PlayerInventory : MonoBehaviour
 
     public bool AddItem(Item item)
     {  
+        bool passed = _inventory.AddItem(item);
         uIInventory.UpdateUI();
-        return _inventory.AddItem(item);
+        return passed;
     }
 }

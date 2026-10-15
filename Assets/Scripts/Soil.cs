@@ -8,6 +8,7 @@ public class Soil : MonoBehaviour, IInteractable
     [SerializeField] private SpriteRenderer sprite;
     [SerializeField] private Sprite normalSprite, plowedSprite, dampSprite;
     [SerializeField] private float animationDuration = 0.2f;
+    [SerializeField] private DevKit devOnly;
     private bool _isPlowed;
     private bool _isDamp;
     private bool _isPlanted;
@@ -40,7 +41,10 @@ public class Soil : MonoBehaviour, IInteractable
         {
             _isPlanted = true;
             OnInteract?.Invoke();
-            Instantiate(item.Prefab, transform);
+            GameObject go = Instantiate(item.Prefab, transform);
+            Seed seed = go.GetComponent<Seed>();
+            seed.SetSoil(this);
+            devOnly.AddSeed(seed);
             StartCoroutine(Soiling());
         }
 
@@ -68,5 +72,12 @@ public class Soil : MonoBehaviour, IInteractable
         sprite.sprite = plowedSprite;
     }
 
+    public void Wet()
+    {
+        _isDamp = true;
+        sprite.sprite = dampSprite;
+    }
+
+    public bool IsPlowed() => _isPlowed;
     public bool IsWet() => _isDamp;
 }

@@ -7,6 +7,9 @@ public class Interactor : MonoBehaviour
     [SerializeField] private string inputName = "Interact";
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private TopDownMovement movement;
+    [SerializeField] private Animator anim;
+    [SerializeField] private string lavrarAnim = "Lavrar";
+    [SerializeField] private string regarAnim = "Regar";
     private InputAction _input;
 
     private void Start()
@@ -29,9 +32,13 @@ public class Interactor : MonoBehaviour
         if (_input.WasPressedThisFrame())
             if (other.TryGetComponent(out IInteractable interactable))
             {
-                ItemData returning = interactable.Interact(inventory?.GetSelectedItem);
+                Item item = inventory?.GetSelectedItem;
+                ItemData returning = interactable.Interact(item);
                 if (returning != null)
                     inventory.AddItem(new FarmingItem(returning));
+
+                if (item.FileCode == "hoe") anim.SetTrigger(lavrarAnim);
+                if (item.FileCode == "watering") anim.SetTrigger(regarAnim);
             }
     }
 

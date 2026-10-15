@@ -1,6 +1,7 @@
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections;
 
 public class UIInventory : MonoBehaviour
 {
@@ -9,8 +10,9 @@ public class UIInventory : MonoBehaviour
     [SerializeField] private Image[] selectableSlots; 
     [SerializeField] private Sprite selectedSprite;
 
-    private void Start()
+    private IEnumerator Start()
     {
+        yield return new WaitForSeconds(0.1f);
         UpdateUI();
     }
     
@@ -18,7 +20,9 @@ public class UIInventory : MonoBehaviour
     {
         for (int i = 0; i < slots.Count(); i++)
         {
-            slots[i].sprite = inventory.GetItems[i]?.Item.Sprite;
+            Sprite sprite = inventory.GetItems[i]?.Item?.Sprite;
+            if (sprite != null)
+                slots[i].sprite = sprite;
             selectableSlots[i].enabled = false;
         }
 
