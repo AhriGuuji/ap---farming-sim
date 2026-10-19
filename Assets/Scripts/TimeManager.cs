@@ -26,11 +26,14 @@ namespace DPUtils.Systems.DateTime
         public float TimeBetweenTicks = 1;
         private float currentTimeBetweenTicks = 0;
 
+        [Header("Debug Only")]
+        [SerializeField] private DevKit dev;
+
         public static UnityAction<DateTime> OnDateTimeChanged;
 
         private void Awake()
         {
-            DateTime = new DateTime(dateInMonth, season - 1, year, hour, minutes * 10, minutes * 10);
+            DateTime = new DateTime(dateInMonth, season - 1, year, hour, minutes * 10, minutes * 10, dev);
 
             Debug.Log($"Starting Date: {DateTime.NewYearsDay(2)}");
             Debug.Log($"Summer Solstice: {DateTime.SummerSolstice(4)}");
@@ -91,11 +94,15 @@ namespace DPUtils.Systems.DateTime
         public int TotalNumDays => totalNumDays;
         public int TotalNumWeeks => totalNumWeeks;
         public int CurrentWeek => totalNumWeeks % 16 == 0 ? 16 : totalNumWeeks % 16;
+
+        private DevKit dev;
     #endregion
 
         #region Constructors
-    public DateTime(int date, int season, int year, int hour, int minutes, int totalMinutes)
+    public DateTime(int date, int season, int year, int hour, int minutes, int totalMinutes, DevKit dev)
         {
+            this.dev = dev;
+
             this.day = (Days)(date % 7);
             if (day == 0) day = (Days)7;
             this.date = date;
@@ -167,7 +174,7 @@ namespace DPUtils.Systems.DateTime
             }
 
             totalNumDays++;
-
+            dev.PassDay();
         }
 
         private void AdvanceSeason()
@@ -221,19 +228,19 @@ namespace DPUtils.Systems.DateTime
         public DateTime NewYearsDay(int year)
         {
             if (year == 0) year = 1;
-            return new DateTime(1, 0, year, 6, 0, 6*60);
+            return new DateTime(1, 0, year, 6, 0, 6*60, dev);
         }
 
         public DateTime SummerSolstice(int year)
         {
             if (year == 0) year = 1;
-            return new DateTime(28, 1, year, 6, 0, 6*60);
+            return new DateTime(28, 1, year, 6, 0, 6*60, dev);
         }
 
         public DateTime PumpkinHarvest(int year)
         {
             if (year == 0) year = 1;
-            return new DateTime(28, 2, year, 6, 0, 6*60);
+            return new DateTime(28, 2, year, 6, 0, 6*60, dev);
         }
         #endregion
 
@@ -244,7 +251,7 @@ namespace DPUtils.Systems.DateTime
             season = Mathf.Clamp(season, 0, 3);
             if (year == 0) year = 1;
 
-            return new DateTime(1, season, year, 6, 0, 6*60);
+            return new DateTime(1, season, year, 6, 0, 6*60, dev);
         }
         public DateTime StartOfSpring(int year)
         {

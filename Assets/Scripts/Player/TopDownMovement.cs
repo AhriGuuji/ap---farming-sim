@@ -8,8 +8,6 @@ public class TopDownMovement : MonoBehaviour
     
     [Header("Move Settings")]
     [SerializeField] private Vector2 moveSpeed;
-    [SerializeField] private float acceleration;
-    [SerializeField] private float deacceleration;
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private GameObject interactor;
 

@@ -34,9 +34,7 @@ public class DevKit : MonoBehaviour
 
         if (Keyboard.current.oKey.wasPressedThisFrame)
         {
-            rain.SetActive(false);
-            foreach(Seed seed in seeds)
-                seed.PassDay();
+            PassDay();
         }
 
         if (Keyboard.current.pKey.wasPressedThisFrame)
@@ -61,5 +59,12 @@ public class DevKit : MonoBehaviour
     public void RemoveSeed(Seed seed)
     {
         seeds.Remove(seed);
+    }
+
+    public void PassDay()
+    {
+        rain.SetActive(false);
+            foreach(Seed seed in seeds)
+                seed.PassDay();
     }
 }
