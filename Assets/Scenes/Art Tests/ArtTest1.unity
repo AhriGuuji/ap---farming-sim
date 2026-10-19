@@ -2701,7 +2701,7 @@ TilemapRenderer:
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
-  m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
+  m_ChunkCullingBounds: {x: 0, y: 0.25, z: 0}
   m_MaxChunkCount: 16
   m_MaxFrameAge: 16
   m_SortOrder: 0
@@ -2716,6 +2716,16 @@ Tilemap:
   m_GameObject: {fileID: 1733332549}
   m_Enabled: 1
   m_Tiles:
+  - first: {x: -1, y: -3, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 3
+      m_TileSpriteIndex: 3
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 0
   - first: {x: 3, y: -2, z: 0}
     second:
       serializedVersion: 2
@@ -2806,7 +2816,18 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  m_AnimatedTiles: {}
+  m_AnimatedTiles:
+  - first: {x: -1, y: -3, z: 0}
+    second:
+      serializedVersion: 2
+      m_AnimatedSprites:
+      - {fileID: 1261752278048444265, guid: d47b6886f9d760143b25e93640bd4257, type: 3}
+      - {fileID: -752805424167148797, guid: d47b6886f9d760143b25e93640bd4257, type: 3}
+      - {fileID: 4211769307890922820, guid: d47b6886f9d760143b25e93640bd4257, type: 3}
+      - {fileID: 5920700062783788301, guid: d47b6886f9d760143b25e93640bd4257, type: 3}
+      m_AnimationSpeed: 1
+      m_AnimationTimeOffset: 0
+      m_Flags: 0
   m_TileAssetArray:
   - m_RefCount: 3
     m_Data: {fileID: 11400000, guid: 263ef7f625e289c4589e056b70034496, type: 2}
@@ -2814,6 +2835,8 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: 6ab82bc020c1e9743b72eb53010b8119, type: 2}
   - m_RefCount: 3
     m_Data: {fileID: 11400000, guid: d629b780e32b277439e51f200929b19f, type: 2}
+  - m_RefCount: 1
+    m_Data: {fileID: 11400000, guid: 4d053175abac53c46bc724d4bcd948cd, type: 2}
   m_TileSpriteArray:
   - m_RefCount: 3
     m_Data: {fileID: 5742753342842464514, guid: e1217891598451145a892c1725bac7cb, type: 3}
@@ -2821,8 +2844,10 @@ Tilemap:
     m_Data: {fileID: 4711494116844611929, guid: e1217891598451145a892c1725bac7cb, type: 3}
   - m_RefCount: 3
     m_Data: {fileID: -6561146877480792558, guid: e1217891598451145a892c1725bac7cb, type: 3}
+  - m_RefCount: 1
+    m_Data: {fileID: 5920700062783788301, guid: d47b6886f9d760143b25e93640bd4257, type: 3}
   m_TileMatrixArray:
-  - m_RefCount: 9
+  - m_RefCount: 10
     m_Data:
       e00: 1
       e01: 0
@@ -2841,13 +2866,13 @@ Tilemap:
       e32: 0
       e33: 1
   m_TileColorArray:
-  - m_RefCount: 9
+  - m_RefCount: 10
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Origin: {x: 0, y: -2, z: 0}
-  m_Size: {x: 7, y: 3, z: 1}
+  m_Origin: {x: -1, y: -3, z: 0}
+  m_Size: {x: 8, y: 4, z: 1}
   m_TileAnchor: {x: 0.5, y: 0.5, z: 0}
   m_TileOrientation: 0
   m_TileOrientationMatrix:
@@ -3343,7 +3368,7 @@ BoxCollider2D:
   m_Offset: {x: 0, y: -0.13147408}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
+    pivot: {x: 0.5, y: 0}
     oldSize: {x: 1, y: 2}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
