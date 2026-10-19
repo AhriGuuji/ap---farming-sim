@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,22 +7,32 @@ public class PlayerInventory : MonoBehaviour
 {
     [SerializeField] private int inventorySize;
     [SerializeField] private string inputName;
+    
+    [Header("For Test Only")]
     [SerializeField] private UIInventory uIInventory;
+    [SerializeField] private float initialMoney;
     private Inventory _inventory;
     private int _selectedIndex;
     private InputAction _input;
+    private MoneyWallet _wallet;
+
+    public MoneyWallet Wallet  => _wallet;
 
     public Item GetSelectedItem => _inventory.Items[_selectedIndex] == null 
                                     ? null  
                                     : _inventory.Items[_selectedIndex].Item;
 
     public List<InventorySlot> GetItems => _inventory.Items;
+                                    /*.Where(slot => slot.Item != null)
+                                    .Select(slot => slot.Item)
+                                    .ToList();*/
 
     public int SelectedIndex => _selectedIndex;
 
     private void Start()
     {
         _inventory = new Inventory(inventorySize);
+        _wallet = new MoneyWallet(initialMoney);
 
         _selectedIndex = 0;
 

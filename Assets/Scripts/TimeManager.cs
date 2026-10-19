@@ -30,7 +30,7 @@ namespace DPUtils.Systems.DateTime
 
         private void Awake()
         {
-            DateTime = new DateTime(dateInMonth, season - 1, year, hour, minutes * 10);
+            DateTime = new DateTime(dateInMonth, season - 1, year, hour, minutes * 10, minutes * 10);
 
             Debug.Log($"Starting Date: {DateTime.NewYearsDay(2)}");
             Debug.Log($"Summer Solstice: {DateTime.SummerSolstice(4)}");
@@ -50,13 +50,9 @@ namespace DPUtils.Systems.DateTime
 
             if (currentTimeBetweenTicks >= TimeBetweenTicks)
             {
-                currentTimeBetweenTicks = 0;
-                Tick();
+                currentTimeBetweenTicks -= TimeBetweenTicks;
+                AdvanceTime();
             }
-        }
-        void Tick()
-        {
-            AdvanceTime();
         }
         void AdvanceTime()
         {
@@ -76,6 +72,7 @@ namespace DPUtils.Systems.DateTime
 
         private int hour;
         private int minutes;
+        private int totalMinutes;
 
         private Season season;
 
@@ -88,6 +85,7 @@ namespace DPUtils.Systems.DateTime
         public int Date => date;
         public int Hour => hour;
         public int Minutes => minutes;
+        public int TotalMinutes => totalMinutes;
         public Season Seasons => season;
         public int Year => year;
         public int TotalNumDays => totalNumDays;
@@ -96,7 +94,7 @@ namespace DPUtils.Systems.DateTime
     #endregion
 
         #region Constructors
-    public DateTime(int date, int season, int year, int hour, int minutes)
+    public DateTime(int date, int season, int year, int hour, int minutes, int totalMinutes)
         {
             this.day = (Days)(date % 7);
             if (day == 0) day = (Days)7;
@@ -106,6 +104,7 @@ namespace DPUtils.Systems.DateTime
 
             this.hour = hour;
             this.minutes = minutes;
+            this.totalMinutes = totalMinutes;
 
             totalNumDays = date + (28 * (int)this.season) + (112 * (year - 1));
 
@@ -120,11 +119,13 @@ namespace DPUtils.Systems.DateTime
             if (minutes + SecondsToAdvanceBy >= 60)
             {
                 minutes = (minutes + SecondsToAdvanceBy) % 60;
+                totalMinutes += SecondsToAdvanceBy;
                 AdvanceHour();
             }
             else
             {
                 minutes += SecondsToAdvanceBy;
+                totalMinutes += SecondsToAdvanceBy;
             }
         }
 
@@ -133,6 +134,7 @@ namespace DPUtils.Systems.DateTime
             if ((hour + 1) == 24)
             {
                 hour = 0;
+                totalMinutes = 0;
                 AdvanceDay();
             }
             else
@@ -219,19 +221,19 @@ namespace DPUtils.Systems.DateTime
         public DateTime NewYearsDay(int year)
         {
             if (year == 0) year = 1;
-            return new DateTime(1, 0, year, 6, 0);
+            return new DateTime(1, 0, year, 6, 0, 6*60);
         }
 
         public DateTime SummerSolstice(int year)
         {
             if (year == 0) year = 1;
-            return new DateTime(28, 1, year, 6, 0);
+            return new DateTime(28, 1, year, 6, 0, 6*60);
         }
 
         public DateTime PumpkinHarvest(int year)
         {
             if (year == 0) year = 1;
-            return new DateTime(28, 2, year, 6, 0);
+            return new DateTime(28, 2, year, 6, 0, 6*60);
         }
         #endregion
 
@@ -242,7 +244,7 @@ namespace DPUtils.Systems.DateTime
             season = Mathf.Clamp(season, 0, 3);
             if (year == 0) year = 1;
 
-            return new DateTime(1, season, year, 6, 0);
+            return new DateTime(1, season, year, 6, 0, 6*60);
         }
         public DateTime StartOfSpring(int year)
         {

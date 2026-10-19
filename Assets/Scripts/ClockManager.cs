@@ -20,6 +20,8 @@ public class ClockManager : MonoBehaviour
     public float dayIntensity;
     public AnimationCurve dayNightCurve;
 
+    private const float MINUTES_PER_DAY = 1440f;
+
     private void Awake()
     {
         startingRotation = ClockFace.localEulerAngles.z;
@@ -41,8 +43,7 @@ public class ClockManager : MonoBehaviour
         Season.text = dateTime.Seasons.ToString();
         Week.text = $"WK: {dateTime.CurrentWeek.ToString()}";
 
-        float t = (float)dateTime.Hour / 24f;
-        Debug.Log(t);
+        float t = (float)dateTime.TotalMinutes / MINUTES_PER_DAY;
 
         float newRotation = Mathf.Lerp(0, 360, t);
         ClockFace.localEulerAngles = new Vector3(0, 0, newRotation + startingRotation);
