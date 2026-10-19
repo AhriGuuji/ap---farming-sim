@@ -64,4 +64,7 @@ public class Seed : MonoBehaviour, IInteractable
     {
         _thisSoil = soil;
     }
+
+    public void ShowHighlight() {}
+    public void HideHighlight() {}
 }

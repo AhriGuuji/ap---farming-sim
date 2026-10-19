@@ -7,6 +7,7 @@ public class Soil : MonoBehaviour, IInteractable
     [SerializeField] private ItemData hoeTool, waterTool;
     [SerializeField] private SpriteRenderer sprite;
     [SerializeField] private Sprite normalSprite, plowedSprite, dampSprite;
+    [SerializeField] private GameObject highlightedSprite;
     [SerializeField] private float animationDuration = 0.2f;
     [SerializeField] private DevKit devOnly;
     private bool _isPlowed;
@@ -81,4 +82,14 @@ public class Soil : MonoBehaviour, IInteractable
 
     public bool IsPlowed() => _isPlowed;
     public bool IsWet() => _isDamp;
+
+    public void ShowHighlight()
+    {
+        highlightedSprite.SetActive(true);
+    }
+
+    public void HideHighlight()
+    {
+        highlightedSprite.SetActive(false);
+    }
 }

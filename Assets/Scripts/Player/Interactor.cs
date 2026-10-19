@@ -7,9 +7,11 @@ public class Interactor : MonoBehaviour
     [SerializeField] private string inputName = "Interact";
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private TopDownMovement movement;
+    [Header("Animation Settings")]
     [SerializeField] private Animator anim;
     [SerializeField] private string lavrarAnim = "Lavrar";
     [SerializeField] private string regarAnim = "Regar";
+    private Collider2D _lastTarget;
     private InputAction _input;
 
     private void Start()
@@ -22,15 +24,21 @@ public class Interactor : MonoBehaviour
         var interactable = other.GetComponent<IInteractable>();
 
         if (interactable == null || movement == null) return;
+        if (_lastTarget != null) return;
 
+        _lastTarget = other;
+
+        interactable.ShowHighlight();
         interactable.OnInteract += movement.StartTask;
         interactable.OnStoppingInteract += movement.QuitTask;
     }
 
     private void OnTriggerStay2D(Collider2D other)
     {
-        if (_input.WasPressedThisFrame())
-            if (other.TryGetComponent(out IInteractable interactable))
+        other.TryGetComponent(out IInteractable interactable);
+
+        if (_input.WasPressedThisFrame() && other == _lastTarget)
+            if (interactable != null)
             {
                 Item item = inventory?.GetSelectedItem;
                 ItemData returning = interactable.Interact(item);
@@ -40,14 +48,23 @@ public class Interactor : MonoBehaviour
                 if (item.FileCode == "hoe") anim.SetTrigger(lavrarAnim);
                 if (item.FileCode == "watering") anim.SetTrigger(regarAnim);
             }
+
+        if(_lastTarget == null)
+        {
+            _lastTarget = other;
+            interactable.ShowHighlight();
+        }  
     }
 
     private void OnTriggerExit2D(Collider2D other)
     {
         if (other.TryGetComponent(out IInteractable interactable))
         {
+            interactable.HideHighlight();
             interactable.OnInteract -= movement.StartTask;
             interactable.OnStoppingInteract -= movement.QuitTask;
+            if(other == _lastTarget)
+                _lastTarget = null;
         }
     }
 }

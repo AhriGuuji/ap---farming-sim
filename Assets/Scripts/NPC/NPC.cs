@@ -21,4 +21,12 @@ public class NPC : MonoBehaviour, IInteractable
         OnStoppingInteract?.Invoke();
         dialogueRunner.onDialogueComplete.RemoveListener(EndingChat);
     }
+
+    public void ShowHighlight()
+    {
+    }
+
+    public void HideHighlight()
+    {
+    }
 }
