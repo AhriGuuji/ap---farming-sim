@@ -6,36 +6,54 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5f;
+
     private Rigidbody2D rb;
     private Vector2 moveInput;
     private Animator animator;
 
-    // Start is called before the first frame update
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
     }
 
-    // Update is called once per frame
     void Update()
     {
-        rb.velocity = moveInput * moveSpeed;
+        rb.linearVelocity = moveInput * moveSpeed;
     }
 
     public void Move(InputAction.CallbackContext context)
     {
-        animator.SetBool("isWalking", true);
+        moveInput = RemoveDiagonal(context.ReadValue<Vector2>());
 
-        if (context.canceled)
+        if (moveInput != Vector2.zero)
         {
-            animator.SetBool("isWalking", false);
+            animator.SetBool("isWalking", true);
+
+            animator.SetFloat("InputX", moveInput.x);
+            animator.SetFloat("InputY", moveInput.y);
+
             animator.SetFloat("LastInputX", moveInput.x);
             animator.SetFloat("LastInputY", moveInput.y);
         }
+        else
+        {
+            animator.SetBool("isWalking", false);
+        }
+    }
 
-        moveInput = context.ReadValue<Vector2>();
-        animator.SetFloat("InputX", moveInput.x);
-        animator.SetFloat("InputY", moveInput.y);
+    private Vector2 RemoveDiagonal(Vector2 inputVector)
+    {
+        float X = inputVector.x;
+        float Y = inputVector.y;
+
+        if (Mathf.Abs(X) > Mathf.Abs(Y))
+        {
+            return new Vector2(X, 0);
+        }
+        else
+        {
+            return new Vector2(0, Y);
+        }
     }
 }
