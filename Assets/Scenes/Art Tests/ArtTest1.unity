@@ -2902,6 +2902,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Knight_0
       objectReference: {fileID: 0}
+    - target: {fileID: 8292469502209871867, guid: c35b0423e20c4004080e908906112c5b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
