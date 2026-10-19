@@ -310,8 +310,8 @@ TextureImporter:
       name: PlayerSpriteSheet_4
       rect:
         serializedVersion: 2
-        x: 0
-        y: 475
+        x: 256
+        y: 539
         width: 64
         height: 64
       alignment: 0
@@ -332,7 +332,7 @@ TextureImporter:
       name: PlayerSpriteSheet_5
       rect:
         serializedVersion: 2
-        x: 64
+        x: 0
         y: 475
         width: 64
         height: 64
@@ -354,7 +354,7 @@ TextureImporter:
       name: PlayerSpriteSheet_6
       rect:
         serializedVersion: 2
-        x: 128
+        x: 64
         y: 475
         width: 64
         height: 64
@@ -376,7 +376,7 @@ TextureImporter:
       name: PlayerSpriteSheet_7
       rect:
         serializedVersion: 2
-        x: 192
+        x: 128
         y: 475
         width: 64
         height: 64
@@ -398,8 +398,8 @@ TextureImporter:
       name: PlayerSpriteSheet_8
       rect:
         serializedVersion: 2
-        x: 0
-        y: 411
+        x: 192
+        y: 475
         width: 64
         height: 64
       alignment: 0
@@ -420,8 +420,8 @@ TextureImporter:
       name: PlayerSpriteSheet_9
       rect:
         serializedVersion: 2
-        x: 64
-        y: 411
+        x: 256
+        y: 475
         width: 64
         height: 64
       alignment: 0
@@ -442,7 +442,7 @@ TextureImporter:
       name: PlayerSpriteSheet_10
       rect:
         serializedVersion: 2
-        x: 128
+        x: 0
         y: 411
         width: 64
         height: 64
@@ -464,7 +464,7 @@ TextureImporter:
       name: PlayerSpriteSheet_11
       rect:
         serializedVersion: 2
-        x: 192
+        x: 64
         y: 411
         width: 64
         height: 64
@@ -486,8 +486,8 @@ TextureImporter:
       name: PlayerSpriteSheet_12
       rect:
         serializedVersion: 2
-        x: 0
-        y: 347
+        x: 128
+        y: 411
         width: 64
         height: 64
       alignment: 0
@@ -508,8 +508,8 @@ TextureImporter:
       name: PlayerSpriteSheet_13
       rect:
         serializedVersion: 2
-        x: 64
-        y: 347
+        x: 192
+        y: 411
         width: 64
         height: 64
       alignment: 0
@@ -530,8 +530,8 @@ TextureImporter:
       name: PlayerSpriteSheet_14
       rect:
         serializedVersion: 2
-        x: 128
-        y: 347
+        x: 256
+        y: 411
         width: 64
         height: 64
       alignment: 0
@@ -552,7 +552,7 @@ TextureImporter:
       name: PlayerSpriteSheet_15
       rect:
         serializedVersion: 2
-        x: 192
+        x: 0
         y: 347
         width: 64
         height: 64
@@ -574,8 +574,8 @@ TextureImporter:
       name: PlayerSpriteSheet_16
       rect:
         serializedVersion: 2
-        x: 0
-        y: 283
+        x: 64
+        y: 347
         width: 64
         height: 64
       alignment: 0
@@ -596,8 +596,8 @@ TextureImporter:
       name: PlayerSpriteSheet_17
       rect:
         serializedVersion: 2
-        x: 64
-        y: 283
+        x: 128
+        y: 347
         width: 64
         height: 64
       alignment: 0
@@ -618,8 +618,8 @@ TextureImporter:
       name: PlayerSpriteSheet_18
       rect:
         serializedVersion: 2
-        x: 128
-        y: 283
+        x: 192
+        y: 347
         width: 64
         height: 64
       alignment: 0
@@ -640,8 +640,8 @@ TextureImporter:
       name: PlayerSpriteSheet_19
       rect:
         serializedVersion: 2
-        x: 192
-        y: 283
+        x: 256
+        y: 347
         width: 64
         height: 64
       alignment: 0
@@ -663,7 +663,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 219
+        y: 283
         width: 64
         height: 64
       alignment: 0
@@ -685,7 +685,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 219
+        y: 283
         width: 64
         height: 64
       alignment: 0
@@ -707,7 +707,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 128
-        y: 219
+        y: 283
         width: 64
         height: 64
       alignment: 0
@@ -729,7 +729,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 192
-        y: 219
+        y: 283
         width: 64
         height: 64
       alignment: 0
@@ -751,7 +751,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 155
+        y: 219
         width: 64
         height: 64
       alignment: 0
@@ -773,7 +773,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 155
+        y: 219
         width: 64
         height: 64
       alignment: 0
@@ -795,7 +795,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 128
-        y: 155
+        y: 219
         width: 64
         height: 64
       alignment: 0
@@ -817,7 +817,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 192
-        y: 155
+        y: 219
         width: 64
         height: 64
       alignment: 0
@@ -839,7 +839,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 91
+        y: 155
         width: 64
         height: 64
       alignment: 0
@@ -861,7 +861,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 91
+        y: 155
         width: 64
         height: 64
       alignment: 0
@@ -883,7 +883,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 128
-        y: 91
+        y: 155
         width: 64
         height: 64
       alignment: 0
@@ -905,7 +905,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 192
-        y: 91
+        y: 155
         width: 64
         height: 64
       alignment: 0
@@ -918,6 +918,94 @@ TextureImporter:
       bones: []
       spriteID: 90ae094da73e1fec0800000000000000
       internalID: -3534794115817346551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerSpriteSheet_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 91
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea1435a6b539ff0429500107405ec56a
+      internalID: 733493371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerSpriteSheet_33
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 91
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2636e7c2a4a629c4081db1b62593e3a2
+      internalID: -507168798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerSpriteSheet_34
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 91
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dce7b9ec56e81d14eb3a05efe659f789
+      internalID: 280829268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerSpriteSheet_35
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 91
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c88c970851fa5174c8852837784609a2
+      internalID: 854777378
       vertices: []
       indices: 
       edges: []
@@ -964,6 +1052,10 @@ TextureImporter:
       PlayerSpriteSheet_3: 5399228094500936495
       PlayerSpriteSheet_30: -4385414751774694148
       PlayerSpriteSheet_31: -3534794115817346551
+      PlayerSpriteSheet_32: 733493371
+      PlayerSpriteSheet_33: -507168798
+      PlayerSpriteSheet_34: 280829268
+      PlayerSpriteSheet_35: 854777378
       PlayerSpriteSheet_4: -9219114279707902762
       PlayerSpriteSheet_5: 1866080321450298439
       PlayerSpriteSheet_6: -4458058345491200054
