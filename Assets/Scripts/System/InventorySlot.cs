@@ -23,4 +23,10 @@ public class InventorySlot
         
         return false;
     }
+
+    public void Clear()
+    {
+        Item = null;
+        Count = 0;
+    }
 }

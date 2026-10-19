@@ -2,20 +2,38 @@
 tags: 
 position: -145,-144
 ---
-NPC: Hello
--> Hello, how are you?
+NPC: Hey farmer! How are you? <<once>>
+NPC: Is there something that you need?
+<<once>>
+-> Hello, how are you? 
     <<jump Response>>
+-> Buy.
+    <<buy UI>>
+    <<stop>>
+-> Sell.
+    <<sell UI>>
+    <<stop>>
+-> Goodbye.
+    <<jump Goodbye>>
+<<endonce>>
+-> Buy.
+    <<buy UI>>
+    <<stop>>
+-> Sell.
+    <<sell UI>>
+    <<stop>>
 -> Goodbye.
     <<jump Goodbye>>
 ===
 
 title: Response
 ---
-NPC: I'm fine thank you.
+NPC: I'm fine. Thank you for asking!
+    <<jump NPC>>
 ===
 
 title: Goodbye
 position: -389,56
 ---
-NPC: Goodbye.
+NPC: Bye bye ~<3
 ===

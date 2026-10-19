@@ -5,12 +5,15 @@ public class TopDownMovement : MonoBehaviour
 {
     [Header("Input System")]
     [SerializeField] private string inputName;
+    
     [Header("Move Settings")]
     [SerializeField] private Vector2 moveSpeed;
     [SerializeField] private float acceleration;
     [SerializeField] private float deacceleration;
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private GameObject interactor;
+
+    [Header("Animation Settings")]
     [SerializeField] private Animator _anim;
     [SerializeField] private string walkXAnim = "Walk";
     [SerializeField] private string walkYAnim = "Climb";
@@ -42,15 +45,6 @@ public class TopDownMovement : MonoBehaviour
         _anim.SetFloat(walkXAnim, targetVelocity.x);
         _anim.SetFloat(walkYAnim, targetVelocity.y);
         rb.linearVelocity = targetVelocity;
-        /*
-        float speed = Vector2.Dot(direction, rb.linearVelocity) == 0 
-            ? deacceleration 
-            : acceleration;
-
-        rb.linearVelocity = Vector2.MoveTowards(
-            rb.linearVelocity,
-            targetVelocity,
-            speed * Time.fixedDeltaTime);*/
     }
 
     private void Rotation(Vector2 direction)
@@ -61,7 +55,6 @@ public class TopDownMovement : MonoBehaviour
         float angle = Vector2.SignedAngle(-transform.up, direction);
         _anim.SetFloat(rotAnim, angle);
         interactor.transform.rotation = Quaternion.Euler(0f, 0f, angle);
-        //rb.MoveRotation(rb.rotation + angle);
     }
 
     public void StartTask()
