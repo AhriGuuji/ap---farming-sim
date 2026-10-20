@@ -57,4 +57,11 @@ public class PlayerInventory : MonoBehaviour
         uIInventory.UpdateUI();
         return passed;
     }
+
+    public void SelectItem(int index)
+    {
+        _selectedIndex = index;
+        _selectedIndex = Mathf.Clamp(_selectedIndex, 0, inventorySize-1);
+        uIInventory.UpdateUI();
+    }
 }

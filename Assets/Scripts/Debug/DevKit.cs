@@ -67,6 +67,8 @@ public class DevKit : MonoBehaviour
         rain.SetActive(false);
             foreach(Seed seed in seeds)
                 seed.PassDay();
+            foreach(Soil soil in soils)
+                if (soil.IsWet()) soil.Dry();
         //timeManager.GetDateTime.PassDay();
     }
 }

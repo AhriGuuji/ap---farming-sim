@@ -36,4 +36,5 @@ title: Goodbye
 position: -389,56
 ---
 NPC: Bye bye ~<3
+    <<endchat NPC>>
 ===

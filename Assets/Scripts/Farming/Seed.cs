@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -46,14 +47,13 @@ public class Seed : MonoBehaviour, IInteractable
         if (item.FileCode == tool.FileCode && _isCollectable)
         {
             _isDrop = true;
-            Debug.Log("Dropped");
+            spriteRenderer.sprite = stages[stages.Count()-1];
         }
         if (_isDrop)
         {
             _thisSoil.ResetSoil(this);
             Destroy(gameObject);
             _dayCounter = 0;
-            Debug.Log("Got it");
             return wheat;
         }
 

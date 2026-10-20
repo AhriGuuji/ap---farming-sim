@@ -28,4 +28,9 @@ public class UIInventory : MonoBehaviour
 
         selectableSlots[inventory.SelectedIndex].enabled = true;
     }
+
+    public void SelectItem(int index)
+    {
+        inventory.SelectItem(index);
+    }
 }

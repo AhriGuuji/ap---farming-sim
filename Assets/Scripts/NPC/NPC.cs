@@ -12,14 +12,13 @@ public class NPC : MonoBehaviour, IInteractable
     {
         dialogueRunner.StartDialogue("NPC");
         OnInteract?.Invoke();
-        dialogueRunner.onDialogueComplete.AddListener(EndingChat);
         return null;
     }
 
-    private void EndingChat()
+    [YarnCommand("endchat")]
+    public void EndingChat()
     {
         OnStoppingInteract?.Invoke();
-        dialogueRunner.onDialogueComplete.RemoveListener(EndingChat);
     }
 
     public void ShowHighlight()
