@@ -9,8 +9,9 @@ public class Interactor : MonoBehaviour
     [SerializeField] private TopDownMovement movement;
     [Header("Animation Settings")]
     [SerializeField] private Animator anim;
-    [SerializeField] private string lavrarAnim = "Lavrar";
-    [SerializeField] private string regarAnim = "Regar";
+    [SerializeField] private string lavrarAnim = "Hoe";
+    [SerializeField] private string regarAnim = "Watering";
+    [SerializeField] private string cutAnim = "Scythe";
     private Collider2D _lastTarget;
     private InputAction _input;
 
@@ -24,7 +25,7 @@ public class Interactor : MonoBehaviour
         var interactable = other.GetComponent<IInteractable>();
 
         if (interactable == null || movement == null) return;
-        if (_lastTarget != null) return;
+        //if (_lastTarget != null) return;
 
         _lastTarget = other;
 
@@ -37,6 +38,11 @@ public class Interactor : MonoBehaviour
     {
         other.TryGetComponent(out IInteractable interactable);
 
+        if(_lastTarget != other)
+        {
+            interactable.HideHighlight();
+        } 
+
         if (_input.WasPressedThisFrame() && other == _lastTarget)
             if (interactable != null)
             {
@@ -47,13 +53,8 @@ public class Interactor : MonoBehaviour
 
                 if (item.FileCode == "hoe") anim.SetTrigger(lavrarAnim);
                 if (item.FileCode == "watering") anim.SetTrigger(regarAnim);
+                if (item.FileCode == "scythe") anim.SetTrigger(cutAnim);
             }
-
-        if(_lastTarget == null)
-        {
-            _lastTarget = other;
-            interactable.ShowHighlight();
-        }  
     }
 
     private void OnTriggerExit2D(Collider2D other)

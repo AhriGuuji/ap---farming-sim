@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
 using System.Collections;
+using DPUtils.Systems.DateTime;
 
 public class DevKit : MonoBehaviour
 {
@@ -66,5 +67,6 @@ public class DevKit : MonoBehaviour
         rain.SetActive(false);
             foreach(Seed seed in seeds)
                 seed.PassDay();
+        //timeManager.GetDateTime.PassDay();
     }
 }

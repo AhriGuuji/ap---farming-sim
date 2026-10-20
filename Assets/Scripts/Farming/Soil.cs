@@ -86,6 +86,7 @@ public class Soil : MonoBehaviour, IInteractable
     public void ShowHighlight()
     {
         highlightedSprite.SetActive(true);
+        Debug.Log("is light up");
     }
 
     public void HideHighlight()

@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 0af2cced1bce0b246b42edea4596dc02, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a721e404df4d49845809b5c7d742716f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -250,5 +250,5 @@ MonoBehaviour:
   plowedSprite: {fileID: -6418506358187362075, guid: a7abf1becdadeb24aa0772b413cb4a1c, type: 3}
   dampSprite: {fileID: -1116753006941037324, guid: bef8911d83eb74f4c862f450983b521a, type: 3}
   highlightedSprite: {fileID: 485787607359111544}
-  animationDuration: 0.5
+  animationDuration: 1
   devOnly: {fileID: 0}
