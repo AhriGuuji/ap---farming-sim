@@ -246,7 +246,7 @@ MonoBehaviour:
   hoeTool: {fileID: 11400000, guid: 29944b53798ee744d8b9832cbcf2d84c, type: 2}
   waterTool: {fileID: 11400000, guid: 7dba3914f83fc4444b106c24bd46248b, type: 2}
   sprite: {fileID: 8182819819657639289}
-  normalSprite: {fileID: 1415598247, guid: c9f0b71f0731b024cb0b83ae45d0f0f7, type: 3}
+  normalSprite: {fileID: 1730146911, guid: 0664694b0ff8eb64787aa443f4099375, type: 3}
   plowedSprite: {fileID: -6418506358187362075, guid: a7abf1becdadeb24aa0772b413cb4a1c, type: 3}
   dampSprite: {fileID: -1116753006941037324, guid: bef8911d83eb74f4c862f450983b521a, type: 3}
   highlightedSprite: {fileID: 485787607359111544}
