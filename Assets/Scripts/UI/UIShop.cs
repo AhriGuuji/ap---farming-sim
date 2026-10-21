@@ -29,7 +29,7 @@ public class UIShop : MonoBehaviour
             if (item?.Item.ItemType != ItemType.Consumable || item.Item == null) 
                 continue;
             Debug.Log("The name is: " + item?.Item?.Name);
-            GameObject go = Instantiate(item.Item.Prefab, inventoryContent);
+            GameObject go = Instantiate(item.Item.UIPrefab, inventoryContent);
             Button button = go.GetComponent<Button>();
             button.onClick.AddListener(() => SellItem(item,go));
             button.onClick.AddListener(() => inventory.Wallet.Gain(item.Item.Value));
@@ -57,6 +57,14 @@ public class UIShop : MonoBehaviour
         {
             Destroy(obj);
         }       
+    }
+
+    public void BuyItem(ItemData item)
+    {
+        if (inventory.Wallet.Spend(item.ShopValue))
+        {
+            inventory.AddItem(new FarmingItem(item));
+        }
     }
 
     public void UpdateWallet()
