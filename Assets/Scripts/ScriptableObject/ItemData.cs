@@ -8,7 +8,8 @@ public class ItemData : ScriptableObject
     public Sprite Sprite;
     public ItemType Type;
     public float Weight;
-    public float Value;
+    public int Value;
+    public int ShopValue;
     public float MaxWeight;
-    public GameObject Prefab;
+    public GameObject Prefab, UIPrefab;
 }

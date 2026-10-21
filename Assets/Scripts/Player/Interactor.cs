@@ -43,8 +43,9 @@ public class Interactor : MonoBehaviour
             interactable.HideHighlight();
         } 
 
-        if (_input.WasPressedThisFrame() && other == _lastTarget)
-            if (interactable != null)
+        if (_input.WasPressedThisFrame())
+        {
+            if (interactable != null && other == _lastTarget)
             {
                 Item item = inventory?.GetSelectedItem;
                 ItemData returning = interactable.Interact(item);
@@ -55,6 +56,7 @@ public class Interactor : MonoBehaviour
                 if (item.FileCode == "watering") anim.SetTrigger(regarAnim);
                 if (item.FileCode == "scythe") anim.SetTrigger(cutAnim);
             }
+        }
     }
 
     private void OnTriggerExit2D(Collider2D other)

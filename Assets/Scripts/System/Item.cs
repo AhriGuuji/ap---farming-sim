@@ -14,10 +14,12 @@ public abstract class Item
         ItemType = itemData.Type;
         Name = itemData.Name;
         Value = itemData.Value;
+        ShopValue = itemData.ShopValue;
         Weight = itemData.Weight;
         MaxWeight = itemData.MaxWeight;
         Sprite = itemData.Sprite;
         Prefab = itemData.Prefab;
+        UIPrefab = itemData.UIPrefab;
     }
         
     /// <summary>
@@ -61,7 +63,8 @@ public abstract class Item
     /// Get the Item's Value.
     /// </summary>
     /// <returns>Value</returns>
-    public float Value { get; protected set; }
+    public int Value { get; protected set; }
+    public int ShopValue { get; protected set; }
 
     /// <summary>
     /// Get the Max Weight the Container Item can hold.
@@ -70,4 +73,5 @@ public abstract class Item
     public float MaxWeight { get; protected set; }
 
     public GameObject Prefab { get; protected set; }
+    public GameObject UIPrefab { get; protected set; }
 }

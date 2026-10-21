@@ -24,6 +24,9 @@ public class Soil : MonoBehaviour, IInteractable
 
     public ItemData Interact(Item item = null)
     {
+        if (item == null)
+            return null;
+
         if (item.FileCode == hoeTool.FileCode && !_isPlowed)
         {
             _isPlowed = true;
