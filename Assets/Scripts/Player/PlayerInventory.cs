@@ -9,8 +9,9 @@ public class PlayerInventory : MonoBehaviour
     [SerializeField] private string inputName;
     
     [Header("For Test Only")]
-    [SerializeField] private UIInventory uIInventory;
-    [SerializeField] private float initialMoney;
+    [SerializeField] private UIInventory uiInventory;
+    [SerializeField] private UIShop uiShop;
+    [SerializeField] private int initialMoney;
     private Inventory _inventory;
     private int _selectedIndex;
     private InputAction _input;
@@ -33,6 +34,9 @@ public class PlayerInventory : MonoBehaviour
     {
         _inventory = new Inventory(inventorySize);
         _wallet = new MoneyWallet(initialMoney);
+        _wallet.OnMoneyChange += uiInventory.UpdateUI;
+        _wallet.OnMoneyChange += uiShop.UpdateWallet;
+        uiShop.UpdateWallet();
 
         _selectedIndex = 0;
 
@@ -47,14 +51,14 @@ public class PlayerInventory : MonoBehaviour
         {
             _selectedIndex += (int)Mathf.Sign(scrollValue);
             _selectedIndex = Mathf.Clamp(_selectedIndex, 0, inventorySize-1);
-            uIInventory.UpdateUI();
+            uiInventory.UpdateUI();
         }
     }
 
     public bool AddItem(Item item)
     {  
         bool passed = _inventory.AddItem(item);
-        uIInventory.UpdateUI();
+        uiInventory.UpdateUI();
         return passed;
     }
 
@@ -62,6 +66,6 @@ public class PlayerInventory : MonoBehaviour
     {
         _selectedIndex = index;
         _selectedIndex = Mathf.Clamp(_selectedIndex, 0, inventorySize-1);
-        uIInventory.UpdateUI();
+        uiInventory.UpdateUI();
     }
 }

@@ -61,7 +61,7 @@ public abstract class Item
     /// Get the Item's Value.
     /// </summary>
     /// <returns>Value</returns>
-    public float Value { get; protected set; }
+    public int Value { get; protected set; }
 
     /// <summary>
     /// Get the Max Weight the Container Item can hold.

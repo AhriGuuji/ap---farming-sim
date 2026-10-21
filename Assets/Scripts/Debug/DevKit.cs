@@ -8,7 +8,7 @@ public class DevKit : MonoBehaviour
 {
     [Header("Inventory Cheats")]
     [SerializeField] private PlayerInventory inventory;
-    [SerializeField] private ItemData hoe, watering, seed;
+    [SerializeField] private ItemData hoe, watering, seed, wheat;
     [SerializeField] private List<Seed> seeds;
     [SerializeField] private List<Soil> soils;
     [SerializeField] private GameObject rain;
@@ -31,6 +31,11 @@ public class DevKit : MonoBehaviour
             inventory.AddItem(new FarmingItem(hoe));
             inventory.AddItem(new FarmingItem(watering));
             inventory.AddItem(new FarmingItem(seed));
+        }
+
+        if (Keyboard.current.kKey.wasPressedThisFrame)
+        {
+            inventory.AddItem(new FarmingItem(wheat));
         }
 
         if (Keyboard.current.oKey.wasPressedThisFrame)

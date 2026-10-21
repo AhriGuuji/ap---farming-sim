@@ -1,7 +1,9 @@
+using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 
 
-    public class Inventory
+public class Inventory
     {
         /// <summary>
         /// The collection of the items in the inventory.
@@ -59,7 +61,9 @@ using System.Collections.Generic;
         {
             for (int i = 0; i < Items.Capacity; i++)
             {
-                if(Items[i]?.Item.FileCode == item.FileCode)
+                if(Items[i] == null || Items[i].Item == null) continue;
+
+                if(Items[i].Item.FileCode == item.FileCode)
                 {
                     Items[i].IncrementQuantity();
                     return true;
@@ -68,7 +72,7 @@ using System.Collections.Generic;
 
             for (int i = 0; i < Items.Capacity; i++)
             {
-                if(Items[i] == null)
+                if(Items[i] == null || Items[i].Item == null)
                 {
                     Items[i] = new InventorySlot(item, 1);
                     return true;

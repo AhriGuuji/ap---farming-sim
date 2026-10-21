@@ -1,4 +1,6 @@
+using System;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Yarn.Unity;
@@ -8,6 +10,7 @@ public class UIShop : MonoBehaviour
     [SerializeField] private GameObject buyMenu;
     [SerializeField] private GameObject sellMenu;
     [SerializeField] private Transform inventoryContent;
+    [SerializeField] private TextMeshProUGUI[] texts;
     [Header("For Test Only")]
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private DialogueRunner dialogueRunner;
@@ -25,11 +28,11 @@ public class UIShop : MonoBehaviour
         {
             if (item?.Item.ItemType != ItemType.Consumable || item.Item == null) 
                 continue;
-
+            Debug.Log("The name is: " + item?.Item?.Name);
             GameObject go = Instantiate(item.Item.Prefab, inventoryContent);
-            Button button = go.AddComponent<Button>();
-            button.onClick.AddListener(() => inventory.Wallet.Gain(item.Item.Value));
+            Button button = go.GetComponent<Button>();
             button.onClick.AddListener(() => SellItem(item,go));
+            button.onClick.AddListener(() => inventory.Wallet.Gain(item.Item.Value));
         }
         sellMenu.SetActive(true);
     }
@@ -52,8 +55,20 @@ public class UIShop : MonoBehaviour
 
         if (item.Count == 0)
         {
-            item.Clear();
             Destroy(obj);
-        }        
+        }       
+    }
+
+    public void UpdateWallet()
+    {
+        if (texts == null || texts.Count() == 0) return;
+
+        string money = inventory.Wallet.Money.ToString();
+
+        for (int i = 0; i < texts.Count(); i++)
+        {
+            int digitIndex = money.Length - 1 - i;
+            texts[i].text = digitIndex >= 0 ? money[digitIndex].ToString() : "0";
+        }
     }
 }
