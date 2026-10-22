@@ -22,8 +22,9 @@ public class Soil : MonoBehaviour, IInteractable
         ResetSoil(null);
     }
 
-    public ItemData Interact(Item item = null)
+    public ItemData Interact(Item item, out bool success)
     {
+        success = false;
         if (item == null)
             return null;
 
@@ -41,8 +42,9 @@ public class Soil : MonoBehaviour, IInteractable
             OnInteract?.Invoke();
             StartCoroutine(Soiling());
         }
-        if (item.ItemType == ItemType.Plantable && _isPlowed && !_isPlanted)
+        if (item.ItemType.HasFlag(ItemType.Plantable) && _isPlowed && !_isPlanted)
         {
+            success = true;
             _isPlanted = true;
             OnInteract?.Invoke();
             GameObject go = Instantiate(item.Prefab, transform);

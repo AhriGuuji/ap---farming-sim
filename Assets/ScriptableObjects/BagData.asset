@@ -15,7 +15,10 @@ MonoBehaviour:
   Name: Bag
   FileCode: bag
   Sprite: {fileID: 4632598083906848925, guid: b2cc0a519fe358d42aa4713723f43a2d, type: 3}
-  Type: 0
+  Type: 1
   Weight: 0
   Value: 0
+  ShopValue: 0
   MaxWeight: 1000
+  Prefab: {fileID: 0}
+  UIPrefab: {fileID: 0}

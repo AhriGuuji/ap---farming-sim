@@ -42,8 +42,10 @@ public class Seed : MonoBehaviour, IInteractable
         }
     }
 
-    public ItemData Interact(Item item)
+    public ItemData Interact(Item item, out bool success)
     {
+        success = false;
+        
         if (item.FileCode == tool.FileCode && _isCollectable)
         {
             _isDrop = true;

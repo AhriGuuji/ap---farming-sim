@@ -47,14 +47,23 @@ public class Interactor : MonoBehaviour
         {
             if (interactable != null && other == _lastTarget)
             {
-                Item item = inventory?.GetSelectedItem;
-                ItemData returning = interactable.Interact(item);
+                InventorySlot item = inventory?.GetSelectedItem;
+                ItemData returning = interactable.Interact(item?.Item, out bool success);
+                if (item.Item.ItemType.HasFlag(ItemType.Consumable) & success)
+                {
+                    item.DecrementQuantity();
+
+                    if (item.Count <= 0)
+                        item.Clear();
+
+                    inventory.RemoveItem();
+                }
                 if (returning != null)
                     inventory.AddItem(new FarmingItem(returning));
 
-                if (item.FileCode == "hoe") anim.SetTrigger(lavrarAnim);
-                if (item.FileCode == "watering") anim.SetTrigger(regarAnim);
-                if (item.FileCode == "scythe") anim.SetTrigger(cutAnim);
+                if (item.Item.FileCode == "hoe") anim.SetTrigger(lavrarAnim);
+                if (item.Item.FileCode == "watering") anim.SetTrigger(regarAnim);
+                if (item.Item.FileCode == "scythe") anim.SetTrigger(cutAnim);
             }
         }
     }

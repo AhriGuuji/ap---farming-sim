@@ -19,9 +19,9 @@ public class PlayerInventory : MonoBehaviour
 
     public MoneyWallet Wallet  => _wallet;
 
-    public Item GetSelectedItem => _inventory.Items[_selectedIndex] == null 
+    public InventorySlot GetSelectedItem => _inventory.Items[_selectedIndex] == null 
                                     ? null  
-                                    : _inventory.Items[_selectedIndex].Item;
+                                    : _inventory.Items[_selectedIndex];
 
     public List<InventorySlot> GetItems => _inventory.Items;
                                     /*.Where(slot => slot.Item != null)
@@ -66,6 +66,11 @@ public class PlayerInventory : MonoBehaviour
     {
         _selectedIndex = index;
         _selectedIndex = Mathf.Clamp(_selectedIndex, 0, inventorySize-1);
+        uiInventory.UpdateUI();
+    }
+
+    public void RemoveItem()
+    {
         uiInventory.UpdateUI();
     }
 }

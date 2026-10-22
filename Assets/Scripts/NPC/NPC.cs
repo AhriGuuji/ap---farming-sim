@@ -8,8 +8,9 @@ public class NPC : MonoBehaviour, IInteractable
     public event Action OnInteract;
     public event Action OnStoppingInteract;
 
-    public ItemData Interact(Item item)
+    public ItemData Interact(Item item, out bool success)
     {
+        success = false;
         dialogueRunner.StartDialogue("NPC");
         OnInteract?.Invoke();
         return null;

@@ -15,7 +15,10 @@ MonoBehaviour:
   Name: Watering
   FileCode: watering
   Sprite: {fileID: 6355898937841030313, guid: 073100ebb37eb484685f15e7225cef5c, type: 3}
-  Type: 1
+  Type: 2
   Weight: 1
   Value: 0
+  ShopValue: 0
   MaxWeight: 0
+  Prefab: {fileID: 0}
+  UIPrefab: {fileID: 0}

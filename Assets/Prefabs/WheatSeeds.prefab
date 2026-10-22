@@ -107,7 +107,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   wheat: {fileID: 11400000, guid: 9c073bb51ef438945a815d7220bd935d, type: 2}
   daysToGrow: 2
-  tool: {fileID: 11400000, guid: 29944b53798ee744d8b9832cbcf2d84c, type: 2}
+  tool: {fileID: 11400000, guid: c87a819b5349b38439397cacb25411c5, type: 2}
   stages:
   - {fileID: 5742753342842464514, guid: e1217891598451145a892c1725bac7cb, type: 3}
   - {fileID: 4711494116844611929, guid: e1217891598451145a892c1725bac7cb, type: 3}

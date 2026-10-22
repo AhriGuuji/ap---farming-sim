@@ -15,10 +15,10 @@ MonoBehaviour:
   Name: Seed
   FileCode: seed
   Sprite: {fileID: -7739513589096044016, guid: 073100ebb37eb484685f15e7225cef5c, type: 3}
-  Type: 3
+  Type: 12
   Weight: 1
-  Value: 0
+  Value: 10
   ShopValue: 50
   MaxWeight: 0
   Prefab: {fileID: 1837291584990459131, guid: 66835f0bec1ec7f4096cbe173f952110, type: 3}
-  UIPrefab: {fileID: 0}
+  UIPrefab: {fileID: 5654880105750041172, guid: 00b4d5125c6bfd846a4e9356e644212c, type: 3}

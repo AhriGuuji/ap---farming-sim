@@ -26,9 +26,9 @@ public class UIShop : MonoBehaviour
     {
         foreach (InventorySlot item in inventory.GetItems)
         {
-            if (item?.Item.ItemType != ItemType.Consumable || item.Item == null) 
+            if (item == null || item.Item == null || !item.Item.ItemType.HasFlag(ItemType.Consumable)) 
                 continue;
-            Debug.Log("The name is: " + item?.Item?.Name);
+
             GameObject go = Instantiate(item.Item.UIPrefab, inventoryContent);
             Button button = go.GetComponent<Button>();
             button.onClick.AddListener(() => SellItem(item,go));
@@ -64,6 +64,14 @@ public class UIShop : MonoBehaviour
         if (inventory.Wallet.Spend(item.ShopValue))
         {
             inventory.AddItem(new FarmingItem(item));
+        }
+    }
+
+    public void BuyCraft(GameObject gameObject)
+    {
+        if (inventory.Wallet.Spend(1000))
+        {
+            gameObject.SetActive(true);
         }
     }
 
