@@ -21,7 +21,11 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: 6888708756529517008, guid: 5def6948ef328a84a99c23d159a9ead2, type: 3}
+      value: {fileID: -5095237916439320081, guid: a66099c42f2b9b2469d2fc82ad6722de, type: 3}
+    - time: 0.5833333
+      value: {fileID: 1719541849811178093, guid: a66099c42f2b9b2469d2fc82ad6722de, type: 3}
+    - time: 1.0833334
+      value: {fileID: -5095237916439320081, guid: a66099c42f2b9b2469d2fc82ad6722de, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -44,13 +48,15 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: 6888708756529517008, guid: 5def6948ef328a84a99c23d159a9ead2, type: 3}
+    - {fileID: -5095237916439320081, guid: a66099c42f2b9b2469d2fc82ad6722de, type: 3}
+    - {fileID: 1719541849811178093, guid: a66099c42f2b9b2469d2fc82ad6722de, type: 3}
+    - {fileID: -5095237916439320081, guid: a66099c42f2b9b2469d2fc82ad6722de, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.016666668
+    m_StopTime: 1.1
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
