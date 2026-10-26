@@ -17,7 +17,7 @@ MonoBehaviour:
   Sprite: {fileID: 301864095666260046, guid: e75c370adcdc9d545948284ff15e9ada, type: 3}
   Type: 4
   Weight: 0
-  Value: 15
+  Value: 200
   ShopValue: 0
   MaxWeight: 0
   Prefab: {fileID: 0}

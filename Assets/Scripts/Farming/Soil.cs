@@ -1,13 +1,11 @@
 using UnityEngine;
 using System;
 using System.Collections;
+using UnityEngine.Tilemaps;
 
-public class Soil : MonoBehaviour, IInteractable
+public class Soil : IInteractable
 {
     [SerializeField] private ItemData hoeTool, waterTool;
-    [SerializeField] private SpriteRenderer sprite;
-    [SerializeField] private Sprite normalSprite, plowedSprite, dampSprite;
-    [SerializeField] private GameObject highlightedSprite;
     [SerializeField] private float animationDuration = 0.2f;
     [SerializeField] private DevKit devOnly;
     private bool _isPlowed;
@@ -17,6 +15,13 @@ public class Soil : MonoBehaviour, IInteractable
     public event Action OnInteract;
     public event Action OnStoppingInteract;
 
+    public Soil (ItemData hoeTool, ItemData waterTool, DevKit devOnly)
+    {
+        this.hoeTool = hoeTool;
+        this.waterTool = waterTool;
+        this.devOnly = devOnly;
+    }
+
     private void Start()
     {
         ResetSoil(null);
@@ -25,43 +30,33 @@ public class Soil : MonoBehaviour, IInteractable
     public ItemData Interact(Item item, out bool success)
     {
         success = false;
+
         if (item == null)
             return null;
 
         if (item.FileCode == hoeTool.FileCode && !_isPlowed)
         {
             _isPlowed = true;
-            sprite.sprite = plowedSprite;
             OnInteract?.Invoke();
-            StartCoroutine(Soiling());
         }
         if (item.FileCode == waterTool.FileCode && _isPlowed && !_isDamp)
         {
             _isDamp = true;
-            sprite.sprite = dampSprite;
             OnInteract?.Invoke();
-            StartCoroutine(Soiling());
         }
-        if (item.ItemType.HasFlag(ItemType.Plantable) && _isPlowed && !_isPlanted)
+        if (item.FileCode.Contains("seed") && _isPlowed)
         {
-            success = true;
             _isPlanted = true;
+            success = true;
             OnInteract?.Invoke();
-            GameObject go = Instantiate(item.Prefab, transform);
-            Seed seed = go.GetComponent<Seed>();
-            seed.SetSoil(this);
-            devOnly.AddSeed(seed);
-            StartCoroutine(Soiling());
         }
 
         return null;
     }
 
-    private IEnumerator Soiling()
+    public ItemData Interact(Item item)
     {
-        yield return new WaitForSeconds(animationDuration);
-
-        OnStoppingInteract?.Invoke();
+        throw new NotImplementedException();
     }
 
     public void ResetSoil(Seed seed)
@@ -70,32 +65,19 @@ public class Soil : MonoBehaviour, IInteractable
         _isPlowed = false;
         _isDamp = false;
         _isPlanted = false;
-        sprite.sprite = normalSprite;
     }
 
     public void Dry()
     {
         _isDamp = false;
-        sprite.sprite = plowedSprite;
     }
 
     public void Wet()
     {
         _isDamp = true;
-        sprite.sprite = dampSprite;
     }
 
-    public bool IsPlowed() => _isPlowed;
-    public bool IsWet() => _isDamp;
-
-    public void ShowHighlight()
-    {
-        highlightedSprite.SetActive(true);
-        Debug.Log("is light up");
-    }
-
-    public void HideHighlight()
-    {
-        highlightedSprite.SetActive(false);
-    }
+    public bool IsPlowed => _isPlowed;
+    public bool IsWet => _isDamp;
+    public bool IsPlanted => _isPlanted;
 }
