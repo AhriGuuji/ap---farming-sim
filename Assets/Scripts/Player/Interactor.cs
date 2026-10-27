@@ -19,7 +19,9 @@ public class Interactor : MonoBehaviour
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private TopDownMovement movement;
     [Header("Tools")]
-    [SerializeField] private ItemData hoe, watercan, scythe;
+    [SerializeField] private ItemData hoe;
+    [SerializeField] private ItemData watercan;
+    [SerializeField] private ItemData scythe;
     [Header("Animation Settings")]
     [SerializeField] private Animator anim;
     [SerializeField] private float animationDuration = 0.2f;

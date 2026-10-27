@@ -21,6 +21,9 @@ public class DevKit : MonoBehaviour
     {
         yield return new WaitForSeconds(0.1f);
 
+        inventory.AddItem(new FarmingItem(hoe));
+            inventory.AddItem(new FarmingItem(scythe));
+            inventory.AddItem(new FarmingItem(watering));
     }
 
     private void Update()
@@ -32,9 +35,6 @@ public class DevKit : MonoBehaviour
 
         if (Keyboard.current.iKey.wasPressedThisFrame)
         {
-            inventory.AddItem(new FarmingItem(hoe));
-            inventory.AddItem(new FarmingItem(scythe));
-            inventory.AddItem(new FarmingItem(watering));
             inventory.AddItem(new FarmingItem(seed));
         }
 
