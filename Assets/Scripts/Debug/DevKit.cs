@@ -63,9 +63,10 @@ public class DevKit : MonoBehaviour
             rain.SetActive(false);
         }
 
-        if(timeManager.GetDateTime.Hour == 2)
+        if(timeManager.GetDateTime.HasDayChanged)
         {
             PassDay();
+            timeManager.DayAlreadyChanged();
         }
     }
 

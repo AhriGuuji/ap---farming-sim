@@ -55,8 +55,8 @@ public class UIShop : MonoBehaviour
         foreach(GameObject go in _itemsToSell)
         {
             Destroy(go);
-            _itemsToSell.Clear();
         }
+        _itemsToSell.Clear();
         dialogueRunner.StartDialogue("NPC");
     }
 
