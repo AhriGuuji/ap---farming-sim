@@ -69,11 +69,9 @@ public class Interactor : MonoBehaviour
 
     private bool GameObjectBasedInteraction()
     {
-        IInteractable interactable = Physics2D
-                                            .OverlapCircle(interactionPoint.position, interactionRange, interactionLayer)
-                                            .GetComponent<IInteractable>();
-
-        if (interactable != null)
+        Collider2D hit = Physics2D.OverlapCircle(interactionPoint.position, interactionRange, interactionLayer);
+        
+        if (hit != null && hit.TryGetComponent(out IInteractable interactable))
         {
             interactable.OnInteract += movement.StartTask;
             interactable.OnStoppingInteract += movement.QuitTask;
