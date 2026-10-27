@@ -165,12 +165,8 @@ namespace DPUtils.Systems.DateTime
                 day = (Days)1;
                 totalNumWeeks++;
             }
-            else
-            {
-                date++;
-            }
 
-            //date++;
+            date++;
 
             if (date % 29 == 0)
             {
