@@ -304,7 +304,7 @@ namespace DPUtils.Systems.DateTime
                 adjustedHour = hour;
             }
 
-            string AmPm = hour <= 12 ? "AM" : "PM";
+            string AmPm = hour == 0 || hour < 12 ? "AM" : "PM";
 
             return $"{adjustedHour.ToString("D2")}:{minutes.ToString("D2")} {AmPm}";
 
