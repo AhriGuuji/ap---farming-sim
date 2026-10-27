@@ -962,7 +962,7 @@ MonoBehaviour:
   dateInMonth: 1
   season: 1
   year: 1
-  hour: 0
+  hour: 12
   minutes: 0
   TickMinutesIncrease: 10
   TimeBetweenTicks: 1
@@ -1155,13 +1155,13 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 256703758}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.4879, y: 1.4879, z: 1.4879}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 162586862}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -856, y: 436}
@@ -10911,7 +10911,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DevKit
   inventory: {fileID: 1623525550}
   interactor: {fileID: 829631101}
-  groundTilemap: {fileID: 0}
+  groundTilemap: {fileID: 1892365282}
   dirt: {fileID: 11400000, guid: 8367e5040f1a1c34482f0a11c75b4775, type: 2}
   plowed: {fileID: 11400000, guid: f0513ac77b7a8304c9b9a66c08137c95, type: 2}
   hoe: {fileID: 11400000, guid: 29944b53798ee744d8b9832cbcf2d84c, type: 2}
@@ -10921,6 +10921,7 @@ MonoBehaviour:
   wheat: {fileID: 11400000, guid: 9c073bb51ef438945a815d7220bd935d, type: 2}
   seeds: []
   rain: {fileID: 1185970014}
+  timeManager: {fileID: 162586863}
 --- !u!1 &1331451249
 GameObject:
   m_ObjectHideFlags: 0

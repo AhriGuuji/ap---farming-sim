@@ -3,7 +3,6 @@ using UnityEngine.UI;
 using TMPro;
 using DPUtils.Systems.DateTime;
 using UnityEngine.Rendering.Universal;
-using System.Runtime.CompilerServices;
 
 public class ClockManager : MonoBehaviour
 {
@@ -43,7 +42,7 @@ public class ClockManager : MonoBehaviour
         Season.text = dateTime.Seasons.ToString();
         ///Week.text = $"WK: {dateTime.CurrentWeek.ToString()}";
 
-        float t = (float)dateTime.TotalMinutes / MINUTES_PER_DAY;
+        float t = (dateTime.Hour * 60 + dateTime.Minutes) / MINUTES_PER_DAY;
 
         float newRotation = Mathf.Lerp(0, 360, t);
         ClockFace.localEulerAngles = new Vector3(0, 0, newRotation + startingRotation);

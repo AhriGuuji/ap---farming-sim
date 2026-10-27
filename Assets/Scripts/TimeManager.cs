@@ -34,7 +34,7 @@ namespace DPUtils.Systems.DateTime
 
         private void Awake()
         {
-            DateTime = new DateTime(dateInMonth, season - 1, year, hour, minutes * 10, minutes * 10);
+            DateTime = new DateTime(dateInMonth, season - 1, year, hour, minutes * 10, hour * 60 + minutes * 10);
         }
 
         private void Start()
@@ -56,6 +56,12 @@ namespace DPUtils.Systems.DateTime
         {
             DateTime.AdvanceMinutes(TickMinutesIncrease);
 
+            OnDateTimeChanged?.Invoke(DateTime);
+        }
+
+        public void SkipDay()
+        {
+            DateTime.SkipDay();
             OnDateTimeChanged?.Invoke(DateTime);
         }
     }
@@ -112,6 +118,13 @@ namespace DPUtils.Systems.DateTime
         #endregion
 
         #region Time Advancement
+        public void SkipDay()
+        {
+            minutes = 0;
+            totalMinutes = 0;
+            hour = 6;
+            AdvanceDay();
+        }
 
         public void AdvanceMinutes(int SecondsToAdvanceBy)
         {
@@ -157,7 +170,7 @@ namespace DPUtils.Systems.DateTime
                 date++;
             }
 
-            date++;
+            //date++;
 
             if (date % 29 == 0)
             {
@@ -291,7 +304,7 @@ namespace DPUtils.Systems.DateTime
                 adjustedHour = hour;
             }
 
-            string AmPm = hour == 0 || hour < 12 ? "AM" : "PM";
+            string AmPm = hour <= 12 ? "AM" : "PM";
 
             return $"{adjustedHour.ToString("D2")}:{minutes.ToString("D2")} {AmPm}";
 

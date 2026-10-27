@@ -16,6 +16,7 @@ public class DevKit : MonoBehaviour
     [SerializeField] private List<Seed> seeds;
     [SerializeField] private List<Soil> soils;
     [SerializeField] private GameObject rain;
+    [SerializeField] private TimeManager timeManager;
 
     IEnumerator Start()
     {
@@ -46,6 +47,7 @@ public class DevKit : MonoBehaviour
         if (Keyboard.current.oKey.wasPressedThisFrame)
         {
             PassDay();
+            timeManager.SkipDay();
         }
 
         if (Keyboard.current.pKey.wasPressedThisFrame)
@@ -59,6 +61,11 @@ public class DevKit : MonoBehaviour
         if (Keyboard.current.lKey.wasPressedThisFrame)
         {
             rain.SetActive(false);
+        }
+
+        if(timeManager.GetDateTime.Hour == 2)
+        {
+            PassDay();
         }
     }
 
@@ -93,6 +100,5 @@ public class DevKit : MonoBehaviour
                 }
             }
         }
-        //timeManager.GetDateTime.PassDay();
     }
 }
