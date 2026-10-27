@@ -10,11 +10,6 @@ public class Mill : MonoBehaviour, IInteractable
     public event Action OnInteract;
     public event Action OnStoppingInteract;
 
-    public void HideHighlight()
-    {
-        highlight.SetActive(false);
-    }
-
     public ItemData Interact(Item item, out bool success)
     {
         if (item?.FileCode == wheat.FileCode)
@@ -29,15 +24,15 @@ public class Mill : MonoBehaviour, IInteractable
         return null;
     }
 
+    public ItemData Interact(Item item)
+    {
+        throw new NotImplementedException();
+    }
+
     private IEnumerator Crafting()
     {
         yield return new WaitForSeconds(animationDuration);
 
         OnStoppingInteract?.Invoke();
-    }
-
-    public void ShowHighlight()
-    {
-        highlight.SetActive(true);
     }
 }

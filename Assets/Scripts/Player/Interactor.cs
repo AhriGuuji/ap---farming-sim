@@ -1,8 +1,159 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Tilemaps;
+using System.Collections.Generic;
+using System.Collections;
+using Unity.Mathematics;
 
 public class Interactor : MonoBehaviour
 {
+    [Header("TileMap Settings")]
+    [SerializeField] private Tilemap tilemap;
+    [SerializeField] private Tilemap interactiveMap;
+    [SerializeField] private Tile soil;
+    [SerializeField] private Tile plowed;
+    [SerializeField] private Tile wattered;
+    [SerializeField] private Tile highlight;
+    [Header("Input System")]
+    [SerializeField] private string inputName = "Interact";
+    [SerializeField] private PlayerInventory inventory;
+    [SerializeField] private TopDownMovement movement;
+    [Header("Tools")]
+    [SerializeField] private ItemData hoe;
+    [SerializeField] private ItemData watercan;
+    [SerializeField] private ItemData scythe;
+    [Header("Animation Settings")]
+    [SerializeField] private Animator anim;
+    [SerializeField] private float animationDuration = 0.2f;
+    [SerializeField] private string lavrarAnim = "Hoe";
+    [SerializeField] private string regarAnim = "Watering";
+    [SerializeField] private string cutAnim = "Scythe";
+    [Header("Debug Only")]
+    [SerializeField] private DevKit dev;
+    private Collider2D _lastTarget;
+    private InputAction _input;
+    private Vector3Int lastInteractiveCell;
+
+    private Dictionary<Vector3Int, IInteractable> interactables = new();
+    public Dictionary<Vector3Int, IInteractable> Interactables => interactables;
+
+    public void Register(Vector3Int cell, IInteractable target) => interactables[cell] = target;
+    public void Unregister(Vector3Int cell) => interactables.Remove(cell);
+
+    private void Start()
+    {
+        _input = InputSystem.actions.FindAction(inputName);
+    }
+
+    private void Update()
+    {
+        Vector3Int targetCell = GetFacingCell(transform.position);
+        if (targetCell != lastInteractiveCell)
+            interactiveMap.SetTile(lastInteractiveCell, null);
+
+        interactiveMap.SetTile(targetCell, highlight);
+
+        lastInteractiveCell = targetCell;
+
+        if (_input.WasPressedThisFrame())
+        {
+            TileBasedInteraction(targetCell);
+        }
+    }
+
+    private void TileBasedInteraction(Vector3Int targetCell)
+    {
+        if (!interactables.ContainsKey(targetCell))
+            {
+                if (soil == tilemap.GetTile(targetCell))
+                {
+                    Register(targetCell, new Soil(hoe, watercan, dev));
+                }
+            }
+            
+            IInteractable interactable = interactables[targetCell];
+            bool didIt = false;
+
+            InventorySlot item = inventory?.GetSelectedItem;
+            ItemData returning = interactable.Interact(item?.Item, out didIt);
+
+            if (interactable is Soil)
+            {
+                if ((interactable as Soil).IsPlowed & !(interactable as Soil).IsWet)
+                {
+                    tilemap.SetTile(targetCell, plowed);
+                }
+                else if ((interactable as Soil).IsWet)
+                {
+                    tilemap.SetTile(targetCell, wattered);
+                }
+
+                if ((interactable as Soil).IsPlowed & (interactable as Soil).IsPlanted & didIt)
+                {
+                    GameObject go = Instantiate(item.Item.Prefab, tilemap.GetCellCenterWorld(targetCell), quaternion.identity);
+                    Seed seed = go.GetComponent<Seed>();
+                    dev.AddSeed(seed);
+                    seed.SetSoil(interactable as Soil);
+                }
+            }
+            
+            PlayAnimationWithTool(item?.Item?.FileCode);
+
+            if (item.Item != null)
+                if (item.Item.ItemType.HasFlag(ItemType.Consumable) & didIt)
+                    {
+                        item.DecrementQuantity();
+
+                        if (item.Count <= 0)
+                            item.Clear();
+
+                        inventory.RemoveItem();
+                    }
+            if (returning != null)
+                inventory.AddItem(new FarmingItem(returning));
+    }
+
+    private void PlayAnimationWithTool(string toolFileCode)
+    {
+        if (toolFileCode == null)
+            return; 
+        
+        switch (toolFileCode)
+        {
+            case "hoe": 
+                anim.SetTrigger(lavrarAnim);
+                break;
+            case "watering": 
+                anim.SetTrigger(regarAnim);
+                break;
+            case "scythe": 
+                anim.SetTrigger(cutAnim);
+                break;
+            default:
+                break;
+        }
+
+        StartCoroutine(WaitAnimation());
+    }
+
+    private IEnumerator WaitAnimation()
+    {
+        movement.StartTask();
+
+        yield return new WaitForSeconds(animationDuration);
+
+        movement.QuitTask();
+    }
+
+    // Get the cell the player is facing (taking the four-direction case as example)
+    private Vector3Int GetFacingCell(Vector3 playerWorldPos)
+    {
+        // Add an offset of half a cell to ensure correct cell alignment
+        Vector3 targetWorldPos = playerWorldPos + -transform.up * 0.5f;
+        return interactiveMap.WorldToCell(targetWorldPos);
+    }
+}   
+    /*
     [Header("Input System")]
     [SerializeField] private string inputName = "Interact";
     [SerializeField] private PlayerInventory inventory;
@@ -80,3 +231,4 @@ public class Interactor : MonoBehaviour
         }
     }
 }
+*/

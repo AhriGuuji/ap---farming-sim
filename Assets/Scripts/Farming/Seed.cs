@@ -25,7 +25,7 @@ public class Seed : MonoBehaviour, IInteractable
 
     public void PassDay()
     {
-        bool isDamp = _thisSoil.IsWet();
+        bool isDamp = _thisSoil.IsWet;
         Debug.Log("Day: " + _dayCounter);
 
         if (isDamp)
@@ -62,11 +62,13 @@ public class Seed : MonoBehaviour, IInteractable
         return null;
     }
 
+    public ItemData Interact(Item item)
+    {
+        throw new NotImplementedException();
+    }
+
     public void SetSoil(Soil soil)
     {
         _thisSoil = soil;
     }
-
-    public void ShowHighlight() {}
-    public void HideHighlight() {}
 }

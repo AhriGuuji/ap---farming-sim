@@ -8,25 +8,21 @@ public class NPC : MonoBehaviour, IInteractable
     public event Action OnInteract;
     public event Action OnStoppingInteract;
 
-    public ItemData Interact(Item item, out bool success)
+    public ItemData Interact(Item item)
     {
-        success = false;
         dialogueRunner.StartDialogue("NPC");
         OnInteract?.Invoke();
         return null;
+    }
+
+    public ItemData Interact(Item item, out bool success)
+    {
+        throw new NotImplementedException();
     }
 
     [YarnCommand("endchat")]
     public void EndingChat()
     {
         OnStoppingInteract?.Invoke();
-    }
-
-    public void ShowHighlight()
-    {
-    }
-
-    public void HideHighlight()
-    {
     }
 }

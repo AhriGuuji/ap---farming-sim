@@ -3,11 +3,15 @@ using UnityEngine.InputSystem;
 using System.Collections.Generic;
 using System.Collections;
 using DPUtils.Systems.DateTime;
+using UnityEngine.Tilemaps;
 
 public class DevKit : MonoBehaviour
 {
     [Header("Inventory Cheats")]
     [SerializeField] private PlayerInventory inventory;
+    [SerializeField] private Interactor interactor;
+    [SerializeField] private Tilemap groundTilemap;
+    [SerializeField] private TileBase dirt, plowed;
     [SerializeField] private ItemData hoe, scythe, watering, seed, wheat;
     [SerializeField] private List<Seed> seeds;
     [SerializeField] private List<Soil> soils;
@@ -17,6 +21,9 @@ public class DevKit : MonoBehaviour
     {
         yield return new WaitForSeconds(0.1f);
 
+        inventory.AddItem(new FarmingItem(hoe));
+            inventory.AddItem(new FarmingItem(scythe));
+            inventory.AddItem(new FarmingItem(watering));
     }
 
     private void Update()
@@ -28,9 +35,6 @@ public class DevKit : MonoBehaviour
 
         if (Keyboard.current.iKey.wasPressedThisFrame)
         {
-            inventory.AddItem(new FarmingItem(hoe));
-            inventory.AddItem(new FarmingItem(scythe));
-            inventory.AddItem(new FarmingItem(watering));
             inventory.AddItem(new FarmingItem(seed));
         }
 
@@ -48,7 +52,7 @@ public class DevKit : MonoBehaviour
         {
             rain.SetActive(true);
             foreach(Soil soil in soils)
-                if (soil.IsPlowed())
+                if (soil.IsPlowed)
                     soil.Wet();
         }
 
@@ -71,10 +75,24 @@ public class DevKit : MonoBehaviour
     public void PassDay()
     {
         rain.SetActive(false);
-            foreach(Seed seed in seeds)
-                seed.PassDay();
-            foreach(Soil soil in soils)
-                if (soil.IsWet()) soil.Dry();
+        foreach(Seed seed in seeds)
+            seed.PassDay();
+
+        Dictionary<Vector3Int, IInteractable> interactables = new Dictionary<Vector3Int, IInteractable>(interactor.Interactables);
+        foreach(KeyValuePair<Vector3Int, IInteractable> i in interactables)
+        {
+            if (i.Value is Soil)
+            {
+                groundTilemap.SetTile(i.Key, plowed);
+                (i.Value as Soil).Dry();
+
+                if (!(i.Value as Soil).IsPlanted)
+                {
+                    (i.Value as Soil).ResetSoil(null);
+                    groundTilemap.SetTile(i.Key, dirt);
+                }
+            }
+        }
         //timeManager.GetDateTime.PassDay();
     }
 }
