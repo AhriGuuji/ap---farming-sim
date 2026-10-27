@@ -2,9 +2,9 @@ using System;
 using UnityEngine;
 using System.Collections;
 
-public class Mill : MonoBehaviour, IInteractable
+public class Transmutator : MonoBehaviour, IInteractable
 {
-    [SerializeField] private ItemData wheat, flour;
+    [SerializeField] private ItemData from, to;
     [SerializeField] private float animationDuration = 0.5f;
     [SerializeField] private GameObject highlight;
     public event Action OnInteract;
@@ -12,12 +12,12 @@ public class Mill : MonoBehaviour, IInteractable
 
     public ItemData Interact(Item item, out bool success)
     {
-        if (item?.FileCode == wheat.FileCode)
+        if (item?.FileCode == from.FileCode)
         {
             OnInteract?.Invoke();
             StartCoroutine(Crafting());
             success = true;
-            return flour;
+            return to;
         }
 
         success = false;

@@ -21,4 +21,4 @@ MonoBehaviour:
   ShopValue: 0
   MaxWeight: 0
   Prefab: {fileID: 0}
-  UIPrefab: {fileID: 0}
+  UIPrefab: {fileID: 5654880105750041172, guid: 72d96afa1e6f41e4896628e512f1e7e2, type: 3}

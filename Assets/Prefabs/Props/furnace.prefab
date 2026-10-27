@@ -104,12 +104,12 @@ GameObject:
   - component: {fileID: 5365524303930637534}
   - component: {fileID: 2806717404347218838}
   m_Layer: 6
-  m_Name: stonemill
+  m_Name: furnace
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &6067785240381503844
 Transform:
   m_ObjectHideFlags: 0
@@ -171,11 +171,11 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 992037665
+  m_SortingLayer: 3
   m_SortingOrder: 3
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 16e8e0555528e6646a7c4f151da0833c, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ef164704ba262e24183e53eea6f0d13e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -243,7 +243,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6b6b6dfa6adfb143b0e57156608a554, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Mill
-  wheat: {fileID: 11400000, guid: 9c073bb51ef438945a815d7220bd935d, type: 2}
-  flour: {fileID: 11400000, guid: 9bf502fbae1c135459f285fe6c27a70a, type: 2}
+  from: {fileID: 11400000, guid: 9bf502fbae1c135459f285fe6c27a70a, type: 2}
+  to: {fileID: 11400000, guid: 894000331ce7577428db75451ebdbfa2, type: 2}
   animationDuration: 0.5
   highlight: {fileID: 3807732840416667344}

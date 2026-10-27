@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
@@ -14,6 +15,8 @@ public class UIShop : MonoBehaviour
     [Header("For Test Only")]
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private DialogueRunner dialogueRunner;
+    private List<GameObject> _itemsToSell;
+    private bool _canBuy;
 
     [YarnCommand("buy")]
     public void OpenBuyMenu()
@@ -24,12 +27,15 @@ public class UIShop : MonoBehaviour
     [YarnCommand("sell")]
     public void OpenSellMenu()
     {
+        _itemsToSell = new ();
+        
         foreach (InventorySlot item in inventory.GetItems)
         {
             if (item == null || item.Item == null || !item.Item.ItemType.HasFlag(ItemType.Consumable)) 
                 continue;
 
             GameObject go = Instantiate(item.Item.UIPrefab, inventoryContent);
+            _itemsToSell.Add(go);
             Button button = go.GetComponent<Button>();
             button.onClick.AddListener(() => SellItem(item,go));
             button.onClick.AddListener(() => inventory.Wallet.Gain(item.Item.Value));
@@ -46,6 +52,11 @@ public class UIShop : MonoBehaviour
     public void CloseSellMenu()
     {
         sellMenu.SetActive(false);
+        foreach(GameObject go in _itemsToSell)
+        {
+            Destroy(go);
+            _itemsToSell.Clear();
+        }
         dialogueRunner.StartDialogue("NPC");
     }
 
@@ -69,9 +80,18 @@ public class UIShop : MonoBehaviour
 
     public void BuyCraft(GameObject gameObject)
     {
-        if (inventory.Wallet.Spend(1000))
+        if (_canBuy)
         {
             gameObject.SetActive(true);
+            _canBuy = false;
+        }
+    }
+
+    public void SpendCraft(int value)
+    {
+        if (inventory.Wallet.Spend(value))
+        {
+            _canBuy = true;
         }
     }
 
