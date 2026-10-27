@@ -56,5 +56,8 @@ TagManager:
   - name: Main Character
     uniqueID: 685637311
     locked: 0
+  - name: Effects
+    uniqueID: 8517267
+    locked: 0
   m_RenderingLayers:
   - Default
