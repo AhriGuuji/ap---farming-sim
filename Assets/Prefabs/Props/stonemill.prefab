@@ -104,7 +104,7 @@ GameObject:
   - component: {fileID: 5365524303930637534}
   - component: {fileID: 2806717404347218838}
   m_Layer: 3
-  m_Name: stonemill
+  m_Name: StoneMill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

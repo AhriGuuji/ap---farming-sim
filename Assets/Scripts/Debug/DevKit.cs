@@ -11,20 +11,23 @@ public class DevKit : MonoBehaviour
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private Interactor interactor;
     [SerializeField] private Tilemap groundTilemap;
-    [SerializeField] private TileBase dirt, plowed;
+    [SerializeField] private TileBase dirt, plowed, watered;
     [SerializeField] private ItemData hoe, scythe, watering, seed, wheat;
     [SerializeField] private List<Seed> seeds;
-    [SerializeField] private List<Soil> soils;
     [SerializeField] private GameObject rain;
+    [SerializeField] private float rainChance = 0.14f;
     [SerializeField] private TimeManager timeManager;
+    private List<Soil> _soils;
 
     IEnumerator Start()
     {
+        _soils = new List<Soil>();
+
         yield return new WaitForSeconds(0.1f);
 
         inventory.AddItem(new FarmingItem(hoe));
-            inventory.AddItem(new FarmingItem(scythe));
-            inventory.AddItem(new FarmingItem(watering));
+        inventory.AddItem(new FarmingItem(scythe));
+        inventory.AddItem(new FarmingItem(watering));
     }
 
     private void Update()
@@ -52,10 +55,7 @@ public class DevKit : MonoBehaviour
 
         if (Keyboard.current.pKey.wasPressedThisFrame)
         {
-            rain.SetActive(true);
-            foreach(Soil soil in soils)
-                if (soil.IsPlowed)
-                    soil.Wet();
+            Rain();
         }
 
         if (Keyboard.current.lKey.wasPressedThisFrame)
@@ -79,6 +79,16 @@ public class DevKit : MonoBehaviour
         seeds.Remove(seed);
     }
 
+    public void AddSoil(Soil soil)
+    {
+        _soils.Add(soil);
+    }
+
+    public void RemoveSoil(Soil soil)
+    {
+        _soils.Remove(soil);
+    }
+
     public void PassDay()
     {
         rain.SetActive(false);
@@ -100,5 +110,16 @@ public class DevKit : MonoBehaviour
                 }
             }
         }
+
+        if (Random.value < 0.14)
+        {
+            Rain();
+        }
+    }
+
+    public void Rain()
+    {
+        rain.SetActive(true);
+            interactor.Rain();
     }
 }

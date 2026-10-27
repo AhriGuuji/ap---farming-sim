@@ -4,6 +4,7 @@ using UnityEngine.Tilemaps;
 using System.Collections.Generic;
 using System.Collections;
 using Unity.Mathematics;
+using System;
 
 public class Interactor : MonoBehaviour
 {
@@ -106,7 +107,9 @@ public class Interactor : MonoBehaviour
             {
                 if (soil == tilemap.GetTile(targetCell))
                 {
-                    Register(targetCell, new Soil(hoe, watercan, dev));
+                    Soil soil = new Soil(hoe, watercan, dev);
+                    Register(targetCell, soil);
+                    dev.AddSoil(soil);
                 }
             }
             
@@ -191,6 +194,21 @@ public class Interactor : MonoBehaviour
         // Add an offset of half a cell to ensure correct cell alignment
         Vector3 targetWorldPos = playerWorldPos + -transform.up * 0.5f;
         return interactiveMap.WorldToCell(targetWorldPos);
+    }
+
+    public void Rain()
+    {
+        foreach(KeyValuePair<Vector3Int, IInteractable> soil in interactables)
+        {
+            if (soil.Value is Soil)
+            {
+                if ((soil.Value as Soil).IsPlowed & !(soil.Value as Soil).IsWet)
+                {
+                    (soil.Value as Soil).Wet();
+                    tilemap.SetTile(soil.Key, wattered);
+                }
+            }
+        }
     }
 
     private void OnDrawGizmos()
