@@ -54,11 +54,6 @@ public class Soil : IInteractable
         return null;
     }
 
-    public ItemData Interact(Item item)
-    {
-        throw new NotImplementedException();
-    }
-
     public void ResetSoil(Seed seed)
     {
         devOnly.RemoveSeed(seed);

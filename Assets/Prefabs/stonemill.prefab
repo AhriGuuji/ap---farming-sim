@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2730603003124832983}
   - component: {fileID: 5603986452083613170}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Highlight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -103,7 +103,7 @@ GameObject:
   - component: {fileID: 4284211144034086549}
   - component: {fileID: 5365524303930637534}
   - component: {fileID: 2806717404347218838}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: stonemill
   m_TagString: Untagged
   m_Icon: {fileID: 0}

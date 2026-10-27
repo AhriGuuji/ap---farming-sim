@@ -62,11 +62,6 @@ public class Seed : MonoBehaviour, IInteractable
         return null;
     }
 
-    public ItemData Interact(Item item)
-    {
-        throw new NotImplementedException();
-    }
-
     public void SetSoil(Soil soil)
     {
         _thisSoil = soil;

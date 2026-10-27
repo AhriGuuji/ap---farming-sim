@@ -24,15 +24,13 @@ public class Mill : MonoBehaviour, IInteractable
         return null;
     }
 
-    public ItemData Interact(Item item)
-    {
-        throw new NotImplementedException();
-    }
-
     private IEnumerator Crafting()
     {
         yield return new WaitForSeconds(animationDuration);
 
         OnStoppingInteract?.Invoke();
+
+        OnInteract = null;
+        OnStoppingInteract = null;
     }
 }

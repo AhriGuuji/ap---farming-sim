@@ -18,6 +18,9 @@ public class Interactor : MonoBehaviour
     [SerializeField] private string inputName = "Interact";
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private TopDownMovement movement;
+    [SerializeField] private Transform interactionPoint;
+    [SerializeField] private float interactionRange;
+    [SerializeField] private LayerMask interactionLayer;
     [Header("Tools")]
     [SerializeField] private ItemData hoe;
     [SerializeField] private ItemData watercan;
@@ -57,8 +60,46 @@ public class Interactor : MonoBehaviour
 
         if (_input.WasPressedThisFrame())
         {
+            if (GameObjectBasedInteraction())
+                return;
+
             TileBasedInteraction(targetCell);
         }
+    }
+
+    private bool GameObjectBasedInteraction()
+    {
+        IInteractable interactable = Physics2D
+                                            .OverlapCircle(interactionPoint.position, interactionRange, interactionLayer)
+                                            .GetComponent<IInteractable>();
+
+        if (interactable != null)
+        {
+            interactable.OnInteract += movement.StartTask;
+            interactable.OnStoppingInteract += movement.QuitTask;
+            interactable.OnInteract += Deactivate;
+            interactable.OnStoppingInteract += Activate;
+            bool didIt = false;
+            InventorySlot item = inventory?.GetSelectedItem;
+            ItemData returning = interactable.Interact(item?.Item, out didIt);
+
+            if (item.Item != null)
+                if (item.Item.ItemType.HasFlag(ItemType.Consumable) & didIt)
+                    {
+                        item.DecrementQuantity();
+
+                        if (item.Count <= 0)
+                            item.Clear();
+
+                        inventory.RemoveItem();
+                    }
+            if (returning != null)
+                inventory.AddItem(new FarmingItem(returning));
+            
+            return true;
+        }
+
+        return false;
     }
 
     private void TileBasedInteraction(Vector3Int targetCell)
@@ -97,7 +138,8 @@ public class Interactor : MonoBehaviour
                 }
             }
             
-            PlayAnimationWithTool(item?.Item?.FileCode);
+            if (item != null || item?.Item != null)
+                PlayAnimationWithTool(item.Item.FileCode);
 
             if (item.Item != null)
                 if (item.Item.ItemType.HasFlag(ItemType.Consumable) & didIt)
@@ -151,6 +193,21 @@ public class Interactor : MonoBehaviour
         // Add an offset of half a cell to ensure correct cell alignment
         Vector3 targetWorldPos = playerWorldPos + -transform.up * 0.5f;
         return interactiveMap.WorldToCell(targetWorldPos);
+    }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.DrawSphere(interactionPoint.position, interactionRange);
+    }
+
+    private void Activate()
+    {
+        enabled = true;
+    }
+
+    private void Deactivate()
+    {
+        enabled = false;
     }
 }   
     /*

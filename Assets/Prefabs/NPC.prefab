@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2105210787150464490}
   - component: {fileID: 7522341881172379660}
   - component: {fileID: 6841273558930267119}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: NPC
   m_TagString: Untagged
   m_Icon: {fileID: 0}
