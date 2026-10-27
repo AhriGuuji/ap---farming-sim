@@ -272,7 +272,7 @@ namespace DPUtils.Systems.DateTime
         }
         public string DateToString()
         {
-            return $"{Day} {Date} {Year.ToString("D2")}";
+            return $"{Day} DAY:{Date} YEAR:{Year.ToString("D2")}";
         }
         public string TimeToString()
         {

@@ -41,7 +41,7 @@ public class ClockManager : MonoBehaviour
         Date.text = dateTime.DateToString();
         Time.text = dateTime.TimeToString();
         Season.text = dateTime.Seasons.ToString();
-        Week.text = $"WK: {dateTime.CurrentWeek.ToString()}";
+        ///Week.text = $"WK: {dateTime.CurrentWeek.ToString()}";
 
         float t = (float)dateTime.TotalMinutes / MINUTES_PER_DAY;
 
