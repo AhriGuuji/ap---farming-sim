@@ -26,7 +26,6 @@ public class Seed : MonoBehaviour, IInteractable
     public void PassDay()
     {
         bool isDamp = _thisSoil.IsWet;
-        Debug.Log("Day: " + _dayCounter);
 
         if (isDamp)
         {
@@ -48,6 +47,7 @@ public class Seed : MonoBehaviour, IInteractable
         
         if (item.FileCode == tool.FileCode && _isCollectable)
         {
+            Debug.Log("Collect me!");
             _isDrop = true;
             spriteRenderer.sprite = stages[stages.Count()-1];
         }
