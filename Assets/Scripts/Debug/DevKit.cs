@@ -10,8 +10,7 @@ public class DevKit : MonoBehaviour
     [Header("Inventory Cheats")]
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private Interactor interactor;
-    [SerializeField] private Tilemap groundTilemap;
-    [SerializeField] private TileBase dirt, plowed, watered;
+    [SerializeField] private TileDictionary tiles;
     [SerializeField] private ItemData hoe, scythe, watering, seed, wheat;
     [SerializeField] private List<Seed> seeds;
     [SerializeField] private GameObject rain;
@@ -96,21 +95,7 @@ public class DevKit : MonoBehaviour
         foreach(Seed seed in seeds)
             seed.PassDay();
 
-        Dictionary<Vector3Int, IInteractable> interactables = new Dictionary<Vector3Int, IInteractable>(interactor.Interactables);
-        foreach(KeyValuePair<Vector3Int, IInteractable> i in interactables)
-        {
-            if (i.Value is Soil)
-            {
-                groundTilemap.SetTile(i.Key, plowed);
-                (i.Value as Soil).Dry();
-
-                if (!(i.Value as Soil).IsPlanted)
-                {
-                    (i.Value as Soil).ResetSoil(null);
-                    groundTilemap.SetTile(i.Key, dirt);
-                }
-            }
-        }
+        tiles.Dry();
 
         if (Random.value < 0.14)
         {
@@ -121,6 +106,6 @@ public class DevKit : MonoBehaviour
     public void Rain()
     {
         rain.SetActive(true);
-            interactor.Rain();
+        tiles.Rain();
     }
 }
