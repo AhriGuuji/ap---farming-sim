@@ -1284,8 +1284,8 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 1277909463
-  m_SortingLayer: 2
+  m_SortingLayerID: 2096965215
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
@@ -10990,6 +10990,7 @@ MonoBehaviour:
   groundTilemap: {fileID: 1892365282}
   dirt: {fileID: 11400000, guid: 8367e5040f1a1c34482f0a11c75b4775, type: 2}
   plowed: {fileID: 11400000, guid: f0513ac77b7a8304c9b9a66c08137c95, type: 2}
+  watered: {fileID: 0}
   hoe: {fileID: 11400000, guid: 29944b53798ee744d8b9832cbcf2d84c, type: 2}
   scythe: {fileID: 11400000, guid: c87a819b5349b38439397cacb25411c5, type: 2}
   watering: {fileID: 11400000, guid: 7dba3914f83fc4444b106c24bd46248b, type: 2}
@@ -10997,6 +10998,7 @@ MonoBehaviour:
   wheat: {fileID: 11400000, guid: 9c073bb51ef438945a815d7220bd935d, type: 2}
   seeds: []
   rain: {fileID: 1185970014}
+  rainChance: 0.14
   timeManager: {fileID: 162586863}
 --- !u!1 &1331451249
 GameObject:
