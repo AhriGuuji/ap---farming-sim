@@ -2,7 +2,7 @@ using skner.DualGrid;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
-[CreateAssetMenu(fileName = "TileRules", menuName = "TileRules")]
+[CreateAssetMenu(fileName = "Rules", menuName = "Rules")]
 public class TileRules : ScriptableObject 
 {
     [field: SerializeField] public Tile Highlight { get; private set; }
