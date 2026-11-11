@@ -59,7 +59,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1430637512471463676}
   m_Father: {fileID: 1676511398342672531}
@@ -76,25 +76,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34aef040d24a7cf4993879126178a52a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactor
-  tilemap: {fileID: 0}
-  interactiveMap: {fileID: 0}
-  soil: {fileID: 0}
-  plowed: {fileID: 0}
-  wattered: {fileID: 0}
-  highlight: {fileID: 0}
+  tileDict: {fileID: 0}
   inputName: Interact
   inventory: {fileID: 953864889437180068}
-  movement: {fileID: 6967003223111933786}
+  movement: {fileID: 7329537575657039851}
   interactionPoint: {fileID: 1430637512471463676}
   interactionRange: 0.15
   interactionLayer:
     serializedVersion: 2
-    m_Bits: 64
-  hoe: {fileID: 0}
-  watercan: {fileID: 0}
-  scythe: {fileID: 0}
+    m_Bits: 8
+  hoe: {fileID: 11400000, guid: 29944b53798ee744d8b9832cbcf2d84c, type: 2}
+  watercan: {fileID: 11400000, guid: 7dba3914f83fc4444b106c24bd46248b, type: 2}
+  scythe: {fileID: 11400000, guid: c87a819b5349b38439397cacb25411c5, type: 2}
   anim: {fileID: 8755475638259905811}
-  animationDuration: 0.2
+  animationDuration: 1
   lavrarAnim: Hoe
   regarAnim: Watering
   cutAnim: Scythe
@@ -109,11 +104,11 @@ GameObject:
   m_Component:
   - component: {fileID: 1676511398342672531}
   - component: {fileID: 3310918538206390668}
-  - component: {fileID: 6967003223111933786}
-  - component: {fileID: 9091304301994560280}
-  - component: {fileID: 953864889437180068}
   - component: {fileID: 8755475638259905811}
+  - component: {fileID: 9091304301994560280}
   - component: {fileID: 8300836938639747842}
+  - component: {fileID: 953864889437180068}
+  - component: {fileID: 7329537575657039851}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -132,7 +127,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 4819929883396548537}
   m_Father: {fileID: 0}
@@ -182,9 +177,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 10
+  m_SortingLayerID: 685637311
+  m_SortingLayer: 7
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 6888708756529517008, guid: 5def6948ef328a84a99c23d159a9ead2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -196,26 +191,28 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &6967003223111933786
-MonoBehaviour:
+--- !u!95 &8755475638259905811
+Animator:
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8292469502209871867}
   m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 77f997994b75a1149b386d5d3997952f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  inputName: Move
-  moveSpeed: {x: 3, y: 2}
-  rb: {fileID: 9091304301994560280}
-  interactor: {fileID: 4048387045927471831}
-  animator: {fileID: 8755475638259905811}
-  walkXAnim: InputX
-  walkYAnim: InputY
-  isWalkingAnim: isWalking
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: ef185bba948cd8a429665dd300ac7b4a, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!50 &9091304301994560280
 Rigidbody2D:
   serializedVersion: 5
@@ -243,45 +240,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
---- !u!114 &953864889437180068
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8292469502209871867}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 143e6b809508e9a45b271347bae187a0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
-  inventorySize: 9
-  inputName: Scroll
-  uiInventory: {fileID: 0}
-  uiShop: {fileID: 0}
-  initialMoney: 10
---- !u!95 &8755475638259905811
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8292469502209871867}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: ef185bba948cd8a429665dd300ac7b4a, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!61 &8300836938639747842
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -328,3 +286,39 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.55, y: 0.6983815}
   m_EdgeRadius: 0
+--- !u!114 &953864889437180068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8292469502209871867}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 143e6b809508e9a45b271347bae187a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
+  inventorySize: 9
+  inputName: Scroll
+  uiInventory: {fileID: 0}
+  uiShop: {fileID: 0}
+  initialMoney: 1100
+--- !u!114 &7329537575657039851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8292469502209871867}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c294530bba18584bb6424f2847224e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  inputName: Move
+  moveSpeed: {x: 3, y: 2}
+  rigidBody: {fileID: 9091304301994560280}
+  animator: {fileID: 8755475638259905811}
+  walkXAnim: InputX
+  walkYAnim: InputY
+  isWalkingAnim: isWalking

@@ -13,7 +13,7 @@ public class Interactor : MonoBehaviour
     [Header("Input System")]
     [SerializeField] private string inputName = "Interact";
     [SerializeField] private PlayerInventory inventory;
-    [SerializeField] private TopDownMovement movement;
+    [SerializeField] private PlayerMovement movement;
     [SerializeField] private Transform interactionPoint;
     [SerializeField] private float interactionRange;
     [SerializeField] private LayerMask interactionLayer;
@@ -40,6 +40,8 @@ public class Interactor : MonoBehaviour
 
     private void Update()
     {
+        HandleDirection();
+
         Vector3Int targetCell = tileDict.GetFacingCell(transform);
         if (targetCell != lastInteractiveCell)
             tileDict.SetHighlight(lastInteractiveCell, false);
@@ -55,6 +57,13 @@ public class Interactor : MonoBehaviour
             
             TileBasedInteraction(targetCell);
         }
+    }
+
+    private void HandleDirection()
+    {
+        float? angle = movement.FacingAngle();
+        if (angle != null)
+            transform.rotation = Quaternion.Euler(0f, 0f, (float)angle);
     }
 
     private bool GameObjectBasedInteraction()

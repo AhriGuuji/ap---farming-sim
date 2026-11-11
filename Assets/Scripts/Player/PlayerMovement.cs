@@ -1,15 +1,14 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class TopDownMovement : MonoBehaviour
+public class PlayerMovement : MonoBehaviour
 {
     [Header("Input System")]
     [SerializeField] private string inputName;
     
     [Header("Move Settings")]
     [SerializeField] private Vector2 moveSpeed;
-    [SerializeField] private Rigidbody2D rb;
-    [SerializeField] private GameObject interactor;
+    [SerializeField] private Rigidbody2D rigidBody;
 
     [Header("Animation Settings")]
     [SerializeField] private Animator animator;
@@ -18,6 +17,7 @@ public class TopDownMovement : MonoBehaviour
     [SerializeField] private string isWalkingAnim = "isWalking";
     private InputAction _input;
     private bool _doingTask;
+    private Vector2 _direction;
 
     private void Start()
     {
@@ -27,41 +27,41 @@ public class TopDownMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        Vector2 direction = _input.ReadValue<Vector2>();
+        _direction = _input.ReadValue<Vector2>();
 
         if (_doingTask) 
-            direction = Vector2.zero;
+            _direction = Vector2.zero;
 
-        Move(direction);
-        Rotation(direction);
+        HandleMovement();
     }
 
-    private void Move(Vector2 direction)
+    private void HandleMovement()
     {
-        Vector2 targetVelocity = direction * moveSpeed;
+        Vector2 targetVelocity = _direction * moveSpeed;
 
-        if (direction != Vector2.zero)
+        if (_direction != Vector2.zero)
         {
             animator.SetBool(isWalkingAnim, true);
 
-            animator.SetFloat(walkXAnim, direction.x);
-            animator.SetFloat(walkYAnim, direction.y);
+            animator.SetFloat(walkXAnim, _direction.x);
+            animator.SetFloat(walkYAnim, _direction.y);
         }
         else
         {
             animator.SetBool(isWalkingAnim, false);
         }
 
-        rb.linearVelocity = targetVelocity;
+        rigidBody.linearVelocity = targetVelocity;
     }
 
-    private void Rotation(Vector2 direction)
+    public float? FacingAngle()
     {
-        if (direction == Vector2.zero)
-            return;
+        if (_direction == Vector2.zero)
+            return null;
 
-        float angle = Vector2.SignedAngle(-transform.up, direction);
-        interactor.transform.rotation = Quaternion.Euler(0f, 0f, angle);
+        float angle = Vector2.SignedAngle(-transform.up, _direction);
+        return angle;
+        //interactor.transform.rotation = Quaternion.Euler(0f, 0f, angle);
     }
 
     public void StartTask()
