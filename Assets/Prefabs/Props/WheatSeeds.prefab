@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1481058365798626490}
   - component: {fileID: 8177753625216140161}
   - component: {fileID: 8639253854775138356}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: WheatSeeds
   m_TagString: Untagged
   m_Icon: {fileID: 0}

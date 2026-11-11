@@ -64,6 +64,11 @@ namespace DPUtils.Systems.DateTime
             DateTime.SkipDay();
             OnDateTimeChanged?.Invoke(DateTime);
         }
+
+        public void DayAlreadyChanged()
+        {
+            DateTime.DayAlreadyChanged();
+        }
     }
 
     [System.Serializable]
@@ -72,6 +77,7 @@ namespace DPUtils.Systems.DateTime
         #region Fields
         private Days day;
         private int date;
+        private bool hasDayChanged;
         private int year;
 
         private int hour;
@@ -87,6 +93,7 @@ namespace DPUtils.Systems.DateTime
         #region Properties
         public Days Day => day;
         public int Date => date;
+        public bool HasDayChanged => hasDayChanged;
         public int Hour => hour;
         public int Minutes => minutes;
         public int TotalMinutes => totalMinutes;
@@ -101,6 +108,7 @@ namespace DPUtils.Systems.DateTime
         #region Constructors
     public DateTime(int date, int season, int year, int hour, int minutes, int totalMinutes)
         {
+            hasDayChanged = false;
             this.day = (Days)(date % 7);
             if (day == 0) day = (Days)7;
             this.date = date;
@@ -124,6 +132,11 @@ namespace DPUtils.Systems.DateTime
             totalMinutes = 0;
             hour = 6;
             AdvanceDay();
+        }
+
+        public void DayAlreadyChanged()
+        {
+            hasDayChanged = false;
         }
 
         public void AdvanceMinutes(int SecondsToAdvanceBy)
@@ -152,6 +165,8 @@ namespace DPUtils.Systems.DateTime
             else
             {
                 hour++;
+                if(hour == 2)
+                    hasDayChanged = true;
             }
 
         }

@@ -42,6 +42,12 @@ TagManager:
     uniqueID: 0
     locked: 0
   - name: Dirt
+    uniqueID: 1346170187
+    locked: 0
+  - name: FarmTiles
+    uniqueID: 666442335
+    locked: 0
+  - name: RockyDirt
     uniqueID: 2096965215
     locked: 0
   - name: Grass
