@@ -41,7 +41,7 @@ public class Soil : IInteractable
             _isDamp = true;
             OnInteract?.Invoke();
         }
-        if (item.FileCode.Contains("seed") && _isPlowed)
+        if (item.FileCode.Contains("seed") && _isPlowed && !_isPlanted)
         {
             _isPlanted = true;
             success = true;

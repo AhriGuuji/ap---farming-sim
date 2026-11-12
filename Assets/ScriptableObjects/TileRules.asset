@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TileRules
   <Highlight>k__BackingField: {fileID: 11400000, guid: 3cda999808734f24e8a15d492741894a, type: 2}
   <Soil>k__BackingField: {fileID: 11400000, guid: 8de4eb60cb0733246b245939892e4cea, type: 2}
-  <Plown>k__BackingField: {fileID: 11400000, guid: dae764c6542213f46b9fd12418c67fa3, type: 2}
+  <Plown>k__BackingField: {fileID: 11400000, guid: 882862ad721d27b499b4b21f037f29cb, type: 2}
   <Watered>k__BackingField: {fileID: 11400000, guid: c435a9b7e13c8ff4a8f6d9d1660812eb, type: 2}

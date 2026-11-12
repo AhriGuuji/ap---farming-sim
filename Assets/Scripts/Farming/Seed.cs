@@ -14,6 +14,7 @@ public class Seed : MonoBehaviour, IInteractable
     private Soil _thisSoil;
     private bool _isCollectable;
     private bool _isDrop;
+    public bool IsCollectable => _isCollectable;
 
     public event Action OnInteract;
     public event Action OnStoppingInteract;

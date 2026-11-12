@@ -40,9 +40,10 @@ public class TileDictionary : MonoBehaviour
         return false;
     }
 
-    public void UpdateTile(Vector3Int targetCell, InventorySlot item)
+    public void UpdateTile(Vector3Int targetCell, Item item, out bool hasDoneIt)
     {
-        interactables[targetCell].Interact(item?.Item, out bool didIt);
+        interactables[targetCell].Interact(item, out bool didIt);
+        hasDoneIt = didIt;
 
         Soil soil = interactables[targetCell];
 
@@ -55,9 +56,9 @@ public class TileDictionary : MonoBehaviour
             tileLayer.SetTile(targetCell, rules.Watered);
         }
 
-        if (soil.IsPlowed & soil.IsPlanted & didIt)
+        if (soil.IsPlanted && didIt)
         {
-            GameObject go = Instantiate(item.Item.Prefab, tileLayer.GetCellCenterWorld(targetCell), Quaternion.identity);
+            GameObject go = Instantiate(item.Prefab, tileLayer.GetCellCenterWorld(targetCell), Quaternion.identity);
             Seed seed = go.GetComponent<Seed>();
             dev.AddSeed(seed);
                 seed.SetSoil(soil);
@@ -80,13 +81,13 @@ public class TileDictionary : MonoBehaviour
     {
         foreach(KeyValuePair<Vector3Int, Soil> i in interactables)
         {
-                tileLayer.SetTile(i.Key, rules.Soil);
+                tileLayer.SetTile(i.Key, rules.Plown);
                 i.Value.Dry();
 
                 if (!i.Value.IsPlanted)
                 {
                     i.Value.ResetSoil(null);
-                    tileLayer.SetTile(i.Key, rules.Plown);
+                    tileLayer.SetTile(i.Key, rules.Soil);
                 }
         }
     }

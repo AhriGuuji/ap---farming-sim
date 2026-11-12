@@ -80,6 +80,10 @@ public class Interactor : MonoBehaviour
             InventorySlot item = inventory?.GetSelectedItem;
             ItemData returning = interactable.Interact(item?.Item, out didIt);
 
+            if (interactable is Seed)
+                if (!(interactable as Seed).IsCollectable)
+                    return false;
+
             if (item.Item != null)
                 if (item.Item.ItemType.HasFlag(ItemType.Consumable) & didIt)
                     {
@@ -111,11 +115,9 @@ public class Interactor : MonoBehaviour
             }
             else return;
         }
-            
-        bool didIt = false;
 
         InventorySlot item = inventory?.GetSelectedItem;
-        tileDict.UpdateTile(targetCell, item);
+        tileDict.UpdateTile(targetCell, item?.Item, out bool didIt);
             
         if (item != null || item?.Item != null)
             PlayAnimationWithTool(item.Item.FileCode);
