@@ -84,7 +84,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -159,265 +159,265 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Lyza_0
+      name: LyzaWalking_0
       rect:
         serializedVersion: 2
         x: 0
         y: 144
         width: 32
         height: 48
-      alignment: 9
-      pivot: {x: 0.015625, y: 0.003125}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3bf0992248d654be0800000000000000
-      internalID: -1493667287119884365
+      spriteID: 8215fbec8b707e7449a5389749e012a5
+      internalID: 1264174976
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Lyza_1
+      name: LyzaWalking_1
       rect:
         serializedVersion: 2
         x: 32
         y: 144
         width: 32
         height: 48
-      alignment: 9
-      pivot: {x: 0.015625, y: 0.003125}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2137e9dd1890d2640800000000000000
-      internalID: 5056708409980515090
+      spriteID: 4f6157b547bdaa34c9ebb368423793f9
+      internalID: -593874440
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Lyza_2
+      name: LyzaWalking_2
       rect:
         serializedVersion: 2
         x: 64
         y: 144
         width: 32
         height: 48
-      alignment: 9
-      pivot: {x: 0.015625, y: 0.003125}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 41357d249f9ebe880800000000000000
-      internalID: -8580507408246811884
+      spriteID: ea840db7a80016842bc5a403aa001a71
+      internalID: 106214700
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Lyza_3
+      name: LyzaWalking_3
       rect:
         serializedVersion: 2
         x: 0
         y: 96
         width: 32
         height: 48
-      alignment: 9
-      pivot: {x: 0.015625, y: 0.003125}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 62df0d7a4ae5805c0800000000000000
-      internalID: -4249042187140924122
+      spriteID: 2acb56e38bdb43f4695064d89680ced0
+      internalID: -1674596107
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Lyza_4
+      name: LyzaWalking_4
       rect:
         serializedVersion: 2
         x: 32
         y: 96
         width: 32
         height: 48
-      alignment: 9
-      pivot: {x: 0.015625, y: 0.003125}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: bb0a347ff831502c0800000000000000
-      internalID: -4466141946418323269
+      spriteID: 6a6a247d97ff1a649bd360bd0848ee75
+      internalID: 1769051498
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Lyza_5
+      name: LyzaWalking_5
       rect:
         serializedVersion: 2
         x: 64
         y: 96
         width: 32
         height: 48
-      alignment: 9
-      pivot: {x: 0.015625, y: 0.003125}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e497eb0834a585910800000000000000
-      internalID: 1826308894868011342
+      spriteID: 856c0693529145845974e1b1176e6b8c
+      internalID: 619571405
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Lyza_6
+      name: LyzaWalking_6
       rect:
         serializedVersion: 2
         x: 0
         y: 48
         width: 32
         height: 48
-      alignment: 9
-      pivot: {x: 0.015625, y: 0.003125}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f6ad78d793aa01070800000000000000
-      internalID: 8075141295771212399
+      spriteID: d625e935641589a41934f1b3f36424da
+      internalID: 418463957
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Lyza_7
+      name: LyzaWalking_7
       rect:
         serializedVersion: 2
         x: 32
         y: 48
         width: 32
         height: 48
-      alignment: 9
-      pivot: {x: 0.015625, y: 0.003125}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4333bfc4c828309b0800000000000000
-      internalID: -5115101212664188108
+      spriteID: 38b96997b5a6c6a408da5d718436ed22
+      internalID: 745399828
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Lyza_8
+      name: LyzaWalking_8
       rect:
         serializedVersion: 2
         x: 64
         y: 48
         width: 32
         height: 48
-      alignment: 9
-      pivot: {x: 0.015625, y: 0.003125}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 750b0c9c964706ed0800000000000000
-      internalID: -2422808601820090281
+      spriteID: 03233127651b38142851771efa19a7db
+      internalID: 2038074579
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Lyza_9
+      name: LyzaWalking_9
       rect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 32
         height: 48
-      alignment: 9
-      pivot: {x: 0.015625, y: 0.003125}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e1c873f56f9e098c0800000000000000
-      internalID: -3994435625108927458
+      spriteID: 94f6d9c4571c084489a2999ab7dfbb20
+      internalID: 1296050563
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Lyza_10
+      name: LyzaWalking_10
       rect:
         serializedVersion: 2
         x: 32
         y: 0
         width: 32
         height: 48
-      alignment: 9
-      pivot: {x: 0.015625, y: 0.003125}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9e7fc2bd425894880800000000000000
-      internalID: -8626217217909000215
+      spriteID: 3015e0ce709c31b498ddf69e42ef51a7
+      internalID: -156729039
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Lyza_11
+      name: LyzaWalking_11
       rect:
         serializedVersion: 2
         x: 64
         y: 0
         width: 32
         height: 48
-      alignment: 9
-      pivot: {x: 0.015625, y: 0.003125}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ca6aea322d5a655c0800000000000000
-      internalID: -4227008878280268116
+      spriteID: 21161fd27a3e4e74a8fcde7f524aef4c
+      internalID: -1660038878
       vertices: []
       indices: 
       edges: []
@@ -436,20 +436,20 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":32.0,"y":48.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.015625,"y":0.0031250000465661289},"pivotPixels":{"x":0.5,"y":0.15000000596046449},"autoSlicingMethod":0,"spriteAlignment":9,"pivotUnitMode":1,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":32.0,"y":48.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Lyza_0: -1493667287119884365
-      Lyza_1: 5056708409980515090
-      Lyza_10: -8626217217909000215
-      Lyza_11: -4227008878280268116
-      Lyza_2: -8580507408246811884
-      Lyza_3: -4249042187140924122
-      Lyza_4: -4466141946418323269
-      Lyza_5: 1826308894868011342
-      Lyza_6: 8075141295771212399
-      Lyza_7: -5115101212664188108
-      Lyza_8: -2422808601820090281
-      Lyza_9: -3994435625108927458
+      LyzaWalking_0: 1264174976
+      LyzaWalking_1: -593874440
+      LyzaWalking_10: -156729039
+      LyzaWalking_11: -1660038878
+      LyzaWalking_2: 106214700
+      LyzaWalking_3: -1674596107
+      LyzaWalking_4: 1769051498
+      LyzaWalking_5: 619571405
+      LyzaWalking_6: 418463957
+      LyzaWalking_7: 745399828
+      LyzaWalking_8: 2038074579
+      LyzaWalking_9: 1296050563
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -794,12 +794,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -1493667287119884365, guid: 6ec91357209d7bf4994df6464505771f, type: 3}
+  m_Sprite: {fileID: 1264174976, guid: 6ec91357209d7bf4994df6464505771f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1.5}
+  m_Size: {x: 2, y: 3}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -972,8 +972,8 @@ MonoBehaviour:
   moveSpeed: {x: 3, y: 2}
   rigidBody: {fileID: 2063611425}
   animator: {fileID: 2063611421}
-  walkXAnim: Walk
-  walkYAnim: Climb
+  walkXAnim: InputX
+  walkYAnim: InputY
   isWalkingAnim: isWalking
 --- !u!1001 &1692924734357982171
 PrefabInstance:
