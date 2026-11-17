@@ -11,8 +11,8 @@ public class DevKit : MonoBehaviour
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private Interactor interactor;
     [SerializeField] private TileDictionary tiles;
-    [SerializeField] private ToolData hoe, scythe, watering;
-    [SerializeField] private ItemData seed, wheat;
+    [SerializeField] private ToolData hoe, scythe, watering, seed;
+    [SerializeField] private ItemData wheat;
     [SerializeField] private List<Seed> seeds;
     [SerializeField] private GameObject rain;
     [SerializeField] private float rainChance = 0.14f;
@@ -39,7 +39,7 @@ public class DevKit : MonoBehaviour
 
         if (Keyboard.current.iKey.wasPressedThisFrame)
         {
-            inventory.AddItem(new FarmingItem(seed));
+            inventory.AddItem(new ToolItem(seed));
         }
 
         if (Keyboard.current.kKey.wasPressedThisFrame)

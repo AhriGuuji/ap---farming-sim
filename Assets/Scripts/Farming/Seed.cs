@@ -5,14 +5,18 @@ using UnityEngine;
 
 public class Seed : MonoBehaviour, IInteractable
 {
-    [SerializeField] private ItemData wheat;
+    [SerializeField] private ItemData product;
     [SerializeField] private int daysToGrow;
-    [SerializeField] private ItemData tool;
+    [SerializeField] private int daysToDie;
+    [SerializeField] private ToolData tool;
     [SerializeField] private Sprite[] stages;
+    [SerializeField] private Sprite[] deathStages;
     [SerializeField] private SpriteRenderer spriteRenderer;
     private int _dayCounter;
+    private int _dieCounter;
     private Soil _thisSoil;
     private bool _isCollectable;
+    private bool _isDead;
     private bool _isDrop;
     public bool IsCollectable => _isCollectable;
 
@@ -28,17 +32,30 @@ public class Seed : MonoBehaviour, IInteractable
     {
         bool isDamp = _thisSoil.IsWet;
 
+        if (_isDead) Die();
+
         if (isDamp)
         {
             if (_dayCounter <= daysToGrow)
             {
-                spriteRenderer.sprite = stages[Mathf.Clamp(_dayCounter, 0, daysToGrow)];
+                spriteRenderer.sprite = stages[Mathf.Min(Mathf.FloorToInt((float)_dayCounter / daysToGrow * 3), 2)];
             }
             if (_dayCounter >= daysToGrow)
                 _isCollectable = true;
 
             _thisSoil.Dry();
             _dayCounter++;
+            _dieCounter = 0;
+        }
+        else
+        {
+            _dieCounter++;
+
+            if (_dieCounter >= daysToDie)
+            {
+                spriteRenderer.sprite = deathStages[Mathf.Min(Mathf.FloorToInt((float)_dayCounter / daysToGrow * 3), 2)];
+                _isDead = true;
+            }
         }
     }
 
@@ -48,19 +65,28 @@ public class Seed : MonoBehaviour, IInteractable
         
         if (item.FileCode == tool.FileCode && _isCollectable)
         {
-            Debug.Log("Collect me!");
             _isDrop = true;
-            spriteRenderer.sprite = stages[stages.Count()-1];
+            spriteRenderer.sprite = stages[stages.Count()];
+        }
+        if (item.FileCode == tool.FileCode && _isDead)
+        {
+            Die();
         }
         if (_isDrop)
         {
-            _thisSoil.ResetSoil(this);
+            _thisSoil.CollectSeed();
             Destroy(gameObject);
             _dayCounter = 0;
-            return wheat;
+            return product;
         }
 
         return null;
+    }
+
+    private void Die()
+    {
+        _thisSoil.CollectSeed();
+        Destroy(gameObject);
     }
 
     public void SetSoil(Soil soil)

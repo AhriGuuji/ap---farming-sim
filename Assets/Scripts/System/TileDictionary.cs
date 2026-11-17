@@ -46,6 +46,7 @@ public class TileDictionary : MonoBehaviour
         Soil soil = interactables[targetCell];
         soil.Interact(item, out bool didIt);
         hasDoneIt = didIt;
+        Debug.Log(hasDoneIt);
 
         if (soil.IsPlowed & !soil.IsWet)
         {

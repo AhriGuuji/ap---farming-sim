@@ -34,8 +34,6 @@ public class Soil : IInteractable
             _ => false
         };
 
-        Debug.Log("I returned: " +  success);
-
         if (success) OnInteract?.Invoke();
         return null;
     }
@@ -45,6 +43,11 @@ public class Soil : IInteractable
         _devOnly.RemoveSeed(seed);
         _isPlowed = false;
         _isDamp = false;
+        _isPlanted = false;
+    }
+
+    public void CollectSeed()
+    {
         _isPlanted = false;
     }
 

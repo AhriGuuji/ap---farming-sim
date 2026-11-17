@@ -80,7 +80,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 992037665
-  m_SortingLayer: 3
+  m_SortingLayer: 5
   m_SortingOrder: 3
   m_MaskInteraction: 0
   m_Sprite: {fileID: -309056373, guid: bb4644a7c8730184a8cbcd780d7d2f78, type: 3}
@@ -105,14 +105,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd61db41da00bc5469fa82bfdd6f6f44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  wheat: {fileID: 11400000, guid: 9c073bb51ef438945a815d7220bd935d, type: 2}
-  daysToGrow: 2
-  tool: {fileID: 11400000, guid: c87a819b5349b38439397cacb25411c5, type: 2}
+  product: {fileID: 11400000, guid: 9c073bb51ef438945a815d7220bd935d, type: 2}
+  daysToGrow: 5
+  daysToDie: 1
+  tool: {fileID: 11400000, guid: 590373ad6a0bc4948b099d89a5d20659, type: 2}
   stages:
   - {fileID: 5742753342842464514, guid: e1217891598451145a892c1725bac7cb, type: 3}
   - {fileID: 4711494116844611929, guid: e1217891598451145a892c1725bac7cb, type: 3}
   - {fileID: -6561146877480792558, guid: e1217891598451145a892c1725bac7cb, type: 3}
   - {fileID: 4153287535731961268, guid: b7d50efdf60e2a84994c07c13a02c526, type: 3}
+  deathStages:
+  - {fileID: 8952535422948188123, guid: 95972d53c873bb3408c489c15752437b, type: 3}
+  - {fileID: -8063130621978426896, guid: 95972d53c873bb3408c489c15752437b, type: 3}
+  - {fileID: -5506620724139126837, guid: 95972d53c873bb3408c489c15752437b, type: 3}
   spriteRenderer: {fileID: 1481058365798626490}
 --- !u!61 &8639253854775138356
 BoxCollider2D:
