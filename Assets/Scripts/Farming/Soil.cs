@@ -3,7 +3,6 @@ using System;
 
 public class Soil : IInteractable
 {
-    private ItemData _hoeTool, _waterTool;
     private DevKit _devOnly;
     
     private bool _isPlowed;
@@ -17,37 +16,27 @@ public class Soil : IInteractable
     public event Action OnInteract;
     public event Action OnStoppingInteract;
 
-    public Soil (ItemData hoeTool, ItemData waterTool, DevKit devOnly)
+    public Soil (DevKit devOnly)
     {
-        _hoeTool = hoeTool;
-        _waterTool = waterTool;
         _devOnly = devOnly;
     }
 
     public ItemData Interact(Item item, out bool success)
     {
         success = false;
+        if (item is not ToolItem) return null;
 
-        if (item == null)
-            return null;
+        success = (item as ToolItem).ToolType switch
+        {
+            ToolType.Hoe        => TryPlow(),
+            ToolType.WateringCan => TryWater(),
+            ToolType.Seed       => TryPlant(),
+            _ => false
+        };
 
-        if (item.FileCode == _hoeTool.FileCode && !_isPlowed)
-        {
-            _isPlowed = true;
-            OnInteract?.Invoke();
-        }
-        if (item.FileCode == _waterTool.FileCode && _isPlowed && !_isDamp)
-        {
-            _isDamp = true;
-            OnInteract?.Invoke();
-        }
-        if (item.FileCode.Contains("seed") && _isPlowed && !_isPlanted)
-        {
-            _isPlanted = true;
-            success = true;
-            OnInteract?.Invoke();
-        }
+        Debug.Log("I returned: " +  success);
 
+        if (success) OnInteract?.Invoke();
         return null;
     }
 
@@ -58,6 +47,36 @@ public class Soil : IInteractable
         _isDamp = false;
         _isPlanted = false;
     }
+
+    private bool TryPlow()
+    {
+        if (!_isPlowed)
+        {
+            _isPlowed = true;
+            return true;
+        }   
+        return false;
+    }
+
+    private bool TryWater()
+    {
+        if (_isPlowed && !_isDamp)
+        {
+            _isDamp = true;
+            return true;
+        }
+        return false;
+    }
+
+    private bool TryPlant()
+    {
+        if (_isPlowed)
+        {
+            _isPlanted = true;
+            return true;
+        }
+        return false;
+    } 
 
     public void Dry()
     {

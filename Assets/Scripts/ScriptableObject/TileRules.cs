@@ -6,7 +6,7 @@ using UnityEngine.Tilemaps;
 public class TileRules : ScriptableObject 
 {
     [field: SerializeField] public Tile Highlight { get; private set; }
-    [field: SerializeField] public DualGridRuleTile Soil { get; private set; }
+    [field: SerializeField] public Tile Soil { get; private set; }
     [field: SerializeField] public Tile Plown { get; private set; }
     [field: SerializeField] public Tile Watered { get; private set; }
 }

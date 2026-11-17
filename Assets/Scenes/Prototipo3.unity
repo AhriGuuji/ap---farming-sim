@@ -1944,7 +1944,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 5
+  orthographic size: 8
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -6770,10 +6770,10 @@ MonoBehaviour:
   inventory: {fileID: 1623525550}
   interactor: {fileID: 829631101}
   tiles: {fileID: 1283824491}
-  hoe: {fileID: 11400000, guid: 29944b53798ee744d8b9832cbcf2d84c, type: 2}
-  scythe: {fileID: 11400000, guid: c87a819b5349b38439397cacb25411c5, type: 2}
-  watering: {fileID: 11400000, guid: 7dba3914f83fc4444b106c24bd46248b, type: 2}
-  seed: {fileID: 11400000, guid: 2b1b9d6366964684987a40f0fe2c8ee7, type: 2}
+  hoe: {fileID: 11400000, guid: d2fced2c39b6eb34093eb98dcc781c5a, type: 2}
+  scythe: {fileID: 11400000, guid: 590373ad6a0bc4948b099d89a5d20659, type: 2}
+  watering: {fileID: 11400000, guid: 3a90bbeaa9df58442a4b70673a5a9895, type: 2}
+  seed: {fileID: 11400000, guid: 89823c70970c6ec4781778928ebc5e66, type: 2}
   wheat: {fileID: 11400000, guid: 9c073bb51ef438945a815d7220bd935d, type: 2}
   seeds: []
   rain: {fileID: 1185970014}
@@ -15939,13 +15939,13 @@ Tilemap:
   - first: {x: 5, y: -2, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 0
+      m_TileIndex: 1
       m_TileSpriteIndex: 3
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741826
+      m_AllTileFlags: 1073741825
   - first: {x: 6, y: -2, z: 0}
     second:
       serializedVersion: 2
@@ -16049,23 +16049,23 @@ Tilemap:
   - first: {x: -6, y: 2, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 0
+      m_TileIndex: 1
       m_TileSpriteIndex: 3
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741826
+      m_AllTileFlags: 1073741825
   - first: {x: -5, y: 2, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 0
+      m_TileIndex: 1
       m_TileSpriteIndex: 3
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741826
+      m_AllTileFlags: 1073741825
   - first: {x: -4, y: 2, z: 0}
     second:
       serializedVersion: 2
@@ -16118,8 +16118,10 @@ Tilemap:
       m_AllTileFlags: 1073741826
   m_AnimatedTiles: {}
   m_TileAssetArray:
-  - m_RefCount: 25
+  - m_RefCount: 22
     m_Data: {fileID: 11400000, guid: 8de4eb60cb0733246b245939892e4cea, type: 2}
+  - m_RefCount: 3
+    m_Data: {fileID: 11400000, guid: f2c0be8d168960a4fa34295b8b447fef, type: 2}
   m_TileSpriteArray:
   - m_RefCount: 2
     m_Data: {fileID: 1524401649, guid: feb8d00a24df31a4088fc1c396b90773, type: 3}
@@ -18006,8 +18008,20 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3310918538206390668, guid: c35b0423e20c4004080e908906112c5b, type: 3}
+      propertyPath: m_Size.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3310918538206390668, guid: c35b0423e20c4004080e908906112c5b, type: 3}
+      propertyPath: m_Size.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3310918538206390668, guid: c35b0423e20c4004080e908906112c5b, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 1264174976, guid: 6ec91357209d7bf4994df6464505771f, type: 3}
+    - target: {fileID: 3310918538206390668, guid: c35b0423e20c4004080e908906112c5b, type: 3}
       propertyPath: m_SortingLayer
-      value: 5
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 3310918538206390668, guid: c35b0423e20c4004080e908906112c5b, type: 3}
       propertyPath: m_SortingOrder
@@ -18016,6 +18030,10 @@ PrefabInstance:
     - target: {fileID: 3310918538206390668, guid: c35b0423e20c4004080e908906112c5b, type: 3}
       propertyPath: m_SortingLayerID
       value: 685637311
+      objectReference: {fileID: 0}
+    - target: {fileID: 3310918538206390668, guid: c35b0423e20c4004080e908906112c5b, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4819929883396548537, guid: c35b0423e20c4004080e908906112c5b, type: 3}
       propertyPath: m_ConstrainProportionsScale
@@ -18028,7 +18046,7 @@ PrefabInstance:
     - target: {fileID: 4836794552951591217, guid: c35b0423e20c4004080e908906112c5b, type: 3}
       propertyPath: hoe
       value: 
-      objectReference: {fileID: 11400000, guid: 29944b53798ee744d8b9832cbcf2d84c, type: 2}
+      objectReference: {fileID: 11400000, guid: d2fced2c39b6eb34093eb98dcc781c5a, type: 2}
     - target: {fileID: 4836794552951591217, guid: c35b0423e20c4004080e908906112c5b, type: 3}
       propertyPath: soil
       value: 
@@ -18040,7 +18058,7 @@ PrefabInstance:
     - target: {fileID: 4836794552951591217, guid: c35b0423e20c4004080e908906112c5b, type: 3}
       propertyPath: scythe
       value: 
-      objectReference: {fileID: 11400000, guid: c87a819b5349b38439397cacb25411c5, type: 2}
+      objectReference: {fileID: 11400000, guid: 590373ad6a0bc4948b099d89a5d20659, type: 2}
     - target: {fileID: 4836794552951591217, guid: c35b0423e20c4004080e908906112c5b, type: 3}
       propertyPath: tilemap
       value: 
@@ -18052,7 +18070,7 @@ PrefabInstance:
     - target: {fileID: 4836794552951591217, guid: c35b0423e20c4004080e908906112c5b, type: 3}
       propertyPath: watercan
       value: 
-      objectReference: {fileID: 11400000, guid: 7dba3914f83fc4444b106c24bd46248b, type: 2}
+      objectReference: {fileID: 11400000, guid: 3a90bbeaa9df58442a4b70673a5a9895, type: 2}
     - target: {fileID: 4836794552951591217, guid: c35b0423e20c4004080e908906112c5b, type: 3}
       propertyPath: wattered
       value: 
@@ -18081,6 +18099,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 8755475638259905811, guid: c35b0423e20c4004080e908906112c5b, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 9e4b08ef4328c434d8055d03643b74a1, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

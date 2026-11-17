@@ -11,7 +11,8 @@ public class DevKit : MonoBehaviour
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private Interactor interactor;
     [SerializeField] private TileDictionary tiles;
-    [SerializeField] private ItemData hoe, scythe, watering, seed, wheat;
+    [SerializeField] private ToolData hoe, scythe, watering;
+    [SerializeField] private ItemData seed, wheat;
     [SerializeField] private List<Seed> seeds;
     [SerializeField] private GameObject rain;
     [SerializeField] private float rainChance = 0.14f;
@@ -24,9 +25,9 @@ public class DevKit : MonoBehaviour
 
         yield return new WaitForSeconds(0.1f);
 
-        inventory.AddItem(new FarmingItem(hoe));
-        inventory.AddItem(new FarmingItem(scythe));
-        inventory.AddItem(new FarmingItem(watering));
+        inventory.AddItem(new ToolItem(hoe));
+        inventory.AddItem(new ToolItem(scythe));
+        inventory.AddItem(new ToolItem(watering));
     }
 
     private void Update()

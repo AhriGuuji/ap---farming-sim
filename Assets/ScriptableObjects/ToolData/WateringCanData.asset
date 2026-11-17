@@ -9,16 +9,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ab1597ce79b5bfc488b03cb1e3b363b5, type: 3}
-  m_Name: WateringData
-  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  m_Script: {fileID: 11500000, guid: 816c8583ef4482843b8e3f8b574f48d8, type: 3}
+  m_Name: WateringCanData
+  m_EditorClassIdentifier: Assembly-CSharp::ToolData
   Name: Watering
   FileCode: watering
-  Sprite: {fileID: 6355898937841030313, guid: 073100ebb37eb484685f15e7225cef5c, type: 3}
+  Sprite: {fileID: 49449925377696079, guid: dd7469988452af942a7c803135580f7d, type: 3}
   Type: 2
-  Weight: 1
   Value: 0
   ShopValue: 0
-  MaxWeight: 0
   Prefab: {fileID: 0}
   UIPrefab: {fileID: 0}
+  ToolType: 2

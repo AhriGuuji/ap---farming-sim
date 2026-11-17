@@ -42,10 +42,10 @@ public class TileDictionary : MonoBehaviour
 
     public void UpdateTile(Vector3Int targetCell, Item item, out bool hasDoneIt)
     {
-        interactables[targetCell].Interact(item, out bool didIt);
-        hasDoneIt = didIt;
 
         Soil soil = interactables[targetCell];
+        soil.Interact(item, out bool didIt);
+        hasDoneIt = didIt;
 
         if (soil.IsPlowed & !soil.IsWet)
         {

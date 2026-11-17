@@ -109,7 +109,7 @@ public class Interactor : MonoBehaviour
         {
             if (tileDict.VerifySoil(targetCell))
             {
-                Soil soil = new Soil(hoe, watercan, dev);
+                Soil soil = new Soil(dev);
                 tileDict.Register(targetCell, soil);
                 dev.AddSoil(soil);
             }
