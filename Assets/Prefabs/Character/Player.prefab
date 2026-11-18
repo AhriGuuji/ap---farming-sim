@@ -85,9 +85,9 @@ MonoBehaviour:
   interactionLayer:
     serializedVersion: 2
     m_Bits: 8
-  hoe: {fileID: 11400000, guid: 29944b53798ee744d8b9832cbcf2d84c, type: 2}
-  watercan: {fileID: 11400000, guid: 7dba3914f83fc4444b106c24bd46248b, type: 2}
-  scythe: {fileID: 11400000, guid: c87a819b5349b38439397cacb25411c5, type: 2}
+  hoe: {fileID: 11400000, guid: d2fced2c39b6eb34093eb98dcc781c5a, type: 2}
+  watercan: {fileID: 11400000, guid: 3a90bbeaa9df58442a4b70673a5a9895, type: 2}
+  scythe: {fileID: 11400000, guid: 590373ad6a0bc4948b099d89a5d20659, type: 2}
   anim: {fileID: 8755475638259905811}
   animationDuration: 1
   lavrarAnim: Hoe
@@ -109,6 +109,7 @@ GameObject:
   - component: {fileID: 8300836938639747842}
   - component: {fileID: 953864889437180068}
   - component: {fileID: 7329537575657039851}
+  - component: {fileID: 1820251917723230627}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -181,12 +182,12 @@ SpriteRenderer:
   m_SortingLayer: 7
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 6888708756529517008, guid: 5def6948ef328a84a99c23d159a9ead2, type: 3}
+  m_Sprite: {fileID: 1264174976, guid: 6ec91357209d7bf4994df6464505771f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.6875, y: 1}
+  m_Size: {x: 2, y: 2}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -201,7 +202,7 @@ Animator:
   m_GameObject: {fileID: 8292469502209871867}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: ef185bba948cd8a429665dd300ac7b4a, type: 2}
+  m_Controller: {fileID: 9100000, guid: 9e4b08ef4328c434d8055d03643b74a1, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -277,9 +278,9 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0.12919077}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.15}
-    oldSize: {x: 2, y: 2}
-    newSize: {x: 0.6875, y: 1}
+    pivot: {x: 0.5, y: 0}
+    oldSize: {x: 2, y: 3}
+    newSize: {x: 2, y: 2}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
@@ -322,3 +323,20 @@ MonoBehaviour:
   walkXAnim: InputX
   walkYAnim: InputY
   isWalkingAnim: isWalking
+--- !u!114 &1820251917723230627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8292469502209871867}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e67fc5c9816b7f4ebbcde29ce447df9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMagnet
+  playerInventory: {fileID: 953864889437180068}
+  magnetRadius: 1
+  itemLayer:
+    serializedVersion: 2
+    m_Bits: 8

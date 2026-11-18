@@ -11,7 +11,7 @@ public class DevKit : MonoBehaviour
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private Interactor interactor;
     [SerializeField] private TileDictionary tiles;
-    [SerializeField] private ToolData hoe, scythe, watering, seed;
+    [SerializeField] private ToolData hoe, scythe, watering, seed, axe;
     [SerializeField] private ItemData wheat;
     [SerializeField] private List<Seed> seeds;
     [SerializeField] private GameObject rain;
@@ -28,6 +28,7 @@ public class DevKit : MonoBehaviour
         inventory.AddItem(new ToolItem(hoe));
         inventory.AddItem(new ToolItem(scythe));
         inventory.AddItem(new ToolItem(watering));
+        inventory.AddItem(new ToolItem(axe));
     }
 
     private void Update()

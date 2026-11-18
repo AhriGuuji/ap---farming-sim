@@ -2,9 +2,9 @@ using System;
 using System.Linq;
 using UnityEngine;
 
-public class Seed : MonoBehaviour, IInteractable
+public class Seed : Drop, IInteractable
 {
-    [SerializeField] private ItemData product;
+    [Header("Seed Settings")]
     [SerializeField] private int daysToGrow;
     [SerializeField] private int daysToDie;
     [SerializeField] private ToolData tool;
@@ -37,7 +37,11 @@ public class Seed : MonoBehaviour, IInteractable
         {
             if (_dayCounter <= daysToGrow)
             {
-                spriteRenderer.sprite = stages[Mathf.Min(Mathf.FloorToInt((float)_dayCounter / daysToGrow * 3), 2)];
+                int stage = (_dayCounter >= daysToGrow)
+                            ? 2
+                            : Mathf.FloorToInt((float)_dayCounter / daysToGrow * 2);
+
+                spriteRenderer.sprite = stages[stage];
             }
             if (_dayCounter >= daysToGrow)
                 _isCollectable = true;
@@ -52,7 +56,11 @@ public class Seed : MonoBehaviour, IInteractable
 
             if (_dieCounter >= daysToDie)
             {
-                spriteRenderer.sprite = deathStages[Mathf.Min(Mathf.FloorToInt((float)_dayCounter / daysToGrow * 3), 2)];
+                int stage = (_dayCounter >= daysToGrow)
+                            ? 2
+                            : Mathf.FloorToInt((float)_dayCounter / daysToGrow * 2);
+
+                spriteRenderer.sprite = deathStages[stage];
                 _isDead = true;
             }
         }
@@ -65,18 +73,14 @@ public class Seed : MonoBehaviour, IInteractable
         if (item.FileCode == tool.FileCode && _isCollectable)
         {
             _isDrop = true;
-            spriteRenderer.sprite = stages[stages.Count()];
+            spriteRenderer.sprite = stages[stages.Length - 1];
+            DropItem();
+            _thisSoil.CollectSeed(this);
+            _dayCounter = 0;
         }
         if (item.FileCode == tool.FileCode && _isDead)
         {
             Die();
-        }
-        if (_isDrop)
-        {
-            _thisSoil.CollectSeed();
-            Destroy(gameObject);
-            _dayCounter = 0;
-            return product;
         }
 
         return null;
@@ -84,12 +88,17 @@ public class Seed : MonoBehaviour, IInteractable
 
     private void Die()
     {
-        _thisSoil.CollectSeed();
+        _thisSoil.CollectSeed(this);
         Destroy(gameObject);
     }
 
     public void SetSoil(Soil soil)
     {
         _thisSoil = soil;
+    }
+
+    public override bool CanBeCollected()
+    {
+        return _isDrop;
     }
 }

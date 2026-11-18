@@ -3,5 +3,6 @@ public enum ToolType
     Hoe,
     Scythe,
     WateringCan,
-    Seed
+    Seed,
+    Axe
 }

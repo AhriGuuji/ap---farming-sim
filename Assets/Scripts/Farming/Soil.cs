@@ -46,8 +46,9 @@ public class Soil : IInteractable
         _isPlanted = false;
     }
 
-    public void CollectSeed()
+    public void CollectSeed(Seed seed)
     {
+        _devOnly.RemoveSeed(seed);
         _isPlanted = false;
     }
 
