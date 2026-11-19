@@ -24,9 +24,6 @@ public class PlayerInventory : MonoBehaviour
                                     : _inventory.Items[_selectedIndex];
 
     public List<InventorySlot> GetItems => _inventory.Items;
-                                    /*.Where(slot => slot.Item != null)
-                                    .Select(slot => slot.Item)
-                                    .ToList();*/
 
     public int SelectedIndex => _selectedIndex;
 
@@ -71,6 +68,21 @@ public class PlayerInventory : MonoBehaviour
 
     public void RemoveItem()
     {
+        uiInventory.UpdateUI();
+    }
+
+    public void RemoveQuantityOfItems(int quantity, string itemCode)
+    {
+        InventorySlot slot = _inventory.Items
+                                        .Where(s => s?.Item != null)    
+                                        .SingleOrDefault(invItem => invItem.Item.FileCode == itemCode);
+
+        slot.DecrementQuantity(quantity);
+        if (slot.Count <= 0)
+        {
+            RemoveItem();
+            _inventory.RemoveItem(_inventory.Items.IndexOf(slot));
+        }
         uiInventory.UpdateUI();
     }
 }
