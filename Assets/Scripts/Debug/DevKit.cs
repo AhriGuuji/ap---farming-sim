@@ -10,9 +10,9 @@ public class DevKit : MonoBehaviour
     [Header("Inventory Cheats")]
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private Interactor interactor;
-    [SerializeField] private Tilemap groundTilemap;
-    [SerializeField] private TileBase dirt, plowed, watered;
-    [SerializeField] private ItemData hoe, scythe, watering, seed, wheat;
+    [SerializeField] private TileDictionary tiles;
+    [SerializeField] private ToolData hoe, scythe, watering, seed, axe;
+    [SerializeField] private ItemData wheat;
     [SerializeField] private List<Seed> seeds;
     [SerializeField] private GameObject rain;
     [SerializeField] private float rainChance = 0.14f;
@@ -25,9 +25,10 @@ public class DevKit : MonoBehaviour
 
         yield return new WaitForSeconds(0.1f);
 
-        inventory.AddItem(new FarmingItem(hoe));
-        inventory.AddItem(new FarmingItem(scythe));
-        inventory.AddItem(new FarmingItem(watering));
+        inventory.AddItem(new ToolItem(hoe));
+        inventory.AddItem(new ToolItem(scythe));
+        inventory.AddItem(new ToolItem(watering));
+        inventory.AddItem(new ToolItem(axe));
     }
 
     private void Update()
@@ -39,7 +40,7 @@ public class DevKit : MonoBehaviour
 
         if (Keyboard.current.iKey.wasPressedThisFrame)
         {
-            inventory.AddItem(new FarmingItem(seed));
+            inventory.AddItem(new ToolItem(seed));
         }
 
         if (Keyboard.current.kKey.wasPressedThisFrame)
@@ -96,21 +97,7 @@ public class DevKit : MonoBehaviour
         foreach(Seed seed in seeds)
             seed.PassDay();
 
-        Dictionary<Vector3Int, IInteractable> interactables = new Dictionary<Vector3Int, IInteractable>(interactor.Interactables);
-        foreach(KeyValuePair<Vector3Int, IInteractable> i in interactables)
-        {
-            if (i.Value is Soil)
-            {
-                groundTilemap.SetTile(i.Key, plowed);
-                (i.Value as Soil).Dry();
-
-                if (!(i.Value as Soil).IsPlanted)
-                {
-                    (i.Value as Soil).ResetSoil(null);
-                    groundTilemap.SetTile(i.Key, dirt);
-                }
-            }
-        }
+        tiles.Dry();
 
         if (Random.value < 0.14)
         {
@@ -121,6 +108,6 @@ public class DevKit : MonoBehaviour
     public void Rain()
     {
         rain.SetActive(true);
-            interactor.Rain();
+        tiles.Rain();
     }
 }

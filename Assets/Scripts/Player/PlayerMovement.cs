@@ -1,0 +1,76 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerMovement : MonoBehaviour
+{
+    [Header("Input System")]
+    [SerializeField] private string inputName;
+    
+    [Header("Move Settings")]
+    [SerializeField] private Vector2 moveSpeed;
+    [SerializeField] private Rigidbody2D rigidBody;
+
+    [Header("Animation Settings")]
+    [SerializeField] private Animator animator;
+    [SerializeField] private string walkXAnim = "Walk";
+    [SerializeField] private string walkYAnim = "Climb";
+    [SerializeField] private string isWalkingAnim = "isWalking";
+    private InputAction _input;
+    private bool _doingTask;
+    private Vector2 _direction;
+
+    private void Start()
+    {
+        _input = InputSystem.actions.FindAction(inputName);
+        _doingTask = false;
+    }
+
+    private void FixedUpdate()
+    {
+        _direction = _input.ReadValue<Vector2>();
+
+        if (_doingTask) 
+            _direction = Vector2.zero;
+
+        HandleMovement();
+    }
+
+    private void HandleMovement()
+    {
+        Vector2 targetVelocity = _direction * moveSpeed;
+
+        if (_direction != Vector2.zero)
+        {
+            animator.SetBool(isWalkingAnim, true);
+
+            animator.SetFloat(walkXAnim, _direction.x);
+            animator.SetFloat(walkYAnim, _direction.y);
+        }
+        else
+        {
+            animator.SetBool(isWalkingAnim, false);
+        }
+
+        rigidBody.linearVelocity = targetVelocity;
+    }
+
+    public float? FacingAngle()
+    {
+        if (_direction == Vector2.zero)
+            return null;
+
+        float angle = Vector2.SignedAngle(-transform.up, _direction);
+        return angle;
+        //interactor.transform.rotation = Quaternion.Euler(0f, 0f, angle);
+    }
+
+    public void StartTask()
+    {
+        _doingTask = true;
+    }
+
+    public void QuitTask()
+    {
+        _doingTask = false;
+    }
+}

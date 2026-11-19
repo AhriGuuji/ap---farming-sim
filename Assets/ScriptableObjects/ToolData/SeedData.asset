@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 816c8583ef4482843b8e3f8b574f48d8, type: 3}
+  m_Name: SeedData
+  m_EditorClassIdentifier: Assembly-CSharp::ToolData
+  Name: Seed
+  FileCode: seed
+  Sprite: {fileID: -309056373, guid: bb4644a7c8730184a8cbcd780d7d2f78, type: 3}
+  Type: 12
+  Value: 10
+  ShopValue: 50
+  Prefab: {fileID: 1837291584990459131, guid: 66835f0bec1ec7f4096cbe173f952110, type: 3}
+  UIPrefab: {fileID: 5654880105750041172, guid: 00b4d5125c6bfd846a4e9356e644212c, type: 3}
+  ToolType: 3

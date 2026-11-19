@@ -1,0 +1,12 @@
+using skner.DualGrid;
+using UnityEngine;
+using UnityEngine.Tilemaps;
+
+[CreateAssetMenu(fileName = "Rules", menuName = "Rules")]
+public class TileRules : ScriptableObject 
+{
+    [field: SerializeField] public Tile Highlight { get; private set; }
+    [field: SerializeField] public Tile Soil { get; private set; }
+    [field: SerializeField] public Tile Plown { get; private set; }
+    [field: SerializeField] public Tile Watered { get; private set; }
+}

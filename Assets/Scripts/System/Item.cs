@@ -15,8 +15,6 @@ public abstract class Item
         Name = itemData.Name;
         Value = itemData.Value;
         ShopValue = itemData.ShopValue;
-        Weight = itemData.Weight;
-        MaxWeight = itemData.MaxWeight;
         Sprite = itemData.Sprite;
         Prefab = itemData.Prefab;
         UIPrefab = itemData.UIPrefab;
@@ -30,7 +28,7 @@ public abstract class Item
     /// </returns>
     public override string ToString()
     {
-        return $"{Name}({ItemType}: {Weight} Kg, {Value} value";
+        return $"{Name}({ItemType}: {Value} value";
     }
         
     /// <summary>
@@ -54,23 +52,11 @@ public abstract class Item
     public string Name { get; protected set; }
         
     /// <summary>
-    /// Get the Item's Weight.
-    /// </summary>
-    /// <returns>Weight</returns>
-    public float Weight { get; protected set; }
-        
-    /// <summary>
     /// Get the Item's Value.
     /// </summary>
     /// <returns>Value</returns>
     public int Value { get; protected set; }
     public int ShopValue { get; protected set; }
-
-    /// <summary>
-    /// Get the Max Weight the Container Item can hold.
-    /// </summary>
-    /// <returns>Max Weight</returns>
-    public float MaxWeight { get; protected set; }
 
     public GameObject Prefab { get; protected set; }
     public GameObject UIPrefab { get; protected set; }

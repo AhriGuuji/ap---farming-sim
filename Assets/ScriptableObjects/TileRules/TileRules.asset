@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e5dc2f2c7969164bbb3d5bf021a5a56, type: 3}
+  m_Name: TileRules
+  m_EditorClassIdentifier: Assembly-CSharp::TileRules
+  <Highlight>k__BackingField: {fileID: 11400000, guid: 3cda999808734f24e8a15d492741894a, type: 2}
+  <Soil>k__BackingField: {fileID: 11400000, guid: f2c0be8d168960a4fa34295b8b447fef, type: 2}
+  <Plown>k__BackingField: {fileID: 11400000, guid: 882862ad721d27b499b4b21f037f29cb, type: 2}
+  <Watered>k__BackingField: {fileID: 11400000, guid: c435a9b7e13c8ff4a8f6d9d1660812eb, type: 2}

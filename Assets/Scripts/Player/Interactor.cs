@@ -9,16 +9,11 @@ using System;
 public class Interactor : MonoBehaviour
 {
     [Header("TileMap Settings")]
-    [SerializeField] private Tilemap tilemap;
-    [SerializeField] private Tilemap interactiveMap;
-    [SerializeField] private Tile soil;
-    [SerializeField] private Tile plowed;
-    [SerializeField] private Tile wattered;
-    [SerializeField] private Tile highlight;
+    [SerializeField] private TileDictionary tileDict;
     [Header("Input System")]
     [SerializeField] private string inputName = "Interact";
     [SerializeField] private PlayerInventory inventory;
-    [SerializeField] private TopDownMovement movement;
+    [SerializeField] private PlayerMovement movement;
     [SerializeField] private Transform interactionPoint;
     [SerializeField] private float interactionRange;
     [SerializeField] private LayerMask interactionLayer;
@@ -38,12 +33,6 @@ public class Interactor : MonoBehaviour
     private InputAction _input;
     private Vector3Int lastInteractiveCell;
 
-    private Dictionary<Vector3Int, IInteractable> interactables = new();
-    public Dictionary<Vector3Int, IInteractable> Interactables => interactables;
-
-    public void Register(Vector3Int cell, IInteractable target) => interactables[cell] = target;
-    public void Unregister(Vector3Int cell) => interactables.Remove(cell);
-
     private void Start()
     {
         _input = InputSystem.actions.FindAction(inputName);
@@ -51,11 +40,13 @@ public class Interactor : MonoBehaviour
 
     private void Update()
     {
-        Vector3Int targetCell = GetFacingCell(transform.position);
-        if (targetCell != lastInteractiveCell)
-            interactiveMap.SetTile(lastInteractiveCell, null);
+        HandleDirection();
 
-        interactiveMap.SetTile(targetCell, highlight);
+        Vector3Int targetCell = tileDict.GetFacingCell(transform);
+        if (targetCell != lastInteractiveCell)
+            tileDict.SetHighlight(lastInteractiveCell, false);
+
+        tileDict.SetHighlight(targetCell, true);
 
         lastInteractiveCell = targetCell;
 
@@ -63,9 +54,16 @@ public class Interactor : MonoBehaviour
         {
             if (GameObjectBasedInteraction())
                 return;
-
+            
             TileBasedInteraction(targetCell);
         }
+    }
+
+    private void HandleDirection()
+    {
+        float? angle = movement.FacingAngle();
+        if (angle != null)
+            transform.rotation = Quaternion.Euler(0f, 0f, (float)angle);
     }
 
     private bool GameObjectBasedInteraction()
@@ -81,6 +79,10 @@ public class Interactor : MonoBehaviour
             bool didIt = false;
             InventorySlot item = inventory?.GetSelectedItem;
             ItemData returning = interactable.Interact(item?.Item, out didIt);
+
+            if (interactable is Seed)
+                if (!(interactable as Seed).IsCollectable)
+                    return false;
 
             if (item.Item != null)
                 if (item.Item.ItemType.HasFlag(ItemType.Consumable) & didIt)
@@ -103,57 +105,33 @@ public class Interactor : MonoBehaviour
 
     private void TileBasedInteraction(Vector3Int targetCell)
     {
-        if (!interactables.ContainsKey(targetCell))
+        if (!tileDict.Interactables.ContainsKey(targetCell))
+        {
+            if (tileDict.VerifySoil(targetCell))
             {
-                if (soil == tilemap.GetTile(targetCell))
-                {
-                    Soil soil = new Soil(hoe, watercan, dev);
-                    Register(targetCell, soil);
-                    dev.AddSoil(soil);
-                }
+                Soil soil = new Soil(dev);
+                tileDict.Register(targetCell, soil);
+                dev.AddSoil(soil);
             }
+            else return;
+        }
+
+        InventorySlot item = inventory?.GetSelectedItem;
+        tileDict.UpdateTile(targetCell, item?.Item, out bool didIt);
             
-            IInteractable interactable = interactables[targetCell];
-            bool didIt = false;
+        if (item != null || item?.Item != null)
+            PlayAnimationWithTool(item.Item.FileCode);
 
-            InventorySlot item = inventory?.GetSelectedItem;
-            ItemData returning = interactable.Interact(item?.Item, out didIt);
-
-            if (interactable is Soil)
+        if (item.Item != null)
+            if (item.Item.ItemType.HasFlag(ItemType.Consumable) & didIt)
             {
-                if ((interactable as Soil).IsPlowed & !(interactable as Soil).IsWet)
-                {
-                    tilemap.SetTile(targetCell, plowed);
-                }
-                else if ((interactable as Soil).IsWet)
-                {
-                    tilemap.SetTile(targetCell, wattered);
-                }
+                item.DecrementQuantity();
 
-                if ((interactable as Soil).IsPlowed & (interactable as Soil).IsPlanted & didIt)
-                {
-                    GameObject go = Instantiate(item.Item.Prefab, tilemap.GetCellCenterWorld(targetCell), quaternion.identity);
-                    Seed seed = go.GetComponent<Seed>();
-                    dev.AddSeed(seed);
-                    seed.SetSoil(interactable as Soil);
-                }
+                if (item.Count <= 0)
+                    item.Clear();
+
+                inventory.RemoveItem();
             }
-            
-            if (item != null || item?.Item != null)
-                PlayAnimationWithTool(item.Item.FileCode);
-
-            if (item.Item != null)
-                if (item.Item.ItemType.HasFlag(ItemType.Consumable) & didIt)
-                    {
-                        item.DecrementQuantity();
-
-                        if (item.Count <= 0)
-                            item.Clear();
-
-                        inventory.RemoveItem();
-                    }
-            if (returning != null)
-                inventory.AddItem(new FarmingItem(returning));
     }
 
     private void PlayAnimationWithTool(string toolFileCode)
@@ -188,32 +166,11 @@ public class Interactor : MonoBehaviour
         movement.QuitTask();
     }
 
-    // Get the cell the player is facing (taking the four-direction case as example)
-    private Vector3Int GetFacingCell(Vector3 playerWorldPos)
-    {
-        // Add an offset of half a cell to ensure correct cell alignment
-        Vector3 targetWorldPos = playerWorldPos + -transform.up * 0.5f;
-        return interactiveMap.WorldToCell(targetWorldPos);
-    }
-
-    public void Rain()
-    {
-        foreach(KeyValuePair<Vector3Int, IInteractable> soil in interactables)
-        {
-            if (soil.Value is Soil)
-            {
-                if ((soil.Value as Soil).IsPlowed & !(soil.Value as Soil).IsWet)
-                {
-                    (soil.Value as Soil).Wet();
-                    tilemap.SetTile(soil.Key, wattered);
-                }
-            }
-        }
-    }
-
     private void OnDrawGizmos()
     {
         Gizmos.DrawSphere(interactionPoint.position, interactionRange);
+        Gizmos.color = Color.pink;
+        Gizmos.DrawSphere(lastInteractiveCell, 0.1f);
     }
 
     private void Activate()
@@ -226,82 +183,3 @@ public class Interactor : MonoBehaviour
         enabled = false;
     }
 }   
-    /*
-    [Header("Input System")]
-    [SerializeField] private string inputName = "Interact";
-    [SerializeField] private PlayerInventory inventory;
-    [SerializeField] private TopDownMovement movement;
-    [Header("Animation Settings")]
-    [SerializeField] private Animator anim;
-    [SerializeField] private string lavrarAnim = "Hoe";
-    [SerializeField] private string regarAnim = "Watering";
-    [SerializeField] private string cutAnim = "Scythe";
-    private Collider2D _lastTarget;
-    private InputAction _input;
-
-    private void Start()
-    {
-        _input = InputSystem.actions.FindAction(inputName);
-    }
-
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        var interactable = other.GetComponent<IInteractable>();
-
-        if (interactable == null || movement == null) return;
-        //if (_lastTarget != null) return;
-
-        _lastTarget = other;
-
-        interactable.ShowHighlight();
-        interactable.OnInteract += movement.StartTask;
-        interactable.OnStoppingInteract += movement.QuitTask;
-    }
-
-    private void OnTriggerStay2D(Collider2D other)
-    {
-        other.TryGetComponent(out IInteractable interactable);
-
-        if(_lastTarget != other)
-        {
-            interactable.HideHighlight();
-        } 
-
-        if (_input.WasPressedThisFrame())
-        {
-            if (interactable != null && other == _lastTarget)
-            {
-                InventorySlot item = inventory?.GetSelectedItem;
-                ItemData returning = interactable.Interact(item?.Item, out bool success);
-                if (item.Item.ItemType.HasFlag(ItemType.Consumable) & success)
-                {
-                    item.DecrementQuantity();
-
-                    if (item.Count <= 0)
-                        item.Clear();
-
-                    inventory.RemoveItem();
-                }
-                if (returning != null)
-                    inventory.AddItem(new FarmingItem(returning));
-
-                if (item.Item.FileCode == "hoe") anim.SetTrigger(lavrarAnim);
-                if (item.Item.FileCode == "watering") anim.SetTrigger(regarAnim);
-                if (item.Item.FileCode == "scythe") anim.SetTrigger(cutAnim);
-            }
-        }
-    }
-
-    private void OnTriggerExit2D(Collider2D other)
-    {
-        if (other.TryGetComponent(out IInteractable interactable))
-        {
-            interactable.HideHighlight();
-            interactable.OnInteract -= movement.StartTask;
-            interactable.OnStoppingInteract -= movement.QuitTask;
-            if(other == _lastTarget)
-                _lastTarget = null;
-        }
-    }
-}
-*/
