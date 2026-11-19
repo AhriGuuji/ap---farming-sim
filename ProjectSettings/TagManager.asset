@@ -53,6 +53,9 @@ TagManager:
   - name: Grass
     uniqueID: 1277909463
     locked: 0
+  - name: Walls
+    uniqueID: 2123568795
+    locked: 0
   - name: Props
     uniqueID: 992037665
     locked: 0
