@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ToolData
   Name: Plant Stand
   FileCode: plantstand
-  Sprite: {fileID: -5391997648516031109, guid: d2693db79b55ee44f84b9f772f8200ce, type: 3}
+  Sprite: {fileID: 21300000, guid: d2693db79b55ee44f84b9f772f8200ce, type: 3}
   Type: 6
   Value: 0
   ShopValue: 0

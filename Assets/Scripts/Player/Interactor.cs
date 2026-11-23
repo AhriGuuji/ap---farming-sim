@@ -17,10 +17,6 @@ public class Interactor : MonoBehaviour
     [SerializeField] private Transform interactionPoint;
     [SerializeField] private float interactionRange;
     [SerializeField] private LayerMask interactionLayer;
-    [Header("Tools")]
-    [SerializeField] private ItemData hoe;
-    [SerializeField] private ItemData watercan;
-    [SerializeField] private ItemData scythe;
     [Header("Animation Settings")]
     [SerializeField] private Animator anim;
     [SerializeField] private float animationDuration = 0.2f;
@@ -29,9 +25,7 @@ public class Interactor : MonoBehaviour
     [SerializeField] private string cutAnim = "Scythe";
     [Header("Debug Only")]
     [SerializeField] private DevKit dev;
-    private Collider2D _lastTarget;
     private InputAction _input;
-    private Vector3Int lastInteractiveCell;
 
     private void Start()
     {
@@ -42,13 +36,8 @@ public class Interactor : MonoBehaviour
     {
         HandleDirection();
 
+        //Alterar o highlight para ativar quando ação tiver disponivel e com o item especifico na mão
         Vector3Int targetCell = tileDict.GetFacingCell(transform);
-        if (targetCell != lastInteractiveCell)
-            tileDict.SetHighlight(lastInteractiveCell, false);
-
-        tileDict.SetHighlight(targetCell, true);
-
-        lastInteractiveCell = targetCell;
 
         if (_input.WasPressedThisFrame())
         {
@@ -106,21 +95,14 @@ public class Interactor : MonoBehaviour
     private void TileBasedInteraction(Vector3Int targetCell)
     {
         if (!tileDict.Interactables.ContainsKey(targetCell))
-        {
-            if (tileDict.VerifySoil(targetCell))
-            {
-                Soil soil = new Soil(dev);
-                tileDict.Register(targetCell, soil);
-                dev.AddSoil(soil);
-            }
-            else return;
-        }
+            return;
 
         InventorySlot item = inventory?.GetSelectedItem;
         tileDict.UpdateTile(targetCell, item?.Item, out bool didIt);
             
         if (item != null || item?.Item != null)
-            PlayAnimationWithTool(item.Item.FileCode);
+            if (item.Item is ToolItem)
+                PlayAnimationWithTool((item.Item as ToolItem).ToolType);
 
         if (item.Item != null)
             if (item.Item.ItemType.HasFlag(ItemType.Consumable) & didIt)
@@ -134,24 +116,21 @@ public class Interactor : MonoBehaviour
             }
     }
 
-    private void PlayAnimationWithTool(string toolFileCode)
-    {
-        if (toolFileCode == null)
-            return; 
-        
-        switch (toolFileCode)
+    private void PlayAnimationWithTool(ToolType tool)
+    {   
+        switch (tool)
         {
-            case "hoe": 
+            case ToolType.Hoe: 
                 anim.SetTrigger(lavrarAnim);
                 break;
-            case "watering": 
+            case ToolType.WateringCan: 
                 anim.SetTrigger(regarAnim);
                 break;
-            case "scythe": 
+            case ToolType.Scythe: 
                 anim.SetTrigger(cutAnim);
                 break;
             default:
-                break;
+                return;
         }
 
         StartCoroutine(WaitAnimation());
@@ -169,8 +148,6 @@ public class Interactor : MonoBehaviour
     private void OnDrawGizmos()
     {
         Gizmos.DrawSphere(interactionPoint.position, interactionRange);
-        Gizmos.color = Color.pink;
-        Gizmos.DrawSphere(lastInteractiveCell, 0.1f);
     }
 
     private void Activate()
