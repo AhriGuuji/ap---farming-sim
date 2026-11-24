@@ -32,12 +32,19 @@ public class UICrafting : MonoBehaviour
 
     public void CraftItem()
     {
-        if (inventory.AddItem(new FarmingItem(SelectedCraft.Product)))
-        {
-            foreach(Ingredient ingredient in SelectedCraft.Recipe.Ingredients)
-                inventory.RemoveQuantityOfItems(ingredient.Quantity, ingredient.Item.FileCode);
-        }
-
+        if (SelectedCraft.Product is ToolData)
+            if (inventory.AddItem(new ToolItem(SelectedCraft.Product as ToolData)))
+            {
+                foreach(Ingredient ingredient in SelectedCraft.Recipe.Ingredients)
+                    inventory.RemoveQuantityOfItems(ingredient.Quantity, ingredient.Item.FileCode);
+            }
+        else
+            if (inventory.AddItem(new FarmingItem(SelectedCraft.Product)))
+            {
+                foreach(Ingredient ingredient in SelectedCraft.Recipe.Ingredients)
+                    inventory.RemoveQuantityOfItems(ingredient.Quantity, ingredient.Item.FileCode);
+            }
+            
         SelectCraft(SelectedCraft);
     }
 }

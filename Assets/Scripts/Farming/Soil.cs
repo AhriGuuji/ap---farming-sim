@@ -95,7 +95,7 @@ public class Soil : IInteractable
 
     private bool TryPlantWithStand()
     {
-        if (_isPlowed && _hasStand)
+        if (_isPlowed && _hasStand && _isFree)
         {
             _isPlanted = true;
             return true;
@@ -105,8 +105,9 @@ public class Soil : IInteractable
 
     private bool TryStand()
     {
-    if (_isPlowed && !_isPlanted)
+        if (_isPlowed && !_isPlanted)
         {
+            Debug.Log("Hii");
             _hasStand = true;
             return true;
         }

@@ -14,7 +14,6 @@ public class Smash : MonoBehaviour, IInteractable
 
     public ItemData Interact(Item item, out bool success)
     {
-        Debug.Log(item.Name);
         success = false;
         if (item is not ToolItem) return null;
 
@@ -36,6 +35,7 @@ public class Smash : MonoBehaviour, IInteractable
                 {
                     GameObject drop = Instantiate(dropItem.Prefab, transform.position, Quaternion.identity);
                     Drop dropComponent = drop.GetComponent<Drop>();
+                    dropComponent.enabled = true;
                     dropComponent.DropItem();
                 }
                 gameObject.SetActive(false);

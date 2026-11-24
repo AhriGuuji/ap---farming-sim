@@ -63,6 +63,11 @@ public class TileDictionary : MonoBehaviour
             dev.AddSeed(seed);
                 seed.SetSoil(soil);
         }
+
+        if (soil.IsFree && soil.HasStand && didIt)
+        {
+            Instantiate(item.Prefab, tileLayer.GetCellCenterWorld(targetCell), Quaternion.identity);
+        }
     }
 
     public void Rain()
