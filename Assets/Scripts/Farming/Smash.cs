@@ -14,6 +14,7 @@ public class Smash : MonoBehaviour, IInteractable
 
     public ItemData Interact(Item item, out bool success)
     {
+        Debug.Log(item.Name);
         success = false;
         if (item is not ToolItem) return null;
 

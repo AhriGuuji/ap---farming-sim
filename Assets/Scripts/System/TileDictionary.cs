@@ -32,8 +32,6 @@ public class TileDictionary : MonoBehaviour
 
     public bool VerifySoil(Vector3Int tilePos)
     {
-        Debug.Log(tileLayer.GetTile(tilePos));
-
         if (tileLayer.GetTile(tilePos) == rules.Soil)
             return true;
 
@@ -57,8 +55,9 @@ public class TileDictionary : MonoBehaviour
             tileLayer.SetTile(targetCell, rules.Watered);
         }
 
-        if (soil.IsPlanted && didIt)
+        if (soil.IsFree && soil.IsPlanted && didIt)
         {
+            soil.Occupy();
             GameObject go = Instantiate(item.Prefab, tileLayer.GetCellCenterWorld(targetCell), Quaternion.identity);
             Seed seed = go.GetComponent<Seed>();
             dev.AddSeed(seed);
