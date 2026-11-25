@@ -1,30 +1,21 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Tilemaps;
-using System.Collections.Generic;
 using System.Collections;
-using Unity.Mathematics;
-using System;
 
 public class Interactor : MonoBehaviour
 {
-    [Header("TileMap Settings")]
-    [SerializeField] private TileDictionary tileDict;
+    [Header("Detector")]
+    [SerializeField] private InteractorDetector detector;
     [Header("Input System")]
     [SerializeField] private string inputName = "Interact";
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private PlayerMovement movement;
-    [SerializeField] private Transform interactionPoint;
-    [SerializeField] private float interactionRange;
-    [SerializeField] private LayerMask interactionLayer;
     [Header("Animation Settings")]
     [SerializeField] private Animator anim;
     [SerializeField] private float animationDuration = 0.2f;
     [SerializeField] private string lavrarAnim = "Hoe";
     [SerializeField] private string regarAnim = "Watering";
     [SerializeField] private string cutAnim = "Scythe";
-    [Header("Debug Only")]
-    [SerializeField] private DevKit dev;
     private InputAction _input;
 
     private void Start()
@@ -35,16 +26,12 @@ public class Interactor : MonoBehaviour
     private void Update()
     {
         HandleDirection();
-
-        //Alterar o highlight para ativar quando ação tiver disponivel e com o item especifico na mão
-        Vector3Int targetCell = tileDict.GetFacingCell(transform);
-
         if (_input.WasPressedThisFrame())
         {
             if (GameObjectBasedInteraction())
                 return;
             
-            TileBasedInteraction(targetCell);
+            TileBasedInteraction();
         }
     }
 
@@ -56,25 +43,22 @@ public class Interactor : MonoBehaviour
     }
 
     private bool GameObjectBasedInteraction()
-    {
-        Collider2D hit = Physics2D.OverlapCircle(interactionPoint.position, interactionRange, interactionLayer);
-        
-        if (hit != null && hit.TryGetComponent(out IInteractable interactable))
+    {        
+        if (detector.Target != null)
         {
-            interactable.OnInteract += movement.StartTask;
-            interactable.OnStoppingInteract += movement.QuitTask;
-            interactable.OnInteract += Deactivate;
-            interactable.OnStoppingInteract += Activate;
+            detector.Target.OnInteract += movement.StartTask;
+            detector.Target.OnStoppingInteract += movement.QuitTask;
+            detector.Target.OnInteract += Deactivate;
+            detector.Target.OnStoppingInteract += () => Activate(detector.Target);
             bool didIt = false;
             InventorySlot item = inventory?.GetSelectedItem;
-            ItemData returning = interactable.Interact(item?.Item, out didIt);
+            ItemData returning = detector.Target.Interact(item?.Item, out didIt);
 
-            if (interactable is Seed)
-                if (!(interactable as Seed).IsCollectable)
-                    return false;
+            if (detector.Target is Seed seed &&!seed.IsCollectable)
+                return false;
 
-            if (item.Item != null)
-                if (item.Item.ItemType.HasFlag(ItemType.Consumable) & didIt)
+            if (item?.Item != null)
+                if (item.Item.ItemType.HasFlag(ItemType.Consumable) && didIt)
                     {
                         item.DecrementQuantity();
 
@@ -84,7 +68,7 @@ public class Interactor : MonoBehaviour
                         inventory.RemoveItem();
                     }
             if (returning != null)
-                inventory.AddItem(new FarmingItem(returning));
+                inventory.TryAddItem(returning);
             
             return true;
         }
@@ -92,20 +76,16 @@ public class Interactor : MonoBehaviour
         return false;
     }
 
-    private void TileBasedInteraction(Vector3Int targetCell)
+    private void TileBasedInteraction()
     {
-        if (!tileDict.Interactables.ContainsKey(targetCell))
-            return;
-
         InventorySlot item = inventory?.GetSelectedItem;
-        tileDict.UpdateTile(targetCell, item?.Item, out bool didIt);
+        detector.ChangeTile(item?.Item, out bool didIt);
             
-        if (item != null || item?.Item != null)
-            if (item.Item is ToolItem)
-                PlayAnimationWithTool((item.Item as ToolItem).ToolType);
+        if (item?.Item is ToolItem tool)
+            PlayAnimationWithTool(tool.ToolType);
 
-        if (item.Item != null)
-            if (item.Item.ItemType.HasFlag(ItemType.Consumable) & didIt)
+        if (item?.Item != null)
+            if (item.Item.ItemType.HasFlag(ItemType.Consumable) && didIt)
             {
                 item.DecrementQuantity();
 
@@ -145,14 +125,13 @@ public class Interactor : MonoBehaviour
         movement.QuitTask();
     }
 
-    private void OnDrawGizmos()
-    {
-        Gizmos.DrawSphere(interactionPoint.position, interactionRange);
-    }
-
-    private void Activate()
+    private void Activate(IInteractable interactable)
     {
         enabled = true;
+        interactable.OnInteract -= movement.StartTask;
+        interactable.OnStoppingInteract -= movement.QuitTask;
+        interactable.OnInteract -= Deactivate;
+        interactable.OnStoppingInteract -= () => Activate(interactable);
     }
 
     private void Deactivate()

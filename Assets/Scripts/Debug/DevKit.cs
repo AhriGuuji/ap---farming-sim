@@ -11,7 +11,7 @@ public class DevKit : MonoBehaviour
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private Interactor interactor;
     [SerializeField] private TileDictionary tiles;
-    [SerializeField] private ToolData hoe, scythe, watering, seed, axe;
+    [SerializeField] private ToolData hoe, scythe, watering, seed, axe, pickaxe;
     [SerializeField] private ItemData wheat;
     [SerializeField] private List<Seed> seeds;
     [SerializeField] private GameObject rain;
@@ -25,10 +25,11 @@ public class DevKit : MonoBehaviour
 
         yield return new WaitForSeconds(0.1f);
 
-        inventory.AddItem(new ToolItem(hoe));
-        inventory.AddItem(new ToolItem(scythe));
-        inventory.AddItem(new ToolItem(watering));
-        inventory.AddItem(new ToolItem(axe));
+        inventory.TryAddItem(hoe);
+        inventory.TryAddItem(scythe);
+        inventory.TryAddItem(watering);
+        inventory.TryAddItem(axe);
+        inventory.TryAddItem(pickaxe);
     }
 
     private void Update()
@@ -40,12 +41,12 @@ public class DevKit : MonoBehaviour
 
         if (Keyboard.current.iKey.wasPressedThisFrame)
         {
-            inventory.AddItem(new ToolItem(seed));
+            inventory.TryAddItem(seed);
         }
 
         if (Keyboard.current.kKey.wasPressedThisFrame)
         {
-            inventory.AddItem(new FarmingItem(wheat));
+            inventory.TryAddItem(wheat);
         }
 
         if (Keyboard.current.oKey.wasPressedThisFrame)

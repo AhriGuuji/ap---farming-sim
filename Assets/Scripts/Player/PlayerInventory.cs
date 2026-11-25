@@ -52,8 +52,12 @@ public class PlayerInventory : MonoBehaviour
         }
     }
 
-    public bool AddItem(Item item)
+    public bool TryAddItem(ItemData itemData)
     {  
+        var item = itemData is ToolData 
+                    ? (Item)new ToolItem(itemData as ToolData) 
+                    : new FarmingItem(itemData);
+        
         bool passed = _inventory.AddItem(item);
         uiInventory.UpdateUI();
         return passed;

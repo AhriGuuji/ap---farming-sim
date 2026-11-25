@@ -28,16 +28,17 @@ public class UICrafting : MonoBehaviour
     {
         SelectedCraft = craft;
         validateButton.interactable = craft.CanCraft(inventory.GetItems.ToArray());
+        /*validateButton.interactable = SelectedCraft != null 
+                                        ? craft.CanCraft(inventory.GetItems.ToArray()) 
+                                        : false;*/
     }
 
     public void CraftItem()
     {
-        if (inventory.AddItem(new FarmingItem(SelectedCraft.Product)))
-        {
+        if (inventory.TryAddItem(SelectedCraft.Product))
             foreach(Ingredient ingredient in SelectedCraft.Recipe.Ingredients)
                 inventory.RemoveQuantityOfItems(ingredient.Quantity, ingredient.Item.FileCode);
-        }
-
+            
         SelectCraft(SelectedCraft);
     }
 }

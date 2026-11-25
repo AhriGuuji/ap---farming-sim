@@ -74,7 +74,7 @@ public class UIShop : MonoBehaviour
     {
         if (inventory.Wallet.Spend(item.ShopValue))
         {
-            inventory.AddItem(new FarmingItem(item));
+            inventory.TryAddItem(item);
         }
     }
 
