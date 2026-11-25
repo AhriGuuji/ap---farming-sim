@@ -32,8 +32,8 @@ public class UICrafting : MonoBehaviour
 
     public void CraftItem()
     {
-        if (SelectedCraft.Product is ToolData)
-            if (inventory.AddItem(new ToolItem(SelectedCraft.Product as ToolData)))
+        if (SelectedCraft.Product is ToolData tool)
+            if (inventory.AddItem(new ToolItem(tool)))
             {
                 foreach(Ingredient ingredient in SelectedCraft.Recipe.Ingredients)
                     inventory.RemoveQuantityOfItems(ingredient.Quantity, ingredient.Item.FileCode);

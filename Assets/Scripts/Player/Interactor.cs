@@ -1,10 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Tilemaps;
-using System.Collections.Generic;
 using System.Collections;
-using Unity.Mathematics;
-using System;
 
 public class Interactor : MonoBehaviour
 {
@@ -53,17 +49,16 @@ public class Interactor : MonoBehaviour
             detector.Target.OnInteract += movement.StartTask;
             detector.Target.OnStoppingInteract += movement.QuitTask;
             detector.Target.OnInteract += Deactivate;
-            detector.Target.OnStoppingInteract += Activate;
+            detector.Target.OnStoppingInteract += () => Activate(detector.Target);
             bool didIt = false;
             InventorySlot item = inventory?.GetSelectedItem;
             ItemData returning = detector.Target.Interact(item?.Item, out didIt);
 
-            if (detector.Target is Seed)
-                if (!(detector.Target as Seed).IsCollectable)
-                    return false;
+            if (detector.Target is Seed seed &&!seed.IsCollectable)
+                return false;
 
             if (item?.Item != null)
-                if (item.Item.ItemType.HasFlag(ItemType.Consumable) & didIt)
+                if (item.Item.ItemType.HasFlag(ItemType.Consumable) && didIt)
                     {
                         item.DecrementQuantity();
 
@@ -86,12 +81,11 @@ public class Interactor : MonoBehaviour
         InventorySlot item = inventory?.GetSelectedItem;
         detector.ChangeTile(item?.Item, out bool didIt);
             
-        if (item != null || item?.Item != null)
-            if (item.Item is ToolItem)
-                PlayAnimationWithTool((item.Item as ToolItem).ToolType);
+        if (item?.Item is ToolItem tool)
+            PlayAnimationWithTool(tool.ToolType);
 
-        if (item.Item != null)
-            if (item.Item.ItemType.HasFlag(ItemType.Consumable) & didIt)
+        if (item?.Item != null)
+            if (item.Item.ItemType.HasFlag(ItemType.Consumable) && didIt)
             {
                 item.DecrementQuantity();
 
@@ -131,9 +125,13 @@ public class Interactor : MonoBehaviour
         movement.QuitTask();
     }
 
-    private void Activate()
+    private void Activate(IInteractable interactable)
     {
         enabled = true;
+        interactable.OnInteract -= movement.StartTask;
+        interactable.OnStoppingInteract -= movement.QuitTask;
+        interactable.OnInteract -= Deactivate;
+        interactable.OnStoppingInteract -= () => Activate(interactable);
     }
 
     private void Deactivate()

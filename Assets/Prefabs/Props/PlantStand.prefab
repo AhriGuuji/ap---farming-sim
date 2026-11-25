@@ -164,12 +164,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1837291584990459131}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d05855def8b933c44a53f6a6f801c742, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Drop
   item: {fileID: 11400000, guid: f770e90870ff31c4cac0be3db4146213, type: 2}
+  isCollected: 1
   targetPosition: {fileID: 736726599692493248}
   jumpHeight: 1
 --- !u!1 &2927217837269633407

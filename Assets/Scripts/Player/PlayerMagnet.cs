@@ -16,7 +16,11 @@ public class PlayerMagnet : MonoBehaviour
             Drop itemDrop = itemCollider.GetComponent<Drop>();
             if (itemDrop != null && !itemDrop.IsCollected && itemDrop.CanBeCollected())
             {
-                if (playerInventory.AddItem(new FarmingItem(itemDrop.Item)))
+                var item = itemDrop.Item is ToolData 
+                    ? (Item)new ToolItem(itemDrop.Item as ToolData) 
+                    : new FarmingItem(itemDrop.Item);
+                
+                if (playerInventory.AddItem(item))
                 {
                     itemDrop.Collect();
                     itemDrop.MoveTowardsTarget(transform.position);
