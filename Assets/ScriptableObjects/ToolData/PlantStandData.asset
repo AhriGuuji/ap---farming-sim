@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ToolData
   Name: Plant Stand
   FileCode: plantstand
-  Sprite: {fileID: 21300000, guid: d2693db79b55ee44f84b9f772f8200ce, type: 3}
+  Sprite: {fileID: 3292312392937379113, guid: a134ef277b54df74f87b0165760f9355, type: 3}
   Type: 6
   Value: 0
   ShopValue: 0
   Prefab: {fileID: 1837291584990459131, guid: cc5b045d526867544b90a49450317140, type: 3}
   UIPrefab: {fileID: 0}
-  ToolType: 6
+  ToolType: 7

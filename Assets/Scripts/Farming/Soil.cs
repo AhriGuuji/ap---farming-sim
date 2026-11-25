@@ -107,7 +107,6 @@ public class Soil : IInteractable
     {
         if (_isPlowed && !_isPlanted)
         {
-            Debug.Log("Hii");
             _hasStand = true;
             return true;
         }

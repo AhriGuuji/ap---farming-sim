@@ -68,7 +68,7 @@ public class Interactor : MonoBehaviour
                         inventory.RemoveItem();
                     }
             if (returning != null)
-                inventory.AddItem(new FarmingItem(returning));
+                inventory.TryAddItem(returning);
             
             return true;
         }

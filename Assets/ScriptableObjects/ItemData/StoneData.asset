@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   Name: Stone
   FileCode: stone
-  Sprite: {fileID: 0}
+  Sprite: {fileID: 21300000, guid: 88283531e232ba24ca0bdaced61d8f3d, type: 3}
   Type: 4
   Value: 0
   ShopValue: 0

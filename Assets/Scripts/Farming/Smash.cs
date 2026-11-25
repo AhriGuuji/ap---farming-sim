@@ -17,11 +17,7 @@ public class Smash : MonoBehaviour, IInteractable
         success = false;
         if (item is not ToolItem) return null;
 
-        success = (item as ToolItem).ToolType switch
-        {
-            ToolType.Axe => true,
-            _ => false
-        };
+        success = (item as ToolItem).ToolType == tool.ToolType;
 
         if (success)
         {
