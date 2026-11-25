@@ -3,12 +3,12 @@ using UnityEngine;
 public class Drop : MonoBehaviour
 {
     [SerializeField] private ItemData item;
-    private bool _isCollected = false;
+    [SerializeField] private bool isCollected = false;
     [Header("Animation Through iTween")]
     [SerializeField] private Transform targetPosition;
     [SerializeField] private float jumpHeight = 1.0f;
     public ItemData Item => item;
-    public bool IsCollected => _isCollected;
+    public bool IsCollected => isCollected;
 
     public void DropItem()
     {
@@ -40,11 +40,16 @@ public class Drop : MonoBehaviour
 
     public void Collect()
     {
-        _isCollected = true;
+        isCollected = true;
+    }
+
+    public void EnableCollect()
+    {
+        isCollected = false;
     }
 
     public virtual bool CanBeCollected()
     {
-        return !_isCollected;
+        return !isCollected;
     }
 }

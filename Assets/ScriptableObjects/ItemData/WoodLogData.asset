@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   Name: Wood Log
   FileCode: woodlog
-  Sprite: {fileID: 691770025, guid: feb8d00a24df31a4088fc1c396b90773, type: 3}
+  Sprite: {fileID: 21300000, guid: 8e3c2009dcb41094b9588ea1dbd75bb4, type: 3}
   Type: 4
   Value: 0
   ShopValue: 0

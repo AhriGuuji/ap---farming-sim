@@ -34,7 +34,8 @@ public class Smash : MonoBehaviour, IInteractable
                 for (int i = 0; i < quantityOfDrops; i++)
                 {
                     GameObject drop = Instantiate(dropItem.Prefab, transform.position, Quaternion.identity);
-                    Drop dropComponent = drop.GetComponent<Drop>();
+                    Drop dropComponent = drop.GetComponent<Drop>(); 
+                    dropComponent.EnableCollect();
                     dropComponent.DropItem();
                 }
                 gameObject.SetActive(false);

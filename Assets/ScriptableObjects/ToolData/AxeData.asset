@@ -20,4 +20,4 @@ MonoBehaviour:
   ShopValue: 0
   Prefab: {fileID: 0}
   UIPrefab: {fileID: 0}
-  ToolType: 4
+  ToolType: 5

@@ -4,5 +4,7 @@ public enum ToolType
     Scythe,
     WateringCan,
     Seed,
-    Axe
+    StandSeed,
+    Axe,
+    PlantStand
 }
