@@ -101,8 +101,8 @@ GameObject:
   m_Component:
   - component: {fileID: 6067785240381503844}
   - component: {fileID: 4284211144034086549}
-  - component: {fileID: 5365524303930637534}
   - component: {fileID: 2806717404347218838}
+  - component: {fileID: 8344124978264770181}
   m_Layer: 6
   m_Name: Furnace
   m_TagString: Untagged
@@ -172,20 +172,36 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 992037665
-  m_SortingLayer: 3
+  m_SortingLayer: 6
   m_SortingOrder: 3
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: ef164704ba262e24183e53eea6f0d13e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5f8dd5c488560d0459d35fa1c43f3455, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 2, y: 2}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &5365524303930637534
+--- !u!114 &2806717404347218838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6079764675003727941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6b6b6dfa6adfb143b0e57156608a554, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Mill
+  from: {fileID: 11400000, guid: 9bf502fbae1c135459f285fe6c27a70a, type: 2}
+  to: {fileID: 11400000, guid: 894000331ce7577428db75451ebdbfa2, type: 2}
+  animationDuration: 0.5
+  highlight: {fileID: 3807732840416667344}
+--- !u!61 &8344124978264770181
 BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -219,31 +235,15 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: -0.4322021}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
-    newSize: {x: 1, y: 1}
+    oldSize: {x: 2, y: 2}
+    newSize: {x: 2, y: 2}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 2, y: 1.1355958}
   m_EdgeRadius: 0
---- !u!114 &2806717404347218838
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6079764675003727941}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b6b6b6dfa6adfb143b0e57156608a554, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Mill
-  from: {fileID: 11400000, guid: 9bf502fbae1c135459f285fe6c27a70a, type: 2}
-  to: {fileID: 11400000, guid: 894000331ce7577428db75451ebdbfa2, type: 2}
-  animationDuration: 0.5
-  highlight: {fileID: 3807732840416667344}

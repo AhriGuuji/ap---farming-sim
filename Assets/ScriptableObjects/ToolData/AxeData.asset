@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ToolData
   Name: Axe
   FileCode: axe
-  Sprite: {fileID: -5711848221618334454, guid: ee22379cbf6729a48922decf38fd851a, type: 3}
+  Sprite: {fileID: 21300000, guid: a7afe1f3a93272c42b09a2400e622134, type: 3}
   Type: 2
   Value: 0
   ShopValue: 0

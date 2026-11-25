@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab1597ce79b5bfc488b03cb1e3b363b5, type: 3}
+  m_Name: StoneData
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  Name: Stone
+  FileCode: stone
+  Sprite: {fileID: 0}
+  Type: 4
+  Value: 0
+  ShopValue: 0
+  Prefab: {fileID: 3661107129253411446, guid: 64f29f387f973e342959ecd0ddeb8e05, type: 3}
+  UIPrefab: {fileID: 0}

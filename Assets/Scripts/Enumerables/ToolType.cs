@@ -6,5 +6,6 @@ public enum ToolType
     Seed,
     StandSeed,
     Axe,
+    Pickaxe,
     PlantStand
 }
