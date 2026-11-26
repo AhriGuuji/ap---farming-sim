@@ -37,13 +37,12 @@ namespace DPUtils.Systems.DateTime
         private void Awake()
         {
             DateTime = new DateTime(dateInMonth, season - 1, year, hour, minutes * 10, hour * 60 + minutes * 10);
-            
-            PauseManager.Instance.Register(this);
         }
 
         private void Start()
         {
             OnDateTimeChanged?.Invoke(DateTime);
+            PauseManager.Instance.Register(this);
         }
 
         private void Update()

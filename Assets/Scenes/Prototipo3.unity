@@ -3662,6 +3662,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20e44e28889d5ef48b6f94124e110723, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpriteRotator
+  inputName: Move
   rotationDuration: 1
 --- !u!114 &571466922
 MonoBehaviour:
@@ -23666,33 +23667,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6491214868404681566, guid: f931680e957295646b857f3c4096bb01, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 21300000, guid: 56e86eaf34e99614fbb8353e0c269d86, type: 3}
-    - target: {fileID: 6491214868404681566, guid: f931680e957295646b857f3c4096bb01, type: 3}
-      propertyPath: m_SortingLayer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 6491214868404681566, guid: f931680e957295646b857f3c4096bb01, type: 3}
-      propertyPath: m_SortingLayerID
-      value: -500692683
-      objectReference: {fileID: 0}
-    - target: {fileID: 6841273558930267119, guid: f931680e957295646b857f3c4096bb01, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 9076576133885598592, guid: f931680e957295646b857f3c4096bb01, type: 3}
       propertyPath: m_Name
       value: NPC
-      objectReference: {fileID: 0}
-    - target: {fileID: 9076576133885598592, guid: f931680e957295646b857f3c4096bb01, type: 3}
-      propertyPath: m_Layer
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 9076576133885598592, guid: f931680e957295646b857f3c4096bb01, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
