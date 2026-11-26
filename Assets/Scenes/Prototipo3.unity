@@ -3663,7 +3663,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpriteRotator
   inputName: Move
-  rotationDuration: 1
+  rotationDuration: 0.5
 --- !u!114 &571466922
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23454,6 +23454,14 @@ PrefabInstance:
     - target: {fileID: 4836794552951591217, guid: c35b0423e20c4004080e908906112c5b, type: 3}
       propertyPath: interactionRange
       value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7329537575657039851, guid: c35b0423e20c4004080e908906112c5b, type: 3}
+      propertyPath: moveSpeed.x
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7329537575657039851, guid: c35b0423e20c4004080e908906112c5b, type: 3}
+      propertyPath: moveSpeed.y
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8292469502209871867, guid: c35b0423e20c4004080e908906112c5b, type: 3}
       propertyPath: m_Name
