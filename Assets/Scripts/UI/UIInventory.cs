@@ -33,6 +33,11 @@ public class UIInventory : MonoBehaviour
                     slots[i].sprite = slotSprite;
                     slot = null;
                 }
+                else if (slot.Count == null)
+                {
+                    slots[i].sprite = slot.Item.Sprite;
+                    texts[i].text = null;
+                }
                 else
                 {
                     slots[i].sprite = slot.Item.Sprite;

@@ -46,7 +46,7 @@ public class PlayerInventory : MonoBehaviour
         
         if (scrollValue != 0)
         {
-            _selectedIndex += (int)Mathf.Sign(scrollValue);
+            _selectedIndex -= (int)Mathf.Sign(scrollValue);
             _selectedIndex = Mathf.Clamp(_selectedIndex, 0, inventorySize-1);
             uiInventory.UpdateUI();
         }

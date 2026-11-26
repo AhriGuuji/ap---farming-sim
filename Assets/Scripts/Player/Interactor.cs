@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
+using UnityEngine.EventSystems;
 
 public class Interactor : MonoBehaviour, IPausable
 {
@@ -8,6 +9,7 @@ public class Interactor : MonoBehaviour, IPausable
     [SerializeField] private InteractorDetector detector;
     [Header("Input System")]
     [SerializeField] private string inputName = "Interact";
+    [SerializeField] private string inputMouseName = "InteractMouse";
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private PlayerMovement movement;
     [Header("Animation Settings")]
@@ -17,6 +19,7 @@ public class Interactor : MonoBehaviour, IPausable
     [SerializeField] private string regarAnim = "Watering";
     [SerializeField] private string cutAnim = "Scythe";
     private InputAction _input;
+    private InputAction _mouseInput;
     private bool _isPaused;
 
     private void Start()
@@ -24,6 +27,7 @@ public class Interactor : MonoBehaviour, IPausable
         PauseManager.Instance.Register(this);
         
         _input = InputSystem.actions.FindAction(inputName);
+        _mouseInput = InputSystem.actions.FindAction(inputMouseName);
         _isPaused = false;
     }
 
@@ -32,7 +36,7 @@ public class Interactor : MonoBehaviour, IPausable
         if (_isPaused) return;
 
         HandleDirection();
-        if (_input.WasPressedThisFrame())
+        if (_input.WasPressedThisFrame() || _mouseInput.WasPressedThisFrame() && !EventSystem.current.IsPointerOverGameObject())
         {
             if (GameObjectBasedInteraction())
                 return;

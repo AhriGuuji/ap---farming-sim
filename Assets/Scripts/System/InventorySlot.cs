@@ -1,12 +1,12 @@
 public class InventorySlot
 {
     public Item Item { get; private set; }
-    public int Count { get; private set; }
+    public int? Count { get; private set; }
 
     public InventorySlot(Item item, int count)
     {
         Item = item;
-        Count = count;
+        Count = item.ItemType.HasFlag(ItemType.Tool) ? null : count;
     }
 
     public void IncrementQuantity(int value = 1)
