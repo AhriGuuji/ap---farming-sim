@@ -27,7 +27,7 @@ public class Drop : MonoBehaviour
     {
         iTween.MoveTo(gameObject, iTween.Hash(
             "position", targetPosition,
-            "time", 0.5f,
+            "time", 0.2f,
             "easetype", iTween.EaseType.linear,
             "oncomplete", "OnReachTarget"
         ));

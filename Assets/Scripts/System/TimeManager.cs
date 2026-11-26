@@ -4,7 +4,7 @@ using UnityEngine.Events;
 
 namespace DPUtils.Systems.DateTime
 {
-    public class TimeManager : MonoBehaviour
+    public class TimeManager : MonoBehaviour, IPausable
     {
         [Header("Date & Time Settings")]
         [Range(1, 28)]
@@ -32,9 +32,13 @@ namespace DPUtils.Systems.DateTime
 
         public static UnityAction<DateTime> OnDateTimeChanged;
 
+        private bool _isPaused;
+
         private void Awake()
         {
             DateTime = new DateTime(dateInMonth, season - 1, year, hour, minutes * 10, hour * 60 + minutes * 10);
+            
+            PauseManager.Instance.Register(this);
         }
 
         private void Start()
@@ -44,6 +48,8 @@ namespace DPUtils.Systems.DateTime
 
         private void Update()
         {
+            if (_isPaused) return;
+
             currentTimeBetweenTicks += Time.deltaTime;
 
             if (currentTimeBetweenTicks >= TimeBetweenTicks)
@@ -68,6 +74,16 @@ namespace DPUtils.Systems.DateTime
         public void DayAlreadyChanged()
         {
             DateTime.DayAlreadyChanged();
+        }
+
+        public void Pause()
+        {
+            _isPaused = true;
+        }
+
+        public void Resume()
+        {
+            _isPaused = false;
         }
     }
 

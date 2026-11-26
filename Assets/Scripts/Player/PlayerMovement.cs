@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerMovement : MonoBehaviour
+public class PlayerMovement : MonoBehaviour, IPausable
 {
     [Header("Input System")]
     [SerializeField] private string inputName;
@@ -18,15 +18,21 @@ public class PlayerMovement : MonoBehaviour
     private InputAction _input;
     private bool _doingTask;
     private Vector2 _direction;
+    private bool _isPaused;
 
     private void Start()
     {
+        PauseManager.Instance.Register(this);
+        
         _input = InputSystem.actions.FindAction(inputName);
         _doingTask = false;
+        _isPaused = false;
     }
 
     private void FixedUpdate()
     {
+        if (_isPaused) return;
+
         _direction = _input.ReadValue<Vector2>();
 
         if (_doingTask) 
@@ -61,7 +67,6 @@ public class PlayerMovement : MonoBehaviour
 
         float angle = Vector2.SignedAngle(-transform.up, _direction);
         return angle;
-        //interactor.transform.rotation = Quaternion.Euler(0f, 0f, angle);
     }
 
     public void StartTask()
@@ -72,5 +77,17 @@ public class PlayerMovement : MonoBehaviour
     public void QuitTask()
     {
         _doingTask = false;
+    }
+
+    public void Pause()
+    {
+        _isPaused = true;
+        animator.speed = 0;
+    }
+
+    public void Resume()
+    {
+        _isPaused = false;
+        animator.speed = 1;
     }
 }

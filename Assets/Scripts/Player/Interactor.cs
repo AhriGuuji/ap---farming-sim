@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
 
-public class Interactor : MonoBehaviour
+public class Interactor : MonoBehaviour, IPausable
 {
     [Header("Detector")]
     [SerializeField] private InteractorDetector detector;
@@ -11,20 +11,26 @@ public class Interactor : MonoBehaviour
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private PlayerMovement movement;
     [Header("Animation Settings")]
-    [SerializeField] private Animator anim;
+    [SerializeField] private Animator animator;
     [SerializeField] private float animationDuration = 0.2f;
     [SerializeField] private string lavrarAnim = "Hoe";
     [SerializeField] private string regarAnim = "Watering";
     [SerializeField] private string cutAnim = "Scythe";
     private InputAction _input;
+    private bool _isPaused;
 
     private void Start()
     {
+        PauseManager.Instance.Register(this);
+        
         _input = InputSystem.actions.FindAction(inputName);
+        _isPaused = false;
     }
 
     private void Update()
     {
+        if (_isPaused) return;
+
         HandleDirection();
         if (_input.WasPressedThisFrame())
         {
@@ -101,13 +107,13 @@ public class Interactor : MonoBehaviour
         switch (tool)
         {
             case ToolType.Hoe: 
-                anim.SetTrigger(lavrarAnim);
+                animator.SetTrigger(lavrarAnim);
                 break;
             case ToolType.WateringCan: 
-                anim.SetTrigger(regarAnim);
+                animator.SetTrigger(regarAnim);
                 break;
             case ToolType.Scythe: 
-                anim.SetTrigger(cutAnim);
+                animator.SetTrigger(cutAnim);
                 break;
             default:
                 return;
@@ -137,5 +143,17 @@ public class Interactor : MonoBehaviour
     private void Deactivate()
     {
         enabled = false;
+    }
+
+    public void Pause()
+    {
+        _isPaused = true;
+        animator.speed = 0;
+    }
+
+    public void Resume()
+    {
+        _isPaused = false;
+        animator.speed = 1;
     }
 }   

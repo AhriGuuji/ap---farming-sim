@@ -14,6 +14,13 @@ public class UICrafting : MonoBehaviour
 
     //public event Action OnSelectCraft;
 
+    private void Start()
+    {
+        CloseMenu();
+        validateButton.interactable = false;
+        PauseManager.Instance.RegisterMenu(craftMenu);
+    }
+
     public void OpenMenu()
     {
         craftMenu.SetActive(true);

@@ -3,12 +3,21 @@ using UnityEngine.InputSystem;
 
 public class SpriteRotator : MonoBehaviour
 {
-    [SerializeField] private float rotationDuration = 1f;  // how long the rotation lasts, in seconds
-    private bool _isRotating = false;  // to prevent overlapping rotations
+    [SerializeField] private string inputName = "Move";
+    [SerializeField] private float rotationDuration = 1f;
+    private bool _isRotating = false;
+    private InputAction _input;
+
+    private void Start()
+    {
+        _input = InputSystem.actions.FindAction(inputName);
+    }
 
     void Update()
     {
-        if (Keyboard.current.rightArrowKey.wasPressedThisFrame && !_isRotating)
+        Vector2 inputVector = _input.ReadValue<Vector2>();
+
+        if (inputVector.x > 0 && !_isRotating)
         {
             _isRotating = true;
             iTween.RotateTo(gameObject, iTween.Hash(
@@ -19,7 +28,7 @@ public class SpriteRotator : MonoBehaviour
                 "oncomplete", "ResetRotationFlag"
             ));
         }
-        if (Keyboard.current.leftArrowKey.wasPressedThisFrame && !_isRotating)
+        if (inputVector.x < 0 && !_isRotating)
         {
             _isRotating = true;
             iTween.RotateTo(gameObject, iTween.Hash(
@@ -34,6 +43,6 @@ public class SpriteRotator : MonoBehaviour
 
     private void ResetRotationFlag()
     {
-        _isRotating = false;  // reset the flag when rotation is complete
+        _isRotating = false;
     }
 }

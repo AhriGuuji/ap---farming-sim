@@ -18,6 +18,13 @@ public class UIShop : MonoBehaviour
     private List<GameObject> _itemsToSell;
     private bool _canBuy;
 
+    private void Start()
+    {
+        _itemsToSell = new List<GameObject>();
+        PauseManager.Instance.RegisterMenu(buyMenu);
+        PauseManager.Instance.RegisterMenu(sellMenu);
+    }
+
     [YarnCommand("buy")]
     public void OpenBuyMenu()
     {
@@ -89,10 +96,7 @@ public class UIShop : MonoBehaviour
 
     public void SpendCraft(int value)
     {
-        if (inventory.Wallet.Spend(value))
-        {
-            _canBuy = true;
-        }
+        _canBuy = inventory.Wallet.Spend(value);
     }
 
     public void UpdateWallet()
