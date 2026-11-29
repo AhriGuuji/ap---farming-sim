@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Yarn.Unity;
 
-public class UIShop : MonoBehaviour
+public class UIShop : MonoBehaviour, IMenu
 {
     [SerializeField] private GameObject buyMenu;
     [SerializeField] private GameObject sellMenu;
@@ -21,22 +21,32 @@ public class UIShop : MonoBehaviour
     private void Start()
     {
         _itemsToSell = new List<GameObject>();
-        PauseManager.Instance.RegisterMenu(buyMenu);
-        PauseManager.Instance.RegisterMenu(sellMenu);
+        PauseManager.Instance.RegisterMenu(this);
+    }
+
+    public void OpenMenu()
+    {
+        PauseManager.Instance.OnOpenMenu();
+    }
+
+    public void CloseMenu()
+    {
+        PauseManager.Instance.OnCloseMenu();
     }
 
     public void OpenBuyMenu()
     {
         if (!PauseManager.Instance.IsPaused)
-            PauseManager.Instance.FreezeGame();
+            PauseManager.Instance.MenuTogglePause();
         buyMenu.SetActive(true);
+        OpenMenu();
     }
 
     [YarnCommand("sell")]
     public void OpenSellMenu()
     {
         if (!PauseManager.Instance.IsPaused)
-            PauseManager.Instance.FreezeGame();
+            PauseManager.Instance.MenuTogglePause();
         _itemsToSell = new ();
         
         foreach (InventorySlot item in inventory.GetItems)
@@ -51,18 +61,20 @@ public class UIShop : MonoBehaviour
             button.onClick.AddListener(() => inventory.Wallet.Gain(item.Item.Value));
         }
         sellMenu.SetActive(true);
+        OpenMenu();
     }
 
     public void CloseBuyMenu()
     {
-        PauseManager.Instance.FreezeGame();
+        PauseManager.Instance.MenuTogglePause();
         buyMenu.SetActive(false);
         dialogueRunner.StartDialogue("NPC");
+        CloseMenu();
     }
 
     public void CloseSellMenu()
     {
-        PauseManager.Instance.FreezeGame();
+        PauseManager.Instance.MenuTogglePause();
         sellMenu.SetActive(false);
         foreach(GameObject go in _itemsToSell)
         {
@@ -70,6 +82,7 @@ public class UIShop : MonoBehaviour
         }
         _itemsToSell.Clear();
         dialogueRunner.StartDialogue("NPC");
+        CloseMenu();
     }
 
     private void SellItem(InventorySlot item, GameObject obj)

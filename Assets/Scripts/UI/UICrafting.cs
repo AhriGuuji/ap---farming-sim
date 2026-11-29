@@ -3,7 +3,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class UICrafting : MonoBehaviour
+public class UICrafting : MonoBehaviour, IMenu
 {
     [SerializeField] private GameObject craftMenu;
     [SerializeField] private Button validateButton;
@@ -16,22 +16,21 @@ public class UICrafting : MonoBehaviour
 
     private void Start()
     {
-        CloseMenu();
         validateButton.interactable = false;
-        PauseManager.Instance.RegisterMenu(craftMenu);
+        PauseManager.Instance.RegisterMenu(this);
     }
 
     public void OpenMenu()
     {
         if (!PauseManager.Instance.IsPaused)
-            PauseManager.Instance.FreezeGame();
+            PauseManager.Instance.MenuTogglePause();
         craftMenu.SetActive(true);
     }
 
     public void CloseMenu()
     {
         craftMenu.SetActive(false);
-        PauseManager.Instance.FreezeGame();
+        PauseManager.Instance.MenuTogglePause();
     }
 
     public void SelectCraft(Craft craft)

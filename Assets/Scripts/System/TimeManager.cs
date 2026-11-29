@@ -8,27 +8,24 @@ namespace DPUtils.Systems.DateTime
     {
         [Header("Date & Time Settings")]
         [Range(1, 28)]
-        public int dateInMonth;
+        [SerializeField] private int dateInMonth;
         [Range(1, 4)]
-        public int season;
+        [SerializeField] private int season;
         [Range(1, 99)]
-        public int year;
+        [SerializeField] private int year;
         [Range(0, 24)]
-        public int hour;
+        [SerializeField] private int hour;
         [Range(0, 6)]
-        public int minutes;
+        [SerializeField] private int minutes;
 
 
         private DateTime DateTime;
         public DateTime GetDateTime => DateTime;
 
         [Header("Tick Settings")]
-        public int TickMinutesIncrease = 10;
-        public float TimeBetweenTicks = 1;
+        [SerializeField] private int TickMinutesIncrease = 10;
+        [SerializeField] private float TimeBetweenTicks = 1;
         private float currentTimeBetweenTicks = 0;
-
-        [Header("Debug Only")]
-        //[SerializeField] private DevKit dev;
 
         public static UnityAction<DateTime> OnDateTimeChanged;
 

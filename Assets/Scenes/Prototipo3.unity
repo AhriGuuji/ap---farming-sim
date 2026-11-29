@@ -1745,8 +1745,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 162586862}
-  - component: {fileID: 162586864}
-  - component: {fileID: 162586863}
   m_Layer: 5
   m_Name: Clock
   m_TagString: Untagged
@@ -1778,80 +1776,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &162586863
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 162586861}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b09cf53cf9bec1d4fb62dfa73e63f2fd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TimeManager
-  dateInMonth: 1
-  season: 1
-  year: 1
-  hour: 12
-  minutes: 0
-  TickMinutesIncrease: 10
-  TimeBetweenTicks: 1
---- !u!114 &162586864
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 162586861}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b2e1c0da983cfa43bb8123ab92cc835, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ClockManager
-  ClockFace: {fileID: 256703759}
-  Date: {fileID: 1850545918}
-  Time: {fileID: 47279600}
-  Season: {fileID: 427260565}
-  Week: {fileID: 0}
-  weatherSprite: {fileID: 0}
-  weatherSprites: []
-  sunlight: {fileID: 619394801}
-  nightIntensity: 0.2
-  dayIntensity: 1
-  dayNightCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: -2.0213249
-      outSlope: -2.0213249
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.49990284
-      value: -0.010466099
-      inSlope: -0.0003926754
-      outSlope: -0.0003926754
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 2.0205395
-      outSlope: 2.0205395
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!1 &164214135
 GameObject:
   m_ObjectHideFlags: 0
@@ -13671,6 +13595,8 @@ GameObject:
   - component: {fileID: 1283824491}
   - component: {fileID: 1283824492}
   - component: {fileID: 1283824493}
+  - component: {fileID: 1283824495}
+  - component: {fileID: 1283824494}
   m_Layer: 0
   m_Name: Manager
   m_TagString: Untagged
@@ -13748,7 +13674,7 @@ MonoBehaviour:
   seeds: []
   rain: {fileID: 1185970014}
   rainChance: 0.14
-  timeManager: {fileID: 162586863}
+  timeManager: {fileID: 1283824494}
 --- !u!114 &1283824491
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13793,6 +13719,80 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CustomCursor
   cursorOffset: {x: 0, y: 0}
   customCursorTexture: {fileID: 0}
+--- !u!114 &1283824494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1283824487}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b09cf53cf9bec1d4fb62dfa73e63f2fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TimeManager
+  dateInMonth: 1
+  season: 1
+  year: 1
+  hour: 12
+  minutes: 0
+  TickMinutesIncrease: 10
+  TimeBetweenTicks: 1
+--- !u!114 &1283824495
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1283824487}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b2e1c0da983cfa43bb8123ab92cc835, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClockManager
+  ClockFace: {fileID: 256703759}
+  Date: {fileID: 1850545918}
+  Time: {fileID: 47279600}
+  Season: {fileID: 427260565}
+  Week: {fileID: 0}
+  weatherSprite: {fileID: 0}
+  weatherSprites: []
+  sunlight: {fileID: 619394801}
+  nightIntensity: 0.2
+  dayIntensity: 1
+  dayNightCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: -2.0213249
+      outSlope: -2.0213249
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.49990284
+      value: -0.010466099
+      inSlope: -0.0003926754
+      outSlope: -0.0003926754
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 2.0205395
+      outSlope: 2.0205395
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1295338599
 GameObject:
   m_ObjectHideFlags: 0
