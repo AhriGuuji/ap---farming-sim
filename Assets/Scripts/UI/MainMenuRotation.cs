@@ -20,6 +20,9 @@ public class MainMenuRotation : MonoBehaviour
 
     void Update()
     {
+        if (PauseManager.Instance.ExistOpenMenu)
+            return;
+
         Vector2 inputVector = _input.ReadValue<Vector2>();
 
         if (inputVector.x > 0 && !_isRotating)

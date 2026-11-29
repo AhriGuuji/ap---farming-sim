@@ -4,7 +4,7 @@ using UnityEngine.UI;
 using System.Collections;
 using TMPro;
 
-public class UIInventory : MonoBehaviour
+public class UIInventory : MonoBehaviour, IMenu
 {
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private GameObject inventoryMenu;
@@ -18,20 +18,23 @@ public class UIInventory : MonoBehaviour
     private IEnumerator Start()
     {
         yield return new WaitForSeconds(0.1f);
+        PauseManager.Instance.RegisterMenu(this);
         UpdateUI();
     }
 
     public void OpenMenu()
     {
         if (!PauseManager.Instance.IsPaused)
-            PauseManager.Instance.FreezeGame();
+            PauseManager.Instance.MenuTogglePause();
         inventoryMenu.SetActive(true);
+        PauseManager.Instance.OnOpenMenu();
     }
 
     public void CloseMenu()
     {
         inventoryMenu.SetActive(false);
-        PauseManager.Instance.FreezeGame();
+        PauseManager.Instance.MenuTogglePause();
+        PauseManager.Instance.OnCloseMenu();
     }
     
     public void UpdateUI()

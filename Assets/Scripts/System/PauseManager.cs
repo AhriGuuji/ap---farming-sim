@@ -2,14 +2,16 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
 using System.Linq;
+using System;
 
 public class PauseManager : MonoBehaviour
 {
     public static PauseManager Instance { get; private set; }
 
     private readonly HashSet<IPausable> _pausables = new HashSet<IPausable>();
-    private readonly HashSet<GameObject> _otherMenus = new HashSet<GameObject>();
+    private readonly HashSet<IMenu> _otherMenus = new HashSet<IMenu>();
     public bool IsPaused { get; private set; }
+    public bool ExistOpenMenu { get; private set; }
 
     [SerializeField] private string pauseActionName = "Pause";
     [SerializeField] private GameObject pauseMenu;
@@ -36,9 +38,19 @@ public class PauseManager : MonoBehaviour
         TogglePause();
     }
 
+    public void OnOpenMenu()
+    {
+        ExistOpenMenu = !ExistOpenMenu;
+    }
+
+    public void OnCloseMenu()
+    {
+        ExistOpenMenu = !ExistOpenMenu;
+    }
+
     public void TogglePause()
     {
-        if (_otherMenus.Any(menu => menu.activeSelf)) return;
+        if (ExistOpenMenu) return;
 
         IsPaused = !IsPaused;
 
@@ -51,7 +63,7 @@ public class PauseManager : MonoBehaviour
         pauseMenu.SetActive(IsPaused);
     }
 
-    public void FreezeGame()
+    public void MenuTogglePause()
     {
         IsPaused = !IsPaused;
 
@@ -60,6 +72,8 @@ public class PauseManager : MonoBehaviour
             if (IsPaused) pausable.Pause();
             else          pausable.Resume();
         }
+
+        pauseMenu.SetActive(IsPaused);
     }
 
     public void Register(IPausable pausable)
@@ -77,16 +91,14 @@ public class PauseManager : MonoBehaviour
         _pausables.Remove(pausable);
     }
 
-    public void RegisterMenu(GameObject menu)
+    public void RegisterMenu(IMenu menu)
     {
         if (menu == null) return;
         
         _otherMenus.Add(menu);
-
-        if (IsPaused) menu.SetActive(false);
     }
 
-    public void UnregisterMenu(GameObject menu)
+    public void UnregisterMenu(IMenu menu)
     {
         if (menu == null) return;
         _otherMenus.Remove(menu);
