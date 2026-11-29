@@ -31,8 +31,10 @@ public class PlayerInventory : MonoBehaviour
     {
         _inventory = new Inventory(inventorySize);
         _wallet = new MoneyWallet(initialMoney);
+
         _wallet.OnMoneyChange += uiInventory.UpdateUI;
         _wallet.OnMoneyChange += uiShop.UpdateWallet;
+
         uiShop.UpdateWallet();
 
         _selectedIndex = 0;

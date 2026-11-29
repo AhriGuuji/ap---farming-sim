@@ -39,7 +39,7 @@ public class DevKit : MonoBehaviour
 
         }
 
-        if (Keyboard.current.iKey.wasPressedThisFrame)
+        if (Keyboard.current.jKey.wasPressedThisFrame)
         {
             inventory.TryAddItem(seed);
         }

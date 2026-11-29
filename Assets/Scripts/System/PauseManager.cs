@@ -51,6 +51,17 @@ public class PauseManager : MonoBehaviour
         pauseMenu.SetActive(IsPaused);
     }
 
+    public void FreezeGame()
+    {
+        IsPaused = !IsPaused;
+
+        foreach (IPausable pausable in _pausables)
+        {
+            if (IsPaused) pausable.Pause();
+            else          pausable.Resume();
+        }
+    }
+
     public void Register(IPausable pausable)
     {
         if (pausable == null) return;

@@ -18,7 +18,7 @@ public class InventorySlot
     {
         Count -= value;
 
-        if (Count >= 0)
+        if (Count <= 0)
             return true;
         
         return false;

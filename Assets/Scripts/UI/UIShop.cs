@@ -25,15 +25,18 @@ public class UIShop : MonoBehaviour
         PauseManager.Instance.RegisterMenu(sellMenu);
     }
 
-    [YarnCommand("buy")]
     public void OpenBuyMenu()
     {
+        if (!PauseManager.Instance.IsPaused)
+            PauseManager.Instance.FreezeGame();
         buyMenu.SetActive(true);
     }
 
     [YarnCommand("sell")]
     public void OpenSellMenu()
     {
+        if (!PauseManager.Instance.IsPaused)
+            PauseManager.Instance.FreezeGame();
         _itemsToSell = new ();
         
         foreach (InventorySlot item in inventory.GetItems)
@@ -52,12 +55,14 @@ public class UIShop : MonoBehaviour
 
     public void CloseBuyMenu()
     {
+        PauseManager.Instance.FreezeGame();
         buyMenu.SetActive(false);
         dialogueRunner.StartDialogue("NPC");
     }
 
     public void CloseSellMenu()
     {
+        PauseManager.Instance.FreezeGame();
         sellMenu.SetActive(false);
         foreach(GameObject go in _itemsToSell)
         {

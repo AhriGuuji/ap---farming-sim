@@ -23,12 +23,15 @@ public class UICrafting : MonoBehaviour
 
     public void OpenMenu()
     {
+        if (!PauseManager.Instance.IsPaused)
+            PauseManager.Instance.FreezeGame();
         craftMenu.SetActive(true);
     }
 
     public void CloseMenu()
     {
         craftMenu.SetActive(false);
+        PauseManager.Instance.FreezeGame();
     }
 
     public void SelectCraft(Craft craft)

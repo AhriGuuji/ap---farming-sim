@@ -7,52 +7,105 @@ using TMPro;
 public class UIInventory : MonoBehaviour
 {
     [SerializeField] private PlayerInventory inventory;
-    [SerializeField] private Image[] slots;
-    [SerializeField] private TextMeshProUGUI[] texts;
+    [SerializeField] private GameObject inventoryMenu;
+    [SerializeField] private Image[] inventorySlots;
+    [SerializeField] private Image[] hotbarSlots;
+    [SerializeField] private TextMeshProUGUI[] inventoryTexts;
+    [SerializeField] private TextMeshProUGUI[] hotbarTexts;
     [SerializeField] private Image[] selectableSlots;
-    [SerializeField] private Sprite selectedSprite, slotSprite;
+    [SerializeField] private Sprite slotSprite;
 
     private IEnumerator Start()
     {
         yield return new WaitForSeconds(0.1f);
         UpdateUI();
     }
+
+    public void OpenMenu()
+    {
+        if (!PauseManager.Instance.IsPaused)
+            PauseManager.Instance.FreezeGame();
+        inventoryMenu.SetActive(true);
+    }
+
+    public void CloseMenu()
+    {
+        inventoryMenu.SetActive(false);
+        PauseManager.Instance.FreezeGame();
+    }
     
     public void UpdateUI()
     {
-        for (int i = 0; i < slots.Count(); i++)
+        for (int i = 0; i < inventorySlots.Count(); i++)
         {
             InventorySlot slot = inventory.GetItems[i];
-            texts[i].text = "";
+            inventoryTexts[i].text = "";
 
             if(slot != null)
             {
                 if (slot.Count <= 0)
                 {
                     slot.Clear();
-                    slots[i].sprite = slotSprite;
+                    inventorySlots[i].sprite = slotSprite;
                     slot = null;
+                    if (DoesHotbarShow(i))
+                        CopyToHotbar(i, slotSprite, null);
+
                 }
                 else if (slot.Count == null)
                 {
-                    slots[i].sprite = slot.Item.Sprite;
-                    texts[i].text = null;
+                    inventorySlots[i].sprite = slot.Item.Sprite;
+                    inventoryTexts[i].text = null;
+                    if (DoesHotbarShow(i))
+                        CopyToHotbar(i, slot.Item.Sprite, null);
                 }
                 else
                 {
-                    slots[i].sprite = slot.Item.Sprite;
-                    texts[i].text = slot.Count.ToString();
+                    inventorySlots[i].sprite = slot.Item.Sprite;
+                    inventoryTexts[i].text = slot.Count.ToString();
+                    if (DoesHotbarShow(i))
+                        CopyToHotbar(i, slot.Item.Sprite, slot.Count.ToString());
                 }
             }
 
-            selectableSlots[i].enabled = false;
+            if (DoesHotbarShow(i))
+                selectableSlots[i].enabled = false;
         }
 
-        selectableSlots[inventory.SelectedIndex].enabled = true;
+        if (DoesHotbarShow(inventory.SelectedIndex))
+            selectableSlots[inventory.SelectedIndex].enabled = true;
+    }
+
+    private bool DoesHotbarShow(int indx)
+    {
+        if (indx < hotbarSlots.Count())
+            return true;
+        
+        return false;
+    }
+
+    private void CopyToHotbar(int idx, Sprite sprite, string text)
+    {
+        hotbarSlots[idx].sprite = sprite;
+        hotbarTexts[idx].text = text;
     }
 
     public void SelectItem(int index)
     {
-        inventory.SelectItem(index);
+        if (DoesHotbarShow(index))
+            inventory.SelectItem(index);
+    }
+
+    public void OnGrab()
+    {
+        //CustomCursor.Instance.UpdateExtraSprite(inventory.GetSelectedItem?.Item.Sprite, 0.7f);
+    }
+
+    public void TrashItem()
+    {
+        InventorySlot itemSlot = inventory.GetSelectedItem;
+        if (itemSlot != null 
+            && !itemSlot.Item.ItemType.HasFlag(ItemType.Tool))
+                inventory.RemoveQuantityOfItems((int)itemSlot.Count, itemSlot.Item.FileCode);
     }
 }
