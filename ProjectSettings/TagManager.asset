@@ -41,32 +41,14 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: Dirt
-    uniqueID: 1346170187
+  - name: Background
+    uniqueID: 546504775
     locked: 0
-  - name: FarmTiles
-    uniqueID: 666442335
+  - name: Middle Ground
+    uniqueID: 913784329
     locked: 0
-  - name: RockyDirt
-    uniqueID: 2096965215
-    locked: 0
-  - name: Grass
-    uniqueID: 1277909463
-    locked: 0
-  - name: Walls
-    uniqueID: 2123568795
-    locked: 0
-  - name: Props
-    uniqueID: 992037665
-    locked: 0
-  - name: NPCs
-    uniqueID: 3794274613
-    locked: 0
-  - name: Main Character
-    uniqueID: 685637311
-    locked: 0
-  - name: Effects
-    uniqueID: 8517267
+  - name: Foreground
+    uniqueID: 1190163079
     locked: 0
   m_RenderingLayers:
   - Default
