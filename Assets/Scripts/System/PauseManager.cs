@@ -72,8 +72,6 @@ public class PauseManager : MonoBehaviour
             if (IsPaused) pausable.Pause();
             else          pausable.Resume();
         }
-
-        pauseMenu.SetActive(IsPaused);
     }
 
     public void Register(IPausable pausable)
