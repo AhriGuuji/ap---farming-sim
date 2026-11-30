@@ -13,7 +13,7 @@ public class InteractorDetector : MonoBehaviour
     [SerializeField] private Transform player;
     [Header("Debug")]
     [SerializeField] private DevKit dev;
-    private Vector3Int _lastInteractiveCell;
+    private Vector3Int _lastHighlightedCell;
     private Vector3Int _targetCell;
     private Highlight _lastTargetHighlight;
 
@@ -54,16 +54,16 @@ public class InteractorDetector : MonoBehaviour
         if (tileDictionary.Interactables.ContainsKey(_targetCell))
             ShowHighlight(_targetCell);
         else
-            tileDictionary.SetHighlight(_lastInteractiveCell, false);
+            tileDictionary.SetHighlight(_lastHighlightedCell, false);
     }
 
     private void ShowHighlight(Vector3Int targetCell)
     {
-        tileDictionary.SetHighlight(_lastInteractiveCell, false);
+        tileDictionary.SetHighlight(_lastHighlightedCell, false);
 
         tileDictionary.SetHighlight(targetCell, true);
 
-        _lastInteractiveCell = targetCell;
+        _lastHighlightedCell = targetCell;
     }
 
     public void ChangeTile(Item item, out bool done)

@@ -14,6 +14,8 @@ public class TileDictionary : MonoBehaviour
     public void Register(Vector3Int cell, Soil target) => interactables[cell] = target;
     public void Unregister(Vector3Int cell) => interactables.Remove(cell);
 
+    private const float HALF_TILE = 0.5f;
+
     private void Start()
     {
         interactables = new();
@@ -21,7 +23,7 @@ public class TileDictionary : MonoBehaviour
 
     public Vector3Int GetFacingCell(Transform target)
     {
-        Vector3 targetWorldPos = target.position + -target.up * 0.5f;
+        Vector3 targetWorldPos = target.position + -target.up * HALF_TILE;
         return tileLayer.WorldToCell(targetWorldPos);
     }
 

@@ -62,6 +62,9 @@ namespace DPUtils.Systems.DateTime
             DateTime.AdvanceMinutes(TickMinutesIncrease);
 
             OnDateTimeChanged?.Invoke(DateTime);
+
+            if (DateTime.HasDayChanged)
+                SkipDay();
         }
 
         public void SkipDay()
