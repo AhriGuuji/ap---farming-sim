@@ -18,21 +18,18 @@ public class PlayerMovement : MonoBehaviour, IPausable
     private InputAction _input;
     private bool _doingTask;
     private Vector2 _direction;
-    private bool _isPaused;
 
     private void Start()
     {
-        PauseManager.Instance.Register(this);
+        if (PauseManager.Instance != null)
+            PauseManager.Instance.Register(this);
         
         _input = InputSystem.actions.FindAction(inputName);
         _doingTask = false;
-        _isPaused = false;
     }
 
     private void FixedUpdate()
     {
-        if (_isPaused) return;
-
         _direction = _input.ReadValue<Vector2>();
 
         if (_doingTask) 
@@ -81,13 +78,14 @@ public class PlayerMovement : MonoBehaviour, IPausable
 
     public void Pause()
     {
-        _isPaused = true;
+        enabled = false;
+        rigidBody.linearVelocity = Vector2.zero;
         animator.speed = 0;
     }
 
     public void Resume()
     {
-        _isPaused = false;
+        enabled = true;
         animator.speed = 1;
     }
 }

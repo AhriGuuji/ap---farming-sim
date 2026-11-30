@@ -24,7 +24,8 @@ public class Interactor : MonoBehaviour, IPausable
 
     private void Start()
     {
-        PauseManager.Instance.Register(this);
+        if (PauseManager.Instance != null)
+            PauseManager.Instance.Register(this);
         
         _input = InputSystem.actions.FindAction(inputName);
         _mouseInput = InputSystem.actions.FindAction(inputMouseName);

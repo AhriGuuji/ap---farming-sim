@@ -28,6 +28,7 @@ public class PauseManager : MonoBehaviour
         Instance = this;
         
         _pauseInput = InputSystem.actions.FindAction(pauseActionName);
+        ExistOpenMenu = false;
     }
 
     private void OnEnable() => _pauseInput.performed += OnPauseInput;
@@ -36,16 +37,6 @@ public class PauseManager : MonoBehaviour
     private void OnPauseInput(InputAction.CallbackContext context)
     {
         TogglePause();
-    }
-
-    public void OnOpenMenu()
-    {
-        ExistOpenMenu = !ExistOpenMenu;
-    }
-
-    public void OnCloseMenu()
-    {
-        ExistOpenMenu = !ExistOpenMenu;
     }
 
     public void TogglePause()
@@ -65,7 +56,12 @@ public class PauseManager : MonoBehaviour
 
     public void MenuTogglePause()
     {
-        IsPaused = !IsPaused;
+        ExistOpenMenu = !ExistOpenMenu;
+
+        if(!ExistOpenMenu && !pauseMenu.activeSelf)
+            IsPaused = !IsPaused;
+        else
+            IsPaused = true;
 
         foreach (IPausable pausable in _pausables)
         {
@@ -92,6 +88,8 @@ public class PauseManager : MonoBehaviour
     public void RegisterMenu(IMenu menu)
     {
         if (menu == null) return;
+
+        menu.OnMenuChange += MenuTogglePause;
         
         _otherMenus.Add(menu);
     }

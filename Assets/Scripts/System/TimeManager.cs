@@ -42,7 +42,8 @@ namespace DPUtils.Systems.DateTime
         private void Start()
         {
             OnDateTimeChanged?.Invoke(DateTime);
-            PauseManager.Instance.Register(this);
+            if (PauseManager.Instance != null)
+                PauseManager.Instance.Register(this);
         }
 
         private void Update()

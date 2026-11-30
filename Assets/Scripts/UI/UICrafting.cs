@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -9,6 +10,8 @@ public class UICrafting : MonoBehaviour, IMenu
     [SerializeField] private Button validateButton;
     [Header("For Test Only")]
     [SerializeField] private PlayerInventory inventory;
+
+    public event Action OnMenuChange;
 
     public Craft SelectedCraft { get; private set; }
 
@@ -22,15 +25,14 @@ public class UICrafting : MonoBehaviour, IMenu
 
     public void OpenMenu()
     {
-        if (!PauseManager.Instance.IsPaused)
-            PauseManager.Instance.MenuTogglePause();
+        OnMenuChange?.Invoke();
         craftMenu.SetActive(true);
     }
 
     public void CloseMenu()
     {
         craftMenu.SetActive(false);
-        PauseManager.Instance.MenuTogglePause();
+        OnMenuChange?.Invoke();
     }
 
     public void SelectCraft(Craft craft)

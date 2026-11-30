@@ -18,6 +18,8 @@ public class UIShop : MonoBehaviour, IMenu
     private List<GameObject> _itemsToSell;
     private bool _canBuy;
 
+    public event Action OnMenuChange;
+
     private void Start()
     {
         _itemsToSell = new List<GameObject>();
@@ -26,18 +28,16 @@ public class UIShop : MonoBehaviour, IMenu
 
     public void OpenMenu()
     {
-        PauseManager.Instance.OnOpenMenu();
+        OnMenuChange?.Invoke();
     }
 
     public void CloseMenu()
     {
-        PauseManager.Instance.OnCloseMenu();
+        OnMenuChange?.Invoke();
     }
 
     public void OpenBuyMenu()
     {
-        if (!PauseManager.Instance.IsPaused)
-            PauseManager.Instance.MenuTogglePause();
         buyMenu.SetActive(true);
         OpenMenu();
     }
@@ -45,8 +45,6 @@ public class UIShop : MonoBehaviour, IMenu
     [YarnCommand("sell")]
     public void OpenSellMenu()
     {
-        if (!PauseManager.Instance.IsPaused)
-            PauseManager.Instance.MenuTogglePause();
         _itemsToSell = new ();
         
         foreach (InventorySlot item in inventory.GetItems)
@@ -66,7 +64,6 @@ public class UIShop : MonoBehaviour, IMenu
 
     public void CloseBuyMenu()
     {
-        PauseManager.Instance.MenuTogglePause();
         buyMenu.SetActive(false);
         dialogueRunner.StartDialogue("NPC");
         CloseMenu();
@@ -74,7 +71,6 @@ public class UIShop : MonoBehaviour, IMenu
 
     public void CloseSellMenu()
     {
-        PauseManager.Instance.MenuTogglePause();
         sellMenu.SetActive(false);
         foreach(GameObject go in _itemsToSell)
         {

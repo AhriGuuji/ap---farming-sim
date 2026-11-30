@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 using TMPro;
+using System;
 
 public class UIInventory : MonoBehaviour, IMenu
 {
@@ -15,6 +16,8 @@ public class UIInventory : MonoBehaviour, IMenu
     [SerializeField] private Image[] selectableSlots;
     [SerializeField] private Sprite slotSprite;
 
+    public event Action OnMenuChange;
+
     private IEnumerator Start()
     {
         yield return new WaitForSeconds(0.1f);
@@ -24,17 +27,14 @@ public class UIInventory : MonoBehaviour, IMenu
 
     public void OpenMenu()
     {
-        if (!PauseManager.Instance.IsPaused)
-            PauseManager.Instance.MenuTogglePause();
+        OnMenuChange?.Invoke();
         inventoryMenu.SetActive(true);
-        PauseManager.Instance.OnOpenMenu();
     }
 
     public void CloseMenu()
     {
         inventoryMenu.SetActive(false);
-        PauseManager.Instance.MenuTogglePause();
-        PauseManager.Instance.OnCloseMenu();
+        OnMenuChange?.Invoke();
     }
     
     public void UpdateUI()
