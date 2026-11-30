@@ -1,4 +1,4 @@
-using System.Data;
+using System;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -17,6 +17,7 @@ namespace DPUtils.Systems.DateTime
         [SerializeField] private int hour;
         [Range(0, 6)]
         [SerializeField] private int minutes;
+        [SerializeField] private int endDayHour = 2;
 
 
         private DateTime DateTime;
@@ -27,13 +28,15 @@ namespace DPUtils.Systems.DateTime
         [SerializeField] private float TimeBetweenTicks = 1;
         private float currentTimeBetweenTicks = 0;
 
+        // O código da Maria já vinha com isto então nâo vou mexer para já
         public static UnityAction<DateTime> OnDateTimeChanged;
+        public static event Action OnDayChanged;
 
         private bool _isPaused;
 
         private void Awake()
         {
-            DateTime = new DateTime(dateInMonth, season - 1, year, hour, minutes * 10, hour * 60 + minutes * 10);
+            DateTime = new DateTime(dateInMonth, season - 1, year, hour, minutes * 10, hour * 60 + minutes * 10, endDayHour);
         }
 
         private void Start()
@@ -64,6 +67,7 @@ namespace DPUtils.Systems.DateTime
         public void SkipDay()
         {
             DateTime.SkipDay();
+            OnDayChanged?.Invoke();
             OnDateTimeChanged?.Invoke(DateTime);
         }
 
@@ -96,6 +100,8 @@ namespace DPUtils.Systems.DateTime
         private int minutes;
         private int totalMinutes;
 
+        private int endDayHour;
+
         private Season season;
 
         private int totalNumDays;
@@ -109,6 +115,7 @@ namespace DPUtils.Systems.DateTime
         public int Hour => hour;
         public int Minutes => minutes;
         public int TotalMinutes => totalMinutes;
+        public int EndDayHour => endDayHour;
         public Season Seasons => season;
         public int Year => year;
         public int TotalNumDays => totalNumDays;
@@ -118,7 +125,7 @@ namespace DPUtils.Systems.DateTime
     #endregion
 
         #region Constructors
-    public DateTime(int date, int season, int year, int hour, int minutes, int totalMinutes)
+    public DateTime(int date, int season, int year, int hour, int minutes, int totalMinutes, int endDayHour)
         {
             hasDayChanged = false;
             this.day = (Days)(date % 7);
@@ -130,6 +137,8 @@ namespace DPUtils.Systems.DateTime
             this.hour = hour;
             this.minutes = minutes;
             this.totalMinutes = totalMinutes;
+
+            this.endDayHour = endDayHour;
 
             totalNumDays = date + (28 * (int)this.season) + (112 * (year - 1));
 
@@ -177,8 +186,10 @@ namespace DPUtils.Systems.DateTime
             else
             {
                 hour++;
-                if(hour == 2)
+                if(hour == endDayHour)
+                {
                     hasDayChanged = true;
+                }
             }
 
         }
@@ -255,19 +266,19 @@ namespace DPUtils.Systems.DateTime
         public DateTime NewYearsDay(int year)
         {
             if (year == 0) year = 1;
-            return new DateTime(1, 0, year, 6, 0, 6*60);
+            return new DateTime(1, 0, year, 6, 0, 6*60, 2);
         }
 
         public DateTime SummerSolstice(int year)
         {
             if (year == 0) year = 1;
-            return new DateTime(28, 1, year, 6, 0, 6*60);
+            return new DateTime(28, 1, year, 6, 0, 6*60, 2);
         }
 
         public DateTime PumpkinHarvest(int year)
         {
             if (year == 0) year = 1;
-            return new DateTime(28, 2, year, 6, 0, 6*60);
+            return new DateTime(28, 2, year, 6, 0, 6*60, 2);
         }
         #endregion
 
@@ -278,7 +289,7 @@ namespace DPUtils.Systems.DateTime
             season = Mathf.Clamp(season, 0, 3);
             if (year == 0) year = 1;
 
-            return new DateTime(1, season, year, 6, 0, 6*60);
+            return new DateTime(1, season, year, 6, 0, 6*60, 2);
         }
         public DateTime StartOfSpring(int year)
         {
