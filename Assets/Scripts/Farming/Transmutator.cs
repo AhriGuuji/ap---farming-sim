@@ -6,7 +6,6 @@ public class Transmutator : MonoBehaviour, IInteractable
 {
     [SerializeField] private ItemData from, to;
     [SerializeField] private float animationDuration = 0.5f;
-    [SerializeField] private GameObject highlight;
     public event Action OnInteract;
     public event Action OnStoppingInteract;
 
