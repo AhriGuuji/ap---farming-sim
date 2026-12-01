@@ -37,8 +37,7 @@ public class DevKit : MonoBehaviour
 
         if (Keyboard.current.oKey.wasPressedThisFrame)
         {
-            if(DayManager.Instance != null)
-                DayManager.Instance.EndDay();
+            //timeManager.SkipDay();
         }
 
         if (Keyboard.current.pKey.wasPressedThisFrame)

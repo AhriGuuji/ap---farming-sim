@@ -41506,9 +41506,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 571587641}
-        m_TargetAssemblyTypeName: DayManager, Assembly-CSharp
-        m_MethodName: EndDay
+      - m_Target: {fileID: 571587642}
+        m_TargetAssemblyTypeName: DPUtils.Systems.DateTime.TimeManager, Assembly-CSharp
+        m_MethodName: SkipDay
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

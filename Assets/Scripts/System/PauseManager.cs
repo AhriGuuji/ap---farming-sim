@@ -112,5 +112,6 @@ public class PauseManager : MonoBehaviour
         {
             menu.CloseMenu();
         }
+        IsPaused = false;
     }
 }

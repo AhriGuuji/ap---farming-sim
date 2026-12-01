@@ -52,7 +52,8 @@ public class DayManager : MonoBehaviour
     {
         if (endDayMenu.IsActive) return;
 
-        spawn.SpawnTarget(playerInventory.transform);
+        if (playerInventory != null)
+            spawn.SpawnTarget(playerInventory.transform);
         foreach (Smash smash in smashes)
             smash.gameObject.SetActive(true);
 
@@ -85,7 +86,7 @@ public class DayManager : MonoBehaviour
         _currentDay.GainProfit(delta);
     }
 
-    public void PassDay()
+    private void PassDay()
     {
         rain.SetActive(false);
         foreach(Seed seed in seeds)
@@ -99,7 +100,7 @@ public class DayManager : MonoBehaviour
         }
     }
 
-    public void Rain()
+    private void Rain()
     {
         rain.SetActive(true);
         tiles.Rain();
