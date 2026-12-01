@@ -16,7 +16,7 @@ MonoBehaviour:
   FileCode: stone
   Sprite: {fileID: 21300000, guid: 88283531e232ba24ca0bdaced61d8f3d, type: 3}
   Type: 4
-  Value: 0
-  ShopValue: 0
+  Value: 150
+  ShopValue: 150
   Prefab: {fileID: 3661107129253411446, guid: 64f29f387f973e342959ecd0ddeb8e05, type: 3}
-  UIPrefab: {fileID: 0}
+  UIPrefab: {fileID: 5654880105750041172, guid: 7348d518554aee2459165603337692cc, type: 3}

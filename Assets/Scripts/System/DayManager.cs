@@ -15,6 +15,7 @@ public class DayManager : MonoBehaviour
     [Range(0,1)] 
     [SerializeField] private float rainChance;
     [SerializeField] private HashSet<Seed> seeds;
+    [SerializeField] private HashSet<Smash> smashes;
     [SerializeField] private TileDictionary tiles;
 
     public bool DayChanged { get; private set; }
@@ -51,6 +52,8 @@ public class DayManager : MonoBehaviour
         if (endDayMenu.IsActive) return;
 
         spawn.SpawnTarget(playerInventory.transform);
+        foreach (Smash smash in smashes)
+            smash.gameObject.SetActive(true);
 
         PassDay();
         DayChanged = false;
@@ -109,5 +112,15 @@ public class DayManager : MonoBehaviour
     public void UnregisterSeed(Seed seed)
     {
         seeds.Remove(seed);
+    }
+
+    public void RegisterSmash(Smash smash)
+    {
+        smashes.Add(smash);
+    }
+
+    public void UnregisterSmash(Smash smash)
+    {
+        smashes.Remove(smash);
     }
 }

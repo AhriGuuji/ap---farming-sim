@@ -12,6 +12,18 @@ public class Smash : MonoBehaviour, IInteractable
     public event Action OnInteract;
     public event Action OnStoppingInteract;
 
+    public void Start()
+    {
+        if (DayManager.Instance != null)
+            DayManager.Instance.RegisterSmash(this);
+    }
+
+    public void OnDestroy()
+    {
+        if (DayManager.Instance != null)
+            DayManager.Instance.UnregisterSmash(this);
+    }
+
     public ItemData Interact(Item item, out bool success)
     {
         success = false;

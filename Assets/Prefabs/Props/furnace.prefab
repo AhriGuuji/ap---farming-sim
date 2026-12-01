@@ -108,7 +108,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Mill
   from: {fileID: 11400000, guid: 9bf502fbae1c135459f285fe6c27a70a, type: 2}
   to: {fileID: 11400000, guid: 894000331ce7577428db75451ebdbfa2, type: 2}
-  animationDuration: 0.5
+  animationDuration: 0.2
 --- !u!61 &8344124978264770181
 BoxCollider2D:
   m_ObjectHideFlags: 0

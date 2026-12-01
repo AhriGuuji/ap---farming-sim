@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
+using Unity.VisualScripting.Dependencies.NCalc;
 using UnityEngine;
 using UnityEngine.UI;
 using Yarn.Unity;
@@ -17,6 +18,8 @@ public class UIShop : MonoBehaviour, IMenu
     [SerializeField] private DialogueRunner dialogueRunner;
     private List<GameObject> _itemsToSell;
     private bool _canBuy;
+    private bool _canCraft;
+    private int _lastSpent;
 
     public event Action OnMenuChange;
 
@@ -53,11 +56,15 @@ public class UIShop : MonoBehaviour, IMenu
             if (item == null || item.Item == null || !item.Item.ItemType.HasFlag(ItemType.Consumable)) 
                 continue;
 
-            GameObject go = Instantiate(item.Item.UIPrefab, inventoryContent);
-            _itemsToSell.Add(go);
-            Button button = go.GetComponent<Button>();
-            button.onClick.AddListener(() => SellItem(item,go));
-            button.onClick.AddListener(() => inventory.Wallet.Gain(item.Item.Value));
+            GameObject go = item?.Item?.UIPrefab;
+            if (go != null)
+            {
+                Instantiate(item.Item.UIPrefab, inventoryContent);
+                _itemsToSell.Add(go);
+                Button button = go.GetComponent<Button>();
+                button.onClick.AddListener(() => SellItem(item,go));
+                button.onClick.AddListener(() => inventory.Wallet.Gain(item.Item.Value));
+            }
         }
         sellMenu.SetActive(true);
         OpenMenu();
@@ -101,18 +108,34 @@ public class UIShop : MonoBehaviour, IMenu
         }
     }
 
-    public void BuyCraft(GameObject gameObject)
+    public void BuyCraft(Craft craft)
     {
         if (_canBuy)
         {
-            gameObject.SetActive(true);
-            _canBuy = false;
+            _canCraft = craft.CanCraft(inventory.GetItems.ToArray());
+            if (!_canCraft)
+            {
+                inventory.Wallet.Gain(_lastSpent);
+                _canBuy = false;
+            }
         }
+    }
+
+    public void EnableCraft(GameObject target)
+    {
+        if (_canBuy && _canCraft)
+        {
+            gameObject.SetActive(true);
+        }
+
+        _canBuy = false;
+        _canCraft = false;
     }
 
     public void SpendCraft(int value)
     {
         _canBuy = inventory.Wallet.Spend(value);
+        if (_canBuy) _lastSpent = value;
     }
 
     public void UpdateWallet()
