@@ -133,6 +133,7 @@ GameObject:
   - component: {fileID: 2630348281553302819}
   - component: {fileID: 6083834321149889175}
   - component: {fileID: 8721180316952214692}
+  - component: {fileID: -2428016473320216214}
   m_Layer: 3
   m_Name: Tree
   m_TagString: Untagged
@@ -236,6 +237,21 @@ PolygonCollider2D:
       - {x: 0.23536333, y: 0.60202885}
       - {x: 0.22792873, y: 0.812778}
   m_UseDelaunayMesh: 1
+--- !u!114 &-2428016473320216214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5304777440000572122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 548dc294ccdfb7645a60ee867a0e7d94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Highlight
+  highlight: {fileID: 7936493145104529765}
+  outlineMaterial: {fileID: -876546973899608171, guid: 4143e395fdf5d144fbb47a6e3ed05d7e, type: 3}
+  defaultMaterial: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
 --- !u!1 &7521251406298839953
 GameObject:
   m_ObjectHideFlags: 0

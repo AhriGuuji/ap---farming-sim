@@ -103,8 +103,9 @@ GameObject:
   - component: {fileID: 4284211144034086549}
   - component: {fileID: 5365524303930637534}
   - component: {fileID: 2806717404347218838}
+  - component: {fileID: -3853936464888449979}
   m_Layer: 3
-  m_Name: StoneMill
+  m_Name: stonemill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -246,3 +247,18 @@ MonoBehaviour:
   from: {fileID: 11400000, guid: 9c073bb51ef438945a815d7220bd935d, type: 2}
   to: {fileID: 11400000, guid: 9bf502fbae1c135459f285fe6c27a70a, type: 2}
   animationDuration: 0.2
+--- !u!114 &-3853936464888449979
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6079764675003727941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 548dc294ccdfb7645a60ee867a0e7d94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Highlight
+  highlight: {fileID: 4284211144034086549}
+  outlineMaterial: {fileID: 2100000, guid: a5f9764657fae1244b90468d2c361320, type: 2}
+  defaultMaterial: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}

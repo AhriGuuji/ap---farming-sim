@@ -134,6 +134,7 @@ GameObject:
   - component: {fileID: 8598890622107824064}
   - component: {fileID: 6398754721917175794}
   - component: {fileID: 3718042483070881473}
+  - component: {fileID: 7334018421948017088}
   m_Layer: 3
   m_Name: Rock
   m_TagString: Untagged
@@ -279,3 +280,18 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &7334018421948017088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6727603358142899015}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 548dc294ccdfb7645a60ee867a0e7d94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Highlight
+  highlight: {fileID: 8598890622107824064}
+  outlineMaterial: {fileID: 2100000, guid: a5f9764657fae1244b90468d2c361320, type: 2}
+  defaultMaterial: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}

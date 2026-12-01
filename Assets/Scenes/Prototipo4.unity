@@ -44839,7 +44839,7 @@ MonoBehaviour:
   pickaxe: {fileID: 11400000, guid: 0c11e3375a3335e47b4814d874085e8a, type: 2}
   wheat: {fileID: 11400000, guid: 9c073bb51ef438945a815d7220bd935d, type: 2}
   timeManager: {fileID: 571587642}
-  rain: {fileID: 0}
+  rain: {fileID: 1537137301}
 --- !u!114 &571587648
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -63598,6 +63598,10 @@ PrefabInstance:
     - target: {fileID: 8367743532206043203, guid: 8b70e8ab8bad29941bf09446ae01df8d, type: 3}
       propertyPath: m_SortingLayerID
       value: 1190163079
+      objectReference: {fileID: 0}
+    - target: {fileID: 9001579842216897372, guid: 8b70e8ab8bad29941bf09446ae01df8d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.46
       objectReference: {fileID: 0}
     - target: {fileID: 9001579842216897372, guid: 8b70e8ab8bad29941bf09446ae01df8d, type: 3}
       propertyPath: m_LocalPosition.x
