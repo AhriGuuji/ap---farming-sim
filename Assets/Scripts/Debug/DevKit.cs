@@ -1,28 +1,18 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System.Collections.Generic;
 using System.Collections;
 using DPUtils.Systems.DateTime;
-using UnityEngine.Tilemaps;
 
 public class DevKit : MonoBehaviour
 {
-    [Header("Inventory Cheats")]
+    [Header("Cheats")]
     [SerializeField] private PlayerInventory inventory;
-    [SerializeField] private Interactor interactor;
-    [SerializeField] private TileDictionary tiles;
     [SerializeField] private ToolData hoe, scythe, watering, seed, axe, pickaxe;
     [SerializeField] private ItemData wheat;
-    [SerializeField] private List<Seed> seeds;
-    [SerializeField] private GameObject rain;
-    [SerializeField] private float rainChance = 0.14f;
     [SerializeField] private TimeManager timeManager;
-    private List<Soil> _soils;
 
     IEnumerator Start()
     {
-        _soils = new List<Soil>();
-
         yield return new WaitForSeconds(0.1f);
 
         inventory.TryAddItem(hoe);
@@ -34,11 +24,6 @@ public class DevKit : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
-        {
-
-        }
-
         if (Keyboard.current.jKey.wasPressedThisFrame)
         {
             inventory.TryAddItem(seed);
@@ -51,64 +36,12 @@ public class DevKit : MonoBehaviour
 
         if (Keyboard.current.oKey.wasPressedThisFrame)
         {
-            PassDay();
             timeManager.SkipDay();
-        }
-
-        if (Keyboard.current.pKey.wasPressedThisFrame)
-        {
-            Rain();
-        }
-
-        if (Keyboard.current.lKey.wasPressedThisFrame)
-        {
-            rain.SetActive(false);
         }
 
         if(timeManager.GetDateTime.HasDayChanged)
         {
-            PassDay();
             timeManager.DayAlreadyChanged();
         }
-    }
-
-    public void AddSeed(Seed seed)
-    {
-        seeds.Add(seed);
-    }
-
-    public void RemoveSeed(Seed seed)
-    {
-        seeds.Remove(seed);
-    }
-
-    public void AddSoil(Soil soil)
-    {
-        _soils.Add(soil);
-    }
-
-    public void RemoveSoil(Soil soil)
-    {
-        _soils.Remove(soil);
-    }
-
-    public void PassDay()
-    {
-        rain.SetActive(false);
-        foreach(Seed seed in seeds)
-            seed.PassDay();
-
-        tiles.Dry();
-
-        if (Random.value < 0.14)
-        {
-            Rain();
-        }
-    }
-
-    public void Rain()
-    {
-        rain.SetActive(true);
-        tiles.Rain();
     }
 }

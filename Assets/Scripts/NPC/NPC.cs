@@ -8,21 +8,36 @@ public class NPC : MonoBehaviour, IInteractable
     public event Action OnInteract;
     public event Action OnStoppingInteract;
 
+    private void Start()
+    {
+        DialogueManager.Instance.RegisterNPC(this);
+        dialogueRunner.onDialogueComplete.AddListener(EndingChat);
+    }
+
+    private void OnDestroy()
+    {
+        DialogueManager.Instance.UnregiserNPC(this);
+        dialogueRunner.onDialogueComplete.RemoveListener(EndingChat);
+    }
+
     public ItemData Interact(Item item, out bool success)
     {
         success = false;
         if (!dialogueRunner.IsDialogueRunning)
-            dialogueRunner.StartDialogue("NPC");
-        OnInteract?.Invoke();
+        {
+            OnInteract?.Invoke();
+            RunDialogue();
+        }
         return null;
     }
 
-    [YarnCommand("endchat")]
-    public void EndingChat()
+    private void EndingChat()
     {
         OnStoppingInteract?.Invoke();
+    }
 
-        OnInteract = null;
-        OnStoppingInteract = null;
+    public void RunDialogue()
+    {
+        dialogueRunner.StartDialogue("NPC");
     }
 }

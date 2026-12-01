@@ -27,7 +27,7 @@ public class PlayerInventory : MonoBehaviour
 
     public int SelectedIndex => _selectedIndex;
 
-    private void Start()
+    private void Awake()
     {
         _inventory = new Inventory(inventorySize);
         _wallet = new MoneyWallet(initialMoney);
@@ -56,6 +56,9 @@ public class PlayerInventory : MonoBehaviour
 
     public bool TryAddItem(ItemData itemData)
     {  
+        if (!_inventory.CheckAvailableSpace())
+            return false;
+
         var item = itemData is ToolData 
                     ? (Item)new ToolItem(itemData as ToolData) 
                     : new FarmingItem(itemData);

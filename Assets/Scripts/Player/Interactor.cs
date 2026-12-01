@@ -161,4 +161,9 @@ public class Interactor : MonoBehaviour, IPausable
         _isPaused = false;
         animator.speed = 1;
     }
+
+    private void OnDestroy()
+    {
+        PauseManager.Instance.Unregister(this);
+    }
 }   

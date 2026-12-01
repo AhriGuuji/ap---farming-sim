@@ -36,6 +36,7 @@ public class UIShop : MonoBehaviour, IMenu
         OnMenuChange?.Invoke();
     }
 
+    [YarnCommand("buy")]
     public void OpenBuyMenu()
     {
         buyMenu.SetActive(true);
@@ -65,7 +66,7 @@ public class UIShop : MonoBehaviour, IMenu
     public void CloseBuyMenu()
     {
         buyMenu.SetActive(false);
-        dialogueRunner.StartDialogue("NPC");
+        DialogueManager.Instance.ResumeDialogue();
         CloseMenu();
     }
 
@@ -77,7 +78,7 @@ public class UIShop : MonoBehaviour, IMenu
             Destroy(go);
         }
         _itemsToSell.Clear();
-        dialogueRunner.StartDialogue("NPC");
+        DialogueManager.Instance.ResumeDialogue();
         CloseMenu();
     }
 
@@ -95,7 +96,8 @@ public class UIShop : MonoBehaviour, IMenu
     {
         if (inventory.Wallet.Spend(item.ShopValue))
         {
-            inventory.TryAddItem(item);
+            if (!inventory.TryAddItem(item))
+                inventory.Wallet.Gain(item.ShopValue);
         }
     }
 

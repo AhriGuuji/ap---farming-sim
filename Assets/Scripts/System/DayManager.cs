@@ -1,35 +1,101 @@
+using System.Collections.Generic;
+using DPUtils.Systems.DateTime;
 using UnityEngine;
 
 public class DayManager : MonoBehaviour
 {
+    public static DayManager Instance { get; private set; }
+
     [SerializeField] private PlayerInventory playerInventory;
     [SerializeField] private UIEndDay endDayMenu;
+    [Header("Farming Settings")]
+    [SerializeField] private GameObject rain;
+    [Range(0,1)] 
+    [SerializeField] private float rainChance;
+    [SerializeField] private HashSet<Seed> seeds;
+    [SerializeField] private TileDictionary tiles;
+
     private Day _currentDay;
     private int _currentMoney;
     private int _currentProfit;
 
+    private void Awake()
+    {
+        if (Instance != null && Instance != this) 
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+
+        seeds = new HashSet<Seed>();
+    }
+
     private void Start()
     {
+        TimeManager.OnDayChanged += EndDay;
         playerInventory.Wallet.OnMoneyChange += UpdateProfit;
+        endDayMenu.OnMenuChange += StartNewDay;
 
         StartNewDay();
     }
 
     private void StartNewDay()
     {
+        if (endDayMenu.IsActive) return;
+
+        PassDay();
+
         _currentDay = new Day(0,0);
         _currentMoney = playerInventory.Wallet.Money;
     }
 
     public void EndDay()
     {
-        
+        endDayMenu.ChangeProfitText(_currentDay.Profit.ToString() + "J");
+        endDayMenu.ChangePlatesServedText(_currentDay.FoodServed.ToString() + "!");
+
+        endDayMenu.OpenMenu();
     }
 
     private void UpdateProfit()
     {
-        _currentProfit = playerInventory.Wallet.Money - _currentMoney;
-        _currentMoney = playerInventory.Wallet.Money;
-        _currentDay.GainProfit(_currentProfit);
+        int money = playerInventory.Wallet.Money;
+        int delta = money - _currentMoney;
+        _currentMoney = money;
+
+        if (delta == 0) return;
+
+        _currentDay.GainProfit(delta);
+    }
+
+    public void PassDay()
+    {
+        rain.SetActive(false);
+        foreach(Seed seed in seeds)
+            seed.PassDay();
+
+        tiles.Dry();
+
+        if (Random.value < rainChance)
+        {
+            Rain();
+        }
+    }
+
+    public void Rain()
+    {
+        rain.SetActive(true);
+        tiles.Rain();
+    }
+
+    public void RegisterSeed(Seed seed)
+    {
+        seeds.Add(seed);
+    }
+
+    public void UnregisterSeed(Seed seed)
+    {
+        seeds.Remove(seed);
     }
 }

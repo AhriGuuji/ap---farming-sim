@@ -19,14 +19,13 @@ public class Soil : IInteractable
     public event Action OnInteract;
     public event Action OnStoppingInteract;
 
-    public Soil (DevKit devOnly)
+    public Soil()
     {
         _isPlowed = false;
         _isDamp = false;
         _isPlanted = false;
         _hasStand = false;
         _isFree = true;
-        _devOnly = devOnly;
     }
 
     public ItemData Interact(Item item, out bool success)
@@ -50,7 +49,7 @@ public class Soil : IInteractable
 
     public void ResetSoil(Seed seed)
     {
-        _devOnly.RemoveSeed(seed);
+        DayManager.Instance.UnregisterSeed(seed);
         _isPlowed = false;
         _isDamp = false;
         _isPlanted = false;
@@ -58,7 +57,7 @@ public class Soil : IInteractable
 
     public void CollectSeed(Seed seed)
     {
-        _devOnly.RemoveSeed(seed);
+        DayManager.Instance.UnregisterSeed(seed);
         _isPlanted = false;
         _isFree = true;
     }

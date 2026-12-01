@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 
 
 public class Inventory
@@ -78,5 +79,10 @@ public class Inventory
             }
             
             return false;
+        }
+
+        public bool CheckAvailableSpace()
+        {
+            return Items.Any(slot => slot == null || slot.Item == null);
         }
     }

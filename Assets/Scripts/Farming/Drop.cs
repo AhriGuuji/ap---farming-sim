@@ -52,4 +52,9 @@ public class Drop : MonoBehaviour
     {
         return !isCollected;
     }
+
+    public void SetItem(ItemData itemData)
+    {
+        item = itemData;
+    }
 }

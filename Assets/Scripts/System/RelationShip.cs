@@ -13,6 +13,8 @@ public class Relationship
     {
         _name = name;
         _points = points;
+        if (_points > RELATIONSHIP_LEVEL5) 
+            _points = RELATIONSHIP_LEVEL5;
     }
 
     

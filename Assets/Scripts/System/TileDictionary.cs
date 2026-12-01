@@ -62,7 +62,7 @@ public class TileDictionary : MonoBehaviour
             soil.Occupy();
             GameObject go = Instantiate(item.Prefab, tileLayer.GetCellCenterWorld(targetCell), Quaternion.identity);
             Seed seed = go.GetComponent<Seed>();
-            dev.AddSeed(seed);
+            DayManager.Instance.RegisterSeed(seed);
                 seed.SetSoil(soil);
         }
 

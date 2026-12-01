@@ -88,4 +88,9 @@ public class PlayerMovement : MonoBehaviour, IPausable
         enabled = true;
         animator.speed = 1;
     }
+
+    private void OnDestroy()
+    {
+        PauseManager.Instance.Unregister(this);
+    }
 }

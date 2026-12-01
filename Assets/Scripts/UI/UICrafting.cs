@@ -39,16 +39,26 @@ public class UICrafting : MonoBehaviour, IMenu
     {
         SelectedCraft = craft;
         validateButton.interactable = craft.CanCraft(inventory.GetItems.ToArray());
-        /*validateButton.interactable = SelectedCraft != null 
-                                        ? craft.CanCraft(inventory.GetItems.ToArray()) 
-                                        : false;*/
     }
 
     public void CraftItem()
     {
-        if (inventory.TryAddItem(SelectedCraft.Product))
-            foreach(Ingredient ingredient in SelectedCraft.Recipe.Ingredients)
-                inventory.RemoveQuantityOfItems(ingredient.Quantity, ingredient.Item.FileCode);
+        foreach(Ingredient ingredient in SelectedCraft.Recipe.Ingredients)
+            inventory.RemoveQuantityOfItems(ingredient.Quantity, ingredient.Item.FileCode);
+
+        if (!inventory.TryAddItem(SelectedCraft.Product))
+        {
+            GameObject droppedItem = Instantiate(SelectedCraft.Product.Prefab);
+            if (droppedItem.TryGetComponent(out Drop drop))
+                drop.DropItem();
+            else
+            {
+                droppedItem.AddComponent<Drop>();
+                drop.SetItem(SelectedCraft.Product);
+                drop.DropItem();
+            }
+        }
+            
             
         SelectCraft(SelectedCraft);
     }

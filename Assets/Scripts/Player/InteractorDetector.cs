@@ -46,9 +46,8 @@ public class InteractorDetector : MonoBehaviour
         _targetCell = tileDictionary.GetFacingCell(player);
         if (tileDictionary.VerifySoil(_targetCell) && !tileDictionary.Interactables.ContainsKey(_targetCell))
         {
-            Soil soil = new Soil(dev);
+            Soil soil = new Soil();
             tileDictionary.Register(_targetCell, soil);
-            dev.AddSoil(soil);
         }
         
         if (tileDictionary.Interactables.ContainsKey(_targetCell))
@@ -68,6 +67,10 @@ public class InteractorDetector : MonoBehaviour
 
     public void ChangeTile(Item item, out bool done)
     {
+        done = false;
+        if (!tileDictionary.Interactables.ContainsKey(_targetCell))
+            return;
+
         tileDictionary.UpdateTile(_targetCell, item, out bool didIt);
         done = didIt;
     }
