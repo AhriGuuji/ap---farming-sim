@@ -1,29 +1,28 @@
 using UnityEngine;
-using Yarn.Unity;
 using System;
 
 public class NPC : MonoBehaviour, IInteractable
 {
-    [SerializeField] private DialogueRunner dialogueRunner;
+    [SerializeField] private NPCData nPCData;
     public event Action OnInteract;
     public event Action OnStoppingInteract;
 
     private void Start()
     {
         DialogueManager.Instance.RegisterNPC(this);
-        dialogueRunner.onDialogueComplete.AddListener(EndingChat);
+        DialogueManager.Instance.DialogueRunner.onDialogueComplete.AddListener(EndingChat);
     }
 
     private void OnDestroy()
     {
         DialogueManager.Instance.UnregiserNPC(this);
-        dialogueRunner.onDialogueComplete.RemoveListener(EndingChat);
+        DialogueManager.Instance.DialogueRunner.onDialogueComplete.RemoveListener(EndingChat);
     }
 
     public ItemData Interact(Item item, out bool success)
     {
         success = false;
-        if (!dialogueRunner.IsDialogueRunning)
+        if (!DialogueManager.Instance.DialogueRunner.IsDialogueRunning)
         {
             OnInteract?.Invoke();
             RunDialogue();
@@ -38,6 +37,6 @@ public class NPC : MonoBehaviour, IInteractable
 
     public void RunDialogue()
     {
-        dialogueRunner.StartDialogue("NPC");
+        DialogueManager.Instance.DialogueRunner.StartDialogue(nPCData.Name);
     }
 }
