@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5574810779111566252}
   - component: {fileID: 4648894569927907366}
   m_Layer: 0
-  m_Name: Watered_Soil
+  m_Name: WateredSoil
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

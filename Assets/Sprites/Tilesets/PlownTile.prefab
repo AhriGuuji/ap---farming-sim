@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3150848735640082526}
   - component: {fileID: 4093023160956230744}
   m_Layer: 0
-  m_Name: Plown_Tile
+  m_Name: PlownTile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
