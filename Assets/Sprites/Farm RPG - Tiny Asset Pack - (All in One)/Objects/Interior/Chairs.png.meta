@@ -385,7 +385,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -399,7 +399,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -423,7 +423,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -451,12 +451,12 @@ TextureImporter:
       name: Chairs_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 192
-        width: 15
-        height: 23
+        x: 2
+        y: 193
+        width: 13
+        height: 21
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -473,12 +473,12 @@ TextureImporter:
       name: Chairs_1
       rect:
         serializedVersion: 2
-        x: 17
-        y: 192
-        width: 15
-        height: 21
+        x: 18
+        y: 193
+        width: 13
+        height: 19
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -495,12 +495,12 @@ TextureImporter:
       name: Chairs_2
       rect:
         serializedVersion: 2
-        x: 33
-        y: 192
-        width: 13
-        height: 22
+        x: 34
+        y: 193
+        width: 11
+        height: 20
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -517,12 +517,12 @@ TextureImporter:
       name: Chairs_3
       rect:
         serializedVersion: 2
-        x: 49
-        y: 192
-        width: 13
-        height: 22
+        x: 50
+        y: 193
+        width: 11
+        height: 20
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -539,12 +539,12 @@ TextureImporter:
       name: Chairs_4
       rect:
         serializedVersion: 2
-        x: 64
-        y: 192
-        width: 15
-        height: 23
+        x: 65
+        y: 193
+        width: 13
+        height: 21
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -561,12 +561,12 @@ TextureImporter:
       name: Chairs_5
       rect:
         serializedVersion: 2
-        x: 80
-        y: 192
-        width: 15
-        height: 21
+        x: 81
+        y: 193
+        width: 13
+        height: 19
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -583,12 +583,12 @@ TextureImporter:
       name: Chairs_6
       rect:
         serializedVersion: 2
-        x: 98
-        y: 192
-        width: 13
-        height: 22
+        x: 99
+        y: 193
+        width: 11
+        height: 20
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -605,12 +605,12 @@ TextureImporter:
       name: Chairs_7
       rect:
         serializedVersion: 2
-        x: 113
-        y: 192
-        width: 13
-        height: 22
+        x: 114
+        y: 193
+        width: 11
+        height: 20
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -627,12 +627,12 @@ TextureImporter:
       name: Chairs_8
       rect:
         serializedVersion: 2
-        x: 129
-        y: 192
-        width: 13
-        height: 20
+        x: 130
+        y: 193
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -649,12 +649,12 @@ TextureImporter:
       name: Chairs_9
       rect:
         serializedVersion: 2
-        x: 145
-        y: 192
-        width: 13
-        height: 18
+        x: 146
+        y: 193
+        width: 11
+        height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -671,12 +671,12 @@ TextureImporter:
       name: Chairs_10
       rect:
         serializedVersion: 2
-        x: 162
-        y: 192
-        width: 12
-        height: 20
+        x: 163
+        y: 193
+        width: 10
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -693,12 +693,12 @@ TextureImporter:
       name: Chairs_11
       rect:
         serializedVersion: 2
-        x: 178
-        y: 192
-        width: 12
-        height: 20
+        x: 179
+        y: 193
+        width: 10
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -715,12 +715,12 @@ TextureImporter:
       name: Chairs_12
       rect:
         serializedVersion: 2
-        x: 193
-        y: 192
-        width: 13
-        height: 20
+        x: 194
+        y: 193
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -737,12 +737,12 @@ TextureImporter:
       name: Chairs_13
       rect:
         serializedVersion: 2
-        x: 209
-        y: 192
-        width: 13
-        height: 18
+        x: 210
+        y: 193
+        width: 11
+        height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -759,12 +759,12 @@ TextureImporter:
       name: Chairs_14
       rect:
         serializedVersion: 2
-        x: 226
-        y: 192
-        width: 12
-        height: 20
+        x: 227
+        y: 193
+        width: 10
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -781,12 +781,12 @@ TextureImporter:
       name: Chairs_15
       rect:
         serializedVersion: 2
-        x: 242
-        y: 192
-        width: 12
-        height: 20
+        x: 243
+        y: 193
+        width: 10
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -803,12 +803,12 @@ TextureImporter:
       name: Chairs_16
       rect:
         serializedVersion: 2
-        x: 257
-        y: 192
-        width: 13
-        height: 20
+        x: 258
+        y: 193
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -825,12 +825,12 @@ TextureImporter:
       name: Chairs_17
       rect:
         serializedVersion: 2
-        x: 273
-        y: 192
-        width: 13
-        height: 18
+        x: 274
+        y: 193
+        width: 11
+        height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -847,12 +847,12 @@ TextureImporter:
       name: Chairs_18
       rect:
         serializedVersion: 2
-        x: 290
-        y: 192
-        width: 13
-        height: 20
+        x: 291
+        y: 193
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -869,12 +869,12 @@ TextureImporter:
       name: Chairs_19
       rect:
         serializedVersion: 2
-        x: 1
-        y: 160
-        width: 15
-        height: 23
+        x: 2
+        y: 161
+        width: 13
+        height: 21
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -891,12 +891,12 @@ TextureImporter:
       name: Chairs_20
       rect:
         serializedVersion: 2
-        x: 17
-        y: 160
-        width: 15
-        height: 21
+        x: 18
+        y: 161
+        width: 13
+        height: 19
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -913,12 +913,12 @@ TextureImporter:
       name: Chairs_21
       rect:
         serializedVersion: 2
-        x: 33
-        y: 160
-        width: 13
-        height: 22
+        x: 34
+        y: 161
+        width: 11
+        height: 20
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -935,12 +935,12 @@ TextureImporter:
       name: Chairs_22
       rect:
         serializedVersion: 2
-        x: 49
-        y: 160
-        width: 13
-        height: 22
+        x: 50
+        y: 161
+        width: 11
+        height: 20
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -957,12 +957,12 @@ TextureImporter:
       name: Chairs_23
       rect:
         serializedVersion: 2
-        x: 64
-        y: 160
-        width: 15
-        height: 23
+        x: 65
+        y: 161
+        width: 13
+        height: 21
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -979,12 +979,12 @@ TextureImporter:
       name: Chairs_24
       rect:
         serializedVersion: 2
-        x: 80
-        y: 160
-        width: 15
-        height: 21
+        x: 81
+        y: 161
+        width: 13
+        height: 19
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1001,12 +1001,12 @@ TextureImporter:
       name: Chairs_25
       rect:
         serializedVersion: 2
-        x: 98
-        y: 160
-        width: 13
-        height: 22
+        x: 99
+        y: 161
+        width: 11
+        height: 20
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1023,12 +1023,12 @@ TextureImporter:
       name: Chairs_26
       rect:
         serializedVersion: 2
-        x: 113
-        y: 160
-        width: 13
-        height: 22
+        x: 114
+        y: 161
+        width: 11
+        height: 20
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1045,12 +1045,12 @@ TextureImporter:
       name: Chairs_27
       rect:
         serializedVersion: 2
-        x: 129
-        y: 160
-        width: 13
-        height: 20
+        x: 130
+        y: 161
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1067,12 +1067,12 @@ TextureImporter:
       name: Chairs_28
       rect:
         serializedVersion: 2
-        x: 145
-        y: 160
-        width: 13
-        height: 18
+        x: 146
+        y: 161
+        width: 11
+        height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1089,12 +1089,12 @@ TextureImporter:
       name: Chairs_29
       rect:
         serializedVersion: 2
-        x: 162
-        y: 160
-        width: 12
-        height: 20
+        x: 163
+        y: 161
+        width: 10
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1111,12 +1111,12 @@ TextureImporter:
       name: Chairs_30
       rect:
         serializedVersion: 2
-        x: 178
-        y: 160
-        width: 12
-        height: 20
+        x: 179
+        y: 161
+        width: 10
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1133,12 +1133,12 @@ TextureImporter:
       name: Chairs_31
       rect:
         serializedVersion: 2
-        x: 193
-        y: 160
-        width: 13
-        height: 20
+        x: 194
+        y: 161
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1155,12 +1155,12 @@ TextureImporter:
       name: Chairs_32
       rect:
         serializedVersion: 2
-        x: 209
-        y: 160
-        width: 13
-        height: 18
+        x: 210
+        y: 161
+        width: 11
+        height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1177,12 +1177,12 @@ TextureImporter:
       name: Chairs_33
       rect:
         serializedVersion: 2
-        x: 226
-        y: 160
-        width: 12
-        height: 20
+        x: 227
+        y: 161
+        width: 10
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1199,12 +1199,12 @@ TextureImporter:
       name: Chairs_34
       rect:
         serializedVersion: 2
-        x: 242
-        y: 160
-        width: 12
-        height: 20
+        x: 243
+        y: 161
+        width: 10
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1221,12 +1221,12 @@ TextureImporter:
       name: Chairs_35
       rect:
         serializedVersion: 2
-        x: 257
-        y: 160
-        width: 13
-        height: 20
+        x: 258
+        y: 161
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1243,12 +1243,12 @@ TextureImporter:
       name: Chairs_36
       rect:
         serializedVersion: 2
-        x: 273
-        y: 160
-        width: 13
-        height: 18
+        x: 274
+        y: 161
+        width: 11
+        height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1265,12 +1265,12 @@ TextureImporter:
       name: Chairs_37
       rect:
         serializedVersion: 2
-        x: 290
-        y: 160
-        width: 13
-        height: 20
+        x: 291
+        y: 161
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1287,12 +1287,12 @@ TextureImporter:
       name: Chairs_38
       rect:
         serializedVersion: 2
-        x: 1
-        y: 128
-        width: 15
-        height: 23
+        x: 2
+        y: 129
+        width: 13
+        height: 21
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1309,12 +1309,12 @@ TextureImporter:
       name: Chairs_39
       rect:
         serializedVersion: 2
-        x: 17
-        y: 128
-        width: 15
-        height: 21
+        x: 18
+        y: 129
+        width: 13
+        height: 19
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1331,12 +1331,12 @@ TextureImporter:
       name: Chairs_40
       rect:
         serializedVersion: 2
-        x: 33
-        y: 128
-        width: 13
-        height: 22
+        x: 34
+        y: 129
+        width: 11
+        height: 20
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1353,12 +1353,12 @@ TextureImporter:
       name: Chairs_41
       rect:
         serializedVersion: 2
-        x: 49
-        y: 128
-        width: 13
-        height: 22
+        x: 50
+        y: 129
+        width: 11
+        height: 20
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1375,12 +1375,12 @@ TextureImporter:
       name: Chairs_42
       rect:
         serializedVersion: 2
-        x: 65
-        y: 128
-        width: 13
-        height: 22
+        x: 66
+        y: 129
+        width: 11
+        height: 20
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1397,12 +1397,12 @@ TextureImporter:
       name: Chairs_43
       rect:
         serializedVersion: 2
-        x: 81
-        y: 128
-        width: 13
-        height: 20
+        x: 82
+        y: 129
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1419,12 +1419,12 @@ TextureImporter:
       name: Chairs_44
       rect:
         serializedVersion: 2
-        x: 96
-        y: 128
-        width: 13
-        height: 22
+        x: 97
+        y: 129
+        width: 11
+        height: 20
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1441,12 +1441,12 @@ TextureImporter:
       name: Chairs_45
       rect:
         serializedVersion: 2
-        x: 113
-        y: 128
-        width: 13
-        height: 22
+        x: 114
+        y: 129
+        width: 11
+        height: 20
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1463,12 +1463,12 @@ TextureImporter:
       name: Chairs_46
       rect:
         serializedVersion: 2
-        x: 128
-        y: 128
-        width: 14
-        height: 21
+        x: 129
+        y: 129
+        width: 12
+        height: 19
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1485,12 +1485,12 @@ TextureImporter:
       name: Chairs_47
       rect:
         serializedVersion: 2
-        x: 145
-        y: 128
-        width: 14
-        height: 19
+        x: 146
+        y: 129
+        width: 12
+        height: 17
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1507,12 +1507,12 @@ TextureImporter:
       name: Chairs_48
       rect:
         serializedVersion: 2
-        x: 161
-        y: 128
-        width: 13
-        height: 20
+        x: 162
+        y: 129
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1529,12 +1529,12 @@ TextureImporter:
       name: Chairs_49
       rect:
         serializedVersion: 2
-        x: 178
-        y: 128
-        width: 13
-        height: 20
+        x: 179
+        y: 129
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1551,12 +1551,12 @@ TextureImporter:
       name: Chairs_50
       rect:
         serializedVersion: 2
-        x: 193
-        y: 128
-        width: 13
-        height: 20
+        x: 194
+        y: 129
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1573,12 +1573,12 @@ TextureImporter:
       name: Chairs_51
       rect:
         serializedVersion: 2
-        x: 209
-        y: 128
-        width: 13
-        height: 18
+        x: 210
+        y: 129
+        width: 11
+        height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1595,12 +1595,12 @@ TextureImporter:
       name: Chairs_52
       rect:
         serializedVersion: 2
-        x: 226
-        y: 128
-        width: 12
-        height: 20
+        x: 227
+        y: 129
+        width: 10
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1617,12 +1617,12 @@ TextureImporter:
       name: Chairs_53
       rect:
         serializedVersion: 2
-        x: 242
-        y: 128
-        width: 12
-        height: 20
+        x: 243
+        y: 129
+        width: 10
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1639,12 +1639,12 @@ TextureImporter:
       name: Chairs_54
       rect:
         serializedVersion: 2
-        x: 257
-        y: 128
-        width: 13
-        height: 20
+        x: 258
+        y: 129
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1661,12 +1661,12 @@ TextureImporter:
       name: Chairs_55
       rect:
         serializedVersion: 2
-        x: 273
-        y: 128
-        width: 13
-        height: 18
+        x: 274
+        y: 129
+        width: 11
+        height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1683,12 +1683,12 @@ TextureImporter:
       name: Chairs_56
       rect:
         serializedVersion: 2
-        x: 290
-        y: 128
-        width: 13
-        height: 20
+        x: 291
+        y: 129
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1705,12 +1705,12 @@ TextureImporter:
       name: Chairs_57
       rect:
         serializedVersion: 2
-        x: 1
-        y: 96
-        width: 13
-        height: 22
+        x: 2
+        y: 97
+        width: 11
+        height: 20
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1727,12 +1727,12 @@ TextureImporter:
       name: Chairs_58
       rect:
         serializedVersion: 2
-        x: 17
-        y: 96
-        width: 13
-        height: 20
+        x: 18
+        y: 97
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1749,12 +1749,12 @@ TextureImporter:
       name: Chairs_59
       rect:
         serializedVersion: 2
-        x: 32
-        y: 96
-        width: 13
-        height: 22
+        x: 33
+        y: 97
+        width: 11
+        height: 20
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1771,12 +1771,12 @@ TextureImporter:
       name: Chairs_60
       rect:
         serializedVersion: 2
-        x: 49
-        y: 96
-        width: 13
-        height: 22
+        x: 50
+        y: 97
+        width: 11
+        height: 20
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1793,12 +1793,12 @@ TextureImporter:
       name: Chairs_61
       rect:
         serializedVersion: 2
-        x: 65
-        y: 96
-        width: 13
-        height: 22
+        x: 66
+        y: 97
+        width: 11
+        height: 20
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1815,12 +1815,12 @@ TextureImporter:
       name: Chairs_62
       rect:
         serializedVersion: 2
-        x: 81
-        y: 96
-        width: 13
-        height: 20
+        x: 82
+        y: 97
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1837,12 +1837,12 @@ TextureImporter:
       name: Chairs_63
       rect:
         serializedVersion: 2
-        x: 96
-        y: 96
-        width: 13
-        height: 22
+        x: 97
+        y: 97
+        width: 11
+        height: 20
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1859,12 +1859,12 @@ TextureImporter:
       name: Chairs_64
       rect:
         serializedVersion: 2
-        x: 113
-        y: 96
-        width: 13
-        height: 22
+        x: 114
+        y: 97
+        width: 11
+        height: 20
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1881,12 +1881,12 @@ TextureImporter:
       name: Chairs_65
       rect:
         serializedVersion: 2
-        x: 128
-        y: 96
-        width: 14
-        height: 21
+        x: 129
+        y: 97
+        width: 12
+        height: 19
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1903,12 +1903,12 @@ TextureImporter:
       name: Chairs_66
       rect:
         serializedVersion: 2
-        x: 145
-        y: 96
-        width: 14
-        height: 19
+        x: 146
+        y: 97
+        width: 12
+        height: 17
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1925,12 +1925,12 @@ TextureImporter:
       name: Chairs_67
       rect:
         serializedVersion: 2
-        x: 161
-        y: 96
-        width: 13
-        height: 20
+        x: 162
+        y: 97
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1947,12 +1947,12 @@ TextureImporter:
       name: Chairs_68
       rect:
         serializedVersion: 2
-        x: 178
-        y: 96
-        width: 13
-        height: 20
+        x: 179
+        y: 97
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1969,12 +1969,12 @@ TextureImporter:
       name: Chairs_69
       rect:
         serializedVersion: 2
-        x: 193
-        y: 96
-        width: 13
-        height: 20
+        x: 194
+        y: 97
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1991,12 +1991,12 @@ TextureImporter:
       name: Chairs_70
       rect:
         serializedVersion: 2
-        x: 209
-        y: 96
-        width: 13
-        height: 18
+        x: 210
+        y: 97
+        width: 11
+        height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2013,12 +2013,12 @@ TextureImporter:
       name: Chairs_71
       rect:
         serializedVersion: 2
-        x: 226
-        y: 96
-        width: 12
-        height: 20
+        x: 227
+        y: 97
+        width: 10
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2035,12 +2035,12 @@ TextureImporter:
       name: Chairs_72
       rect:
         serializedVersion: 2
-        x: 242
-        y: 96
-        width: 12
-        height: 20
+        x: 243
+        y: 97
+        width: 10
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2057,12 +2057,12 @@ TextureImporter:
       name: Chairs_73
       rect:
         serializedVersion: 2
-        x: 257
-        y: 96
-        width: 13
-        height: 20
+        x: 258
+        y: 97
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2079,12 +2079,12 @@ TextureImporter:
       name: Chairs_74
       rect:
         serializedVersion: 2
-        x: 273
-        y: 96
-        width: 13
-        height: 18
+        x: 274
+        y: 97
+        width: 11
+        height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2101,12 +2101,12 @@ TextureImporter:
       name: Chairs_75
       rect:
         serializedVersion: 2
-        x: 290
-        y: 96
-        width: 13
-        height: 20
+        x: 291
+        y: 97
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2123,12 +2123,12 @@ TextureImporter:
       name: Chairs_76
       rect:
         serializedVersion: 2
-        x: 129
-        y: 64
-        width: 13
-        height: 20
+        x: 130
+        y: 65
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2145,12 +2145,12 @@ TextureImporter:
       name: Chairs_77
       rect:
         serializedVersion: 2
-        x: 145
-        y: 64
-        width: 13
-        height: 18
+        x: 146
+        y: 65
+        width: 11
+        height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2167,12 +2167,12 @@ TextureImporter:
       name: Chairs_78
       rect:
         serializedVersion: 2
-        x: 161
-        y: 64
-        width: 13
-        height: 20
+        x: 162
+        y: 65
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2189,12 +2189,12 @@ TextureImporter:
       name: Chairs_79
       rect:
         serializedVersion: 2
-        x: 177
-        y: 64
-        width: 13
-        height: 18
+        x: 178
+        y: 65
+        width: 11
+        height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2211,12 +2211,12 @@ TextureImporter:
       name: Chairs_80
       rect:
         serializedVersion: 2
-        x: 193
-        y: 64
-        width: 13
-        height: 20
+        x: 194
+        y: 65
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2233,12 +2233,12 @@ TextureImporter:
       name: Chairs_81
       rect:
         serializedVersion: 2
-        x: 209
-        y: 64
-        width: 13
-        height: 18
+        x: 210
+        y: 65
+        width: 11
+        height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2255,12 +2255,12 @@ TextureImporter:
       name: Chairs_82
       rect:
         serializedVersion: 2
-        x: 226
-        y: 64
-        width: 12
-        height: 20
+        x: 227
+        y: 65
+        width: 10
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2277,12 +2277,12 @@ TextureImporter:
       name: Chairs_83
       rect:
         serializedVersion: 2
-        x: 242
-        y: 64
-        width: 12
-        height: 20
+        x: 243
+        y: 65
+        width: 10
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2299,12 +2299,12 @@ TextureImporter:
       name: Chairs_84
       rect:
         serializedVersion: 2
-        x: 257
-        y: 64
-        width: 13
-        height: 20
+        x: 258
+        y: 65
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2321,12 +2321,12 @@ TextureImporter:
       name: Chairs_85
       rect:
         serializedVersion: 2
-        x: 273
-        y: 64
-        width: 13
-        height: 18
+        x: 274
+        y: 65
+        width: 11
+        height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2343,12 +2343,12 @@ TextureImporter:
       name: Chairs_86
       rect:
         serializedVersion: 2
-        x: 290
-        y: 64
-        width: 13
-        height: 20
+        x: 291
+        y: 65
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2365,12 +2365,12 @@ TextureImporter:
       name: Chairs_87
       rect:
         serializedVersion: 2
-        x: 65
-        y: 32
-        width: 13
-        height: 20
+        x: 66
+        y: 33
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2387,12 +2387,12 @@ TextureImporter:
       name: Chairs_88
       rect:
         serializedVersion: 2
-        x: 81
-        y: 32
-        width: 13
-        height: 18
+        x: 82
+        y: 33
+        width: 11
+        height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2409,12 +2409,12 @@ TextureImporter:
       name: Chairs_89
       rect:
         serializedVersion: 2
-        x: 98
-        y: 32
-        width: 12
-        height: 20
+        x: 99
+        y: 33
+        width: 10
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2431,12 +2431,12 @@ TextureImporter:
       name: Chairs_90
       rect:
         serializedVersion: 2
-        x: 114
-        y: 32
-        width: 12
-        height: 20
+        x: 115
+        y: 33
+        width: 10
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2453,12 +2453,12 @@ TextureImporter:
       name: Chairs_91
       rect:
         serializedVersion: 2
-        x: 129
-        y: 32
-        width: 13
-        height: 20
+        x: 130
+        y: 33
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2475,12 +2475,12 @@ TextureImporter:
       name: Chairs_92
       rect:
         serializedVersion: 2
-        x: 145
-        y: 32
-        width: 13
-        height: 18
+        x: 146
+        y: 33
+        width: 11
+        height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2497,12 +2497,12 @@ TextureImporter:
       name: Chairs_93
       rect:
         serializedVersion: 2
-        x: 162
-        y: 32
-        width: 13
-        height: 20
+        x: 163
+        y: 33
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2519,12 +2519,12 @@ TextureImporter:
       name: Chairs_94
       rect:
         serializedVersion: 2
-        x: 178
-        y: 32
-        width: 13
-        height: 18
+        x: 179
+        y: 33
+        width: 11
+        height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2541,12 +2541,12 @@ TextureImporter:
       name: Chairs_95
       rect:
         serializedVersion: 2
-        x: 193
-        y: 32
-        width: 13
-        height: 20
+        x: 194
+        y: 33
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2563,12 +2563,12 @@ TextureImporter:
       name: Chairs_96
       rect:
         serializedVersion: 2
-        x: 209
-        y: 32
-        width: 13
-        height: 18
+        x: 210
+        y: 33
+        width: 11
+        height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2585,12 +2585,12 @@ TextureImporter:
       name: Chairs_97
       rect:
         serializedVersion: 2
-        x: 226
-        y: 32
-        width: 12
-        height: 20
+        x: 227
+        y: 33
+        width: 10
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2607,12 +2607,12 @@ TextureImporter:
       name: Chairs_98
       rect:
         serializedVersion: 2
-        x: 242
-        y: 32
-        width: 12
-        height: 20
+        x: 243
+        y: 33
+        width: 10
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2629,12 +2629,12 @@ TextureImporter:
       name: Chairs_99
       rect:
         serializedVersion: 2
-        x: 257
-        y: 32
-        width: 13
-        height: 20
+        x: 258
+        y: 33
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2651,12 +2651,12 @@ TextureImporter:
       name: Chairs_100
       rect:
         serializedVersion: 2
-        x: 273
-        y: 32
-        width: 13
-        height: 18
+        x: 274
+        y: 33
+        width: 11
+        height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2673,12 +2673,12 @@ TextureImporter:
       name: Chairs_101
       rect:
         serializedVersion: 2
-        x: 290
-        y: 32
-        width: 13
-        height: 20
+        x: 291
+        y: 33
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2695,12 +2695,12 @@ TextureImporter:
       name: Chairs_102
       rect:
         serializedVersion: 2
-        x: 65
-        y: 0
-        width: 13
-        height: 20
+        x: 66
+        y: 1
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2717,12 +2717,12 @@ TextureImporter:
       name: Chairs_103
       rect:
         serializedVersion: 2
-        x: 81
-        y: 0
-        width: 13
-        height: 18
+        x: 82
+        y: 1
+        width: 11
+        height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2739,12 +2739,12 @@ TextureImporter:
       name: Chairs_104
       rect:
         serializedVersion: 2
-        x: 98
-        y: 0
-        width: 12
-        height: 20
+        x: 99
+        y: 1
+        width: 10
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2761,12 +2761,12 @@ TextureImporter:
       name: Chairs_105
       rect:
         serializedVersion: 2
-        x: 114
-        y: 0
-        width: 12
-        height: 20
+        x: 115
+        y: 1
+        width: 10
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2783,12 +2783,12 @@ TextureImporter:
       name: Chairs_106
       rect:
         serializedVersion: 2
-        x: 129
-        y: 0
-        width: 13
-        height: 20
+        x: 130
+        y: 1
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2805,12 +2805,12 @@ TextureImporter:
       name: Chairs_107
       rect:
         serializedVersion: 2
-        x: 145
-        y: 0
-        width: 13
-        height: 18
+        x: 146
+        y: 1
+        width: 11
+        height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2827,12 +2827,12 @@ TextureImporter:
       name: Chairs_108
       rect:
         serializedVersion: 2
-        x: 162
-        y: 0
-        width: 13
-        height: 20
+        x: 163
+        y: 1
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2849,12 +2849,12 @@ TextureImporter:
       name: Chairs_109
       rect:
         serializedVersion: 2
-        x: 178
-        y: 0
-        width: 13
-        height: 18
+        x: 179
+        y: 1
+        width: 11
+        height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2871,12 +2871,12 @@ TextureImporter:
       name: Chairs_110
       rect:
         serializedVersion: 2
-        x: 193
-        y: 0
-        width: 13
-        height: 20
+        x: 194
+        y: 1
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2893,12 +2893,12 @@ TextureImporter:
       name: Chairs_111
       rect:
         serializedVersion: 2
-        x: 209
-        y: 0
-        width: 13
-        height: 18
+        x: 210
+        y: 1
+        width: 11
+        height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2915,12 +2915,12 @@ TextureImporter:
       name: Chairs_112
       rect:
         serializedVersion: 2
-        x: 226
-        y: 0
-        width: 12
-        height: 20
+        x: 227
+        y: 1
+        width: 10
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2937,12 +2937,12 @@ TextureImporter:
       name: Chairs_113
       rect:
         serializedVersion: 2
-        x: 242
-        y: 0
-        width: 12
-        height: 20
+        x: 243
+        y: 1
+        width: 10
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2959,12 +2959,12 @@ TextureImporter:
       name: Chairs_114
       rect:
         serializedVersion: 2
-        x: 257
-        y: 0
-        width: 13
-        height: 20
+        x: 258
+        y: 1
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2981,12 +2981,12 @@ TextureImporter:
       name: Chairs_115
       rect:
         serializedVersion: 2
-        x: 273
-        y: 0
-        width: 13
-        height: 18
+        x: 274
+        y: 1
+        width: 11
+        height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3003,12 +3003,12 @@ TextureImporter:
       name: Chairs_116
       rect:
         serializedVersion: 2
-        x: 290
-        y: 0
-        width: 13
-        height: 20
+        x: 291
+        y: 1
+        width: 11
+        height: 18
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -3025,7 +3025,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5905e7daf2bd98546ac1fdd00a0a6f08
     internalID: 0
     vertices: []
     indices: 
@@ -3033,7 +3033,11 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceOnImport
+        value: True
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":true,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":32.0,"y":48.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":16.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Chairs_0: -3954962203343648405
       Chairs_1: -6991447195519306239
