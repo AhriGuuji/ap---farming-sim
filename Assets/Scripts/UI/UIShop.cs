@@ -56,10 +56,9 @@ public class UIShop : MonoBehaviour, IMenu
             if (item == null || item.Item == null || !item.Item.ItemType.HasFlag(ItemType.Consumable)) 
                 continue;
 
-            GameObject go = item?.Item?.UIPrefab;
-            if (go != null)
+            if (item?.Item?.UIPrefab != null)
             {
-                Instantiate(item.Item.UIPrefab, inventoryContent);
+                GameObject go = Instantiate(item.Item.UIPrefab, inventoryContent);
                 _itemsToSell.Add(go);
                 Button button = go.GetComponent<Button>();
                 button.onClick.AddListener(() => SellItem(item,go));
