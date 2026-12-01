@@ -31,6 +31,12 @@ public class PauseManager : MonoBehaviour
         ExistOpenMenu = false;
     }
 
+    private void Start()
+    {
+        if (DayManager.Instance != null)
+            DayManager.Instance.OnDayEnd += ForceToCloseAllMenus;
+    }
+
     private void OnEnable() => _pauseInput.performed += OnPauseInput;
     private void OnDisable() => _pauseInput.performed -= OnPauseInput;
 
@@ -98,5 +104,13 @@ public class PauseManager : MonoBehaviour
     {
         if (menu == null) return;
         _otherMenus.Remove(menu);
+    }
+
+    private void ForceToCloseAllMenus()
+    {
+        foreach (IMenu menu in _otherMenus)
+        {
+            menu.CloseMenu();
+        }
     }
 }

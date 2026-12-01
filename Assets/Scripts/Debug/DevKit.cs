@@ -10,6 +10,7 @@ public class DevKit : MonoBehaviour
     [SerializeField] private ToolData hoe, scythe, watering, seed, axe, pickaxe;
     [SerializeField] private ItemData wheat;
     [SerializeField] private TimeManager timeManager;
+    [SerializeField] private GameObject rain;
 
     IEnumerator Start()
     {
@@ -39,6 +40,9 @@ public class DevKit : MonoBehaviour
             if(!DayManager.Instance.DayChanged)
                 timeManager.SkipDay();
         }
+
+        if (Keyboard.current.pKey.wasPressedThisFrame)
+            rain.SetActive(!rain.activeSelf);
 
         if(timeManager.GetDateTime.HasDayChanged)
         {

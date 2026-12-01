@@ -1,0 +1,53 @@
+﻿title: Julia
+tags: 
+position: -145,-144
+---
+Julia: 
+Julia: Hey farmer! How are you? <<once>>
+Julia: Is there something that you need?
+<<once>>
+-> Hi! How are you? 
+    <<jump JuliaResponse>>
+-> I want to buy something.
+    <<buy UI>>
+    <<stop>>
+-> I have things to sell!
+    <<sell UI>>
+    <<stop>>
+-> Bye!
+    <<jump JuliaGoodbye>>
+<<endonce>>
+-> Tell me about you.
+    <<jump JuliaAbout>>
+-> I want to buy something.
+    <<buy UI>>
+    <<stop>>
+-> I have things to sell!
+    <<sell UI>>
+    <<stop>>
+-> Bye!
+    <<jump JuliaGoodbye>>
+===
+
+title: JuliaResponse
+---
+Julia: I'm fine. Thank you for asking!
+    <<jump Julia>>
+
+===
+
+title: JuliaAbout
+---
+Julia: I came to visit and help my grandparents here.
+Julia: So I decided to gather some things and sell it around.
+Julia: You know, to help with a few little bills.
+Julia: It would be cool to have cheaper [b]bread[/b].
+Julia: If you get a few coins and materials, we can restore that [b]Mill[/b].
+    <<jump Julia>>
+===
+
+title: JuliaGoodbye
+position: -389,56
+---
+Julia: Bye bye! ~<3
+===

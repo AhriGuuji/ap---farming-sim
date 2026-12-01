@@ -1,0 +1,36 @@
+title: Rita
+tags: 
+position: -145,-144
+---
+Rita: 
+Rita: Oh, the chef is here. <<once>>
+Rita: Is there something that you need?
+-> Tell me about you.
+    <<jump RitaAbout>>
+-> What do you want to eat?
+    <<jump RitaRequest>>
+-> Bye!
+    <<jump RitaGoodbye>>
+===
+
+title: RitaRequest
+---
+Rita: I really wish a sandwich right now...
+Rita: Don't worry. I know that on this prototype I won't receive any.
+    <<jump Rita>>
+
+===
+
+title: RitaAbout
+---
+Rita: I presume you already met Julia.
+Rita: She's my sister. We sometimes visit Drave.
+Rita: It's nice to have a warm place to rest.
+    <<jump Rita>>
+===
+
+title: RitaGoodbye
+position: -389,56
+---
+Rita: See you another time.
+===

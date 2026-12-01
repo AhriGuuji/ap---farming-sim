@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using DPUtils.Systems.DateTime;
 using UnityEngine;
@@ -8,6 +9,7 @@ public class DayManager : MonoBehaviour
 
     [SerializeField] private PlayerInventory playerInventory;
     [SerializeField] private UIEndDay endDayMenu;
+    [SerializeField] private Spawn spawn;
     [Header("Farming Settings")]
     [SerializeField] private GameObject rain;
     [Range(0,1)] 
@@ -16,6 +18,8 @@ public class DayManager : MonoBehaviour
     [SerializeField] private TileDictionary tiles;
 
     public bool DayChanged { get; private set; }
+
+    public event Action OnDayEnd;
 
     private Day _currentDay;
     private int _currentMoney;
@@ -46,6 +50,8 @@ public class DayManager : MonoBehaviour
     {
         if (endDayMenu.IsActive) return;
 
+        spawn.SpawnTarget(playerInventory.transform);
+
         PassDay();
         DayChanged = false;
 
@@ -55,6 +61,8 @@ public class DayManager : MonoBehaviour
 
     public void EndDay()
     {
+        OnDayEnd?.Invoke();
+
         DayChanged = true;
         endDayMenu.ChangeProfitText(_currentDay.ProfitToString() + "J");
         endDayMenu.ChangePlatesServedText(_currentDay.FoodServedToString() + "!");
@@ -81,7 +89,7 @@ public class DayManager : MonoBehaviour
 
         tiles.Dry();
 
-        if (Random.value < rainChance)
+        if (UnityEngine.Random.value < rainChance)
         {
             Rain();
         }
