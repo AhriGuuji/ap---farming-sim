@@ -21,4 +21,14 @@ public struct Day
     {
         _foodServed++;
     }
+
+    public string ProfitToString()
+    {
+        return $"Profit made\n{Profit}";
+    }
+
+    public string FoodServedToString()
+    {
+        return $"Plates served\n{FoodServed}";
+    }
 }

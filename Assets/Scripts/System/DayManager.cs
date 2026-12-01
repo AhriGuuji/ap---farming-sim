@@ -15,6 +15,8 @@ public class DayManager : MonoBehaviour
     [SerializeField] private HashSet<Seed> seeds;
     [SerializeField] private TileDictionary tiles;
 
+    public bool DayChanged { get; private set; }
+
     private Day _currentDay;
     private int _currentMoney;
     private int _currentProfit;
@@ -45,6 +47,7 @@ public class DayManager : MonoBehaviour
         if (endDayMenu.IsActive) return;
 
         PassDay();
+        DayChanged = false;
 
         _currentDay = new Day(0,0);
         _currentMoney = playerInventory.Wallet.Money;
@@ -52,8 +55,9 @@ public class DayManager : MonoBehaviour
 
     public void EndDay()
     {
-        endDayMenu.ChangeProfitText(_currentDay.Profit.ToString() + "J");
-        endDayMenu.ChangePlatesServedText(_currentDay.FoodServed.ToString() + "!");
+        DayChanged = true;
+        endDayMenu.ChangeProfitText(_currentDay.ProfitToString() + "J");
+        endDayMenu.ChangePlatesServedText(_currentDay.FoodServedToString() + "!");
 
         endDayMenu.OpenMenu();
     }

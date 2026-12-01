@@ -1,12 +1,15 @@
 using UnityEngine;
 using System.Collections.Generic;
+using Yarn.Unity;
 
 public class DialogueManager : MonoBehaviour
 {
     public static DialogueManager Instance { get; private set; }
     [SerializeField] private GameObject dialogueBox;
+    [SerializeField] private DialogueRunner dialogueRunner;
     private HashSet<NPC> _npcs;
     private NPC _currentNPC;
+    public DialogueRunner DialogueRunner => dialogueRunner;
 
     private void Awake()
     {
