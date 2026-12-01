@@ -39,7 +39,7 @@ public class UIInventory : MonoBehaviour, IMenu
     
     public void UpdateUI()
     {
-        for (int i = 0; i < inventorySlots.Count(); i++)
+        for (int i = 0; i < hotbarSlots.Count(); i++)
         {
             InventorySlot slot = inventory.GetItems[i];
             inventoryTexts[i].text = "";

@@ -11,8 +11,6 @@ public class InteractorDetector : MonoBehaviour
     [SerializeField] private TileDictionary tileDictionary;
     [Header("Target Settings")]
     [SerializeField] private Transform player;
-    [Header("Debug")]
-    [SerializeField] private DevKit dev;
     private Vector3Int _lastHighlightedCell;
     private Vector3Int _targetCell;
     private Highlight _lastTargetHighlight;

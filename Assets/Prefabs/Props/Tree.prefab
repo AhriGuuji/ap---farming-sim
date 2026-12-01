@@ -209,7 +209,7 @@ PolygonCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: -2}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0}
@@ -221,13 +221,20 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0.25, y: 0.9375}
-      - {x: -0.375, y: 0.9375}
-      - {x: -0.5625, y: 0.625}
-      - {x: -0.5625, y: 0}
-      - {x: 0.5, y: 0}
-      - {x: 0.5, y: 0.375}
-      - {x: 0.375, y: 0.875}
+    - - {x: 0.2330302, y: 0.8752775}
+      - {x: -0.35237366, y: 0.90356016}
+      - {x: -0.35320628, y: 0.63631344}
+      - {x: -0.5322004, y: 0.3642497}
+      - {x: -0.5059341, y: 0.16404152}
+      - {x: -0.38024408, y: 0.049784184}
+      - {x: -0.04585132, y: 0.060472965}
+      - {x: 0.059165984, y: 0.0638299}
+      - {x: 0.12625897, y: 0.065793514}
+      - {x: 0.3275808, y: 0.07933235}
+      - {x: 0.33595896, y: 0.3111124}
+      - {x: 0.28504962, y: 0.38631296}
+      - {x: 0.23536333, y: 0.60202885}
+      - {x: 0.22792873, y: 0.812778}
   m_UseDelaunayMesh: 1
 --- !u!1 &7521251406298839953
 GameObject:
@@ -346,7 +353,7 @@ Transform:
   m_GameObject: {fileID: 8150813747117060723}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -0.033, y: -1.938, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -399,7 +406,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 913784329
   m_SortingLayer: 2
-  m_SortingOrder: 0
+  m_SortingOrder: -1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -7488789955874818840, guid: 956962e8f838dbb4a9b5e3967151b66a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

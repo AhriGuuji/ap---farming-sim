@@ -16,7 +16,7 @@ public class TileDictionary : MonoBehaviour
 
     private const float HALF_TILE = 0.5f;
 
-    private void Start()
+    private void Awake()
     {
         interactables = new();
     }
