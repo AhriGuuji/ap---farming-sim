@@ -44,14 +44,20 @@ public class PlayerMovement : MonoBehaviour, IPausable
 
         if (_direction != Vector2.zero)
         {
-            animator.SetBool(isWalkingAnim, true);
+            if (animator != null)
+            {
+                animator.SetBool(isWalkingAnim, true);
 
-            animator.SetFloat(walkXAnim, _direction.x);
-            animator.SetFloat(walkYAnim, _direction.y);
+                animator.SetFloat(walkXAnim, _direction.x);
+                animator.SetFloat(walkYAnim, _direction.y);
+            }
         }
         else
         {
-            animator.SetBool(isWalkingAnim, false);
+            if (animator != null)
+            {
+                animator.SetBool(isWalkingAnim, false);
+            }
         }
 
         rigidBody.linearVelocity = targetVelocity;
@@ -80,13 +86,15 @@ public class PlayerMovement : MonoBehaviour, IPausable
     {
         enabled = false;
         rigidBody.linearVelocity = Vector2.zero;
-        animator.speed = 0;
+        if (animator != null)
+            animator.speed = 0;
     }
 
     public void Resume()
     {
         enabled = true;
-        animator.speed = 1;
+        if (animator != null)
+            animator.speed = 1;
     }
 
     private void OnDestroy()

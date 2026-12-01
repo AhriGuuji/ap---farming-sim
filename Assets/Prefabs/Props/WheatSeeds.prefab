@@ -110,8 +110,8 @@ MonoBehaviour:
   isCollected: 0
   targetPosition: {fileID: 8226640705181947353}
   jumpHeight: 1
-  daysToGrow: 5
-  daysToDie: 1
+  daysToGrow: 3
+  daysToDie: 2
   tool: {fileID: 11400000, guid: 590373ad6a0bc4948b099d89a5d20659, type: 2}
   stages:
   - {fileID: 5742753342842464514, guid: e1217891598451145a892c1725bac7cb, type: 3}
