@@ -65754,7 +65754,7 @@ MonoBehaviour:
   - {fileID: 1240091374}
   - {fileID: 1962642197}
   - {fileID: 627528368}
-  slotSprite: {fileID: -3860515135949180240, guid: 156627395e9098545ae562467639a01f, type: 3}
+  slotSprite: {fileID: 21300000, guid: acb037415bbca9d478d1a7bef418b920, type: 3}
 --- !u!114 &1775350616
 MonoBehaviour:
   m_ObjectHideFlags: 0
