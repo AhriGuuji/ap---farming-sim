@@ -36,6 +36,7 @@ public class DayManager : MonoBehaviour
         Instance = this;
 
         seeds = new HashSet<Seed>();
+        smashes = new HashSet<Smash>();
     }
 
     private void Start()
