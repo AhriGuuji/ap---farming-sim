@@ -62,7 +62,7 @@ public class PauseManager : MonoBehaviour
 
     public void MenuTogglePause()
     {
-        ExistOpenMenu = !ExistOpenMenu;
+        ExistOpenMenu = _otherMenus.Any(menu => menu.IsOpen());
 
         if(!ExistOpenMenu && !pauseMenu.activeSelf)
             IsPaused = !IsPaused;

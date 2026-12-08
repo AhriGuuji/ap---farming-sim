@@ -23,6 +23,8 @@ public class UIShop : MonoBehaviour, IMenu
 
     public event Action OnMenuChange;
 
+    public bool IsOpen() => buyMenu.activeSelf  || sellMenu.activeSelf ;
+
     private void Start()
     {
         _itemsToSell = new List<GameObject>();
@@ -124,7 +126,7 @@ public class UIShop : MonoBehaviour, IMenu
     {
         if (_canBuy && _canCraft)
         {
-            gameObject.SetActive(true);
+            target.SetActive(true);
         }
 
         _canBuy = false;

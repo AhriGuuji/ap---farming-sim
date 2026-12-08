@@ -10,6 +10,7 @@ public class UIEndDay : MonoBehaviour, IMenu
 
     public bool IsActive => endDayMenu.activeSelf;
     public event Action OnMenuChange;
+    public bool IsOpen() => endDayMenu.activeSelf;
 
     private void Start()
     {

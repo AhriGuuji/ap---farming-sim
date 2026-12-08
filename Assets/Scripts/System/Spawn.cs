@@ -8,6 +8,8 @@ public class Spawn : MonoBehaviour, IMenu
 
     public event Action OnMenuChange;
 
+    public bool IsOpen() => comfirmEndDayMenu.activeSelf ;
+
     private void Start()
     {
         PauseManager.Instance.RegisterMenu(this);

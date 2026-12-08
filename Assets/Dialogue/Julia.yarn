@@ -2,7 +2,6 @@
 tags: 
 position: -145,-144
 ---
-Julia: 
 Julia: Hey farmer! How are you? <<once>>
 Julia: Is there something that you need?
 <<once>>

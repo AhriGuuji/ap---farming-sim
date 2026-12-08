@@ -18,6 +18,8 @@ public class UIInventory : MonoBehaviour, IMenu
 
     public event Action OnMenuChange;
 
+    public bool IsOpen() => inventoryMenu.activeSelf ;
+
     private IEnumerator Start()
     {
         yield return new WaitForSeconds(0.1f);

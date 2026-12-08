@@ -2,7 +2,6 @@
 tags: 
 position: -145,-144
 ---
-NPC: 
 NPC: Hey farmer! How are you? <<once>>
 NPC: Is there something that you need?
 <<once>>

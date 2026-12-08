@@ -13,6 +13,8 @@ public class UICrafting : MonoBehaviour, IMenu
 
     public event Action OnMenuChange;
 
+    public bool IsOpen() => craftMenu.activeSelf ;
+
     public Craft SelectedCraft { get; private set; }
 
     //public event Action OnSelectCraft;
