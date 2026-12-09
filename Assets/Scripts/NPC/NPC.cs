@@ -6,9 +6,11 @@ public class NPC : MonoBehaviour, IInteractable
     [SerializeField] private NPCData nPCData;
     public event Action OnInteract;
     public event Action OnStoppingInteract;
+    private Relationship relationship;
 
     private void Start()
     {
+        relationship = new Relationship(nPCData);
         DialogueManager.Instance.RegisterNPC(this);
         DialogueManager.Instance.DialogueRunner.onDialogueComplete.AddListener(EndingChat);
     }
