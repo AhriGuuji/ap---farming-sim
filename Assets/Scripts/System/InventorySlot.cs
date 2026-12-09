@@ -1,5 +1,5 @@
 [System.Serializable]
-public struct InventorySlot
+public class InventorySlot
 {
     public Item Item { get; private set; }
     public int? Count { get; private set; }
