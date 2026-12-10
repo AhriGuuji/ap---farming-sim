@@ -200,6 +200,9 @@ namespace DPUtils.Systems.DateTime
 
         private void AdvanceDay()
         {
+            if (hour <= 2)
+                return;
+            
             day++;
 
             if (day > (Days)7)

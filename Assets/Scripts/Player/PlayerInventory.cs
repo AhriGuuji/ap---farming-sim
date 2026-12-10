@@ -5,7 +5,8 @@ using UnityEngine.InputSystem;
 
 public class PlayerInventory : MonoBehaviour
 {
-    [SerializeField] private int inventorySize;
+    [SerializeField] private int inventorySize = 24;
+    [SerializeField] private int hotbarSize = 9;
     [SerializeField] private string inputName;
     
     [Header("For Test Only")]
@@ -26,6 +27,8 @@ public class PlayerInventory : MonoBehaviour
     public List<InventorySlot> GetItems => _inventory.Items;
 
     public int SelectedIndex => _selectedIndex;
+    public int InventorySize => inventorySize;
+    public int HotbarSize => hotbarSize;
 
     private void Awake()
     {
@@ -71,12 +74,12 @@ public class PlayerInventory : MonoBehaviour
 
     public bool TryAddItem(ItemData itemData)
     {  
-        if (!_inventory.CheckAvailableSpace())
-            return false;
-
         var item = itemData is ToolData 
                     ? (Item)new ToolItem(itemData as ToolData) 
                     : new FarmingItem(itemData);
+
+        if (!_inventory.CheckAvailableSpace(item))
+            return false;
         
         bool passed = _inventory.AddItem(item);
         uiInventory.UpdateUI();

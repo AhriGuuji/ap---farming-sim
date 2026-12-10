@@ -26,7 +26,6 @@ public class InteractorDetector : MonoBehaviour
             Target = interactable;
             if (hit.TryGetComponent(out Highlight highlight))
             {
-                Debug.Log("Hi");
                 highlight.TurnHighlight(true);
                 _lastTargetHighlight = highlight;
             }

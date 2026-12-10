@@ -20,6 +20,7 @@ public class UIShop : MonoBehaviour, IMenu
     private bool _canBuy;
     private bool _canCraft;
     private int _lastSpent;
+    private Craft _currentCraft;
 
     public event Action OnMenuChange;
 
@@ -116,9 +117,12 @@ public class UIShop : MonoBehaviour, IMenu
             _canCraft = craft.CanCraft(inventory.GetItems.ToArray());
             if (!_canCraft)
             {
+                _currentCraft = null;
                 inventory.Wallet.Gain(_lastSpent);
                 _canBuy = false;
             }
+            else
+                _currentCraft = craft;
         }
     }
 
@@ -127,8 +131,11 @@ public class UIShop : MonoBehaviour, IMenu
         if (_canBuy && _canCraft)
         {
             target.SetActive(true);
+            foreach(Ingredient ingredient in _currentCraft.Recipe.Ingredients)
+                inventory.RemoveQuantityOfItems(ingredient.Quantity, ingredient.Item.FileCode);
         }
 
+        _currentCraft = null;
         _canBuy = false;
         _canCraft = false;
     }

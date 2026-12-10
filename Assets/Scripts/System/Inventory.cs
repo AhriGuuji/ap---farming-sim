@@ -81,8 +81,8 @@ public class Inventory
             return false;
         }
 
-        public bool CheckAvailableSpace()
+        public bool CheckAvailableSpace(Item received)
         {
-            return Items.Any(slot => slot == null || slot.Item == null);
+            return Items.Any(slot => slot == null || slot.Item == null || slot.Item == received);
         }
     }
