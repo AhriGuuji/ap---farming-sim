@@ -7,6 +7,6 @@ public class Highlight : MonoBehaviour
 
     public void TurnHighlight(bool turnOn)
     {
-        highlight.material = turnOn ? outlineMaterial : defaultMaterial;
+        highlight.sharedMaterial = turnOn ? outlineMaterial : defaultMaterial;
     }
 }

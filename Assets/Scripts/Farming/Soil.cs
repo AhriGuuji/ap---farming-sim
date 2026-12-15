@@ -36,7 +36,7 @@ public class Soil : IInteractable
         success = (item as ToolItem).ToolType switch
         {
             ToolType.Hoe        => TryPlow(),
-            ToolType.WateringCan => TryWater(),
+            ToolType.WateringCan => TryWater(item),
             ToolType.Seed       => TryPlant(),
             ToolType.StandSeed  => TryPlantWithStand(),
             ToolType.PlantStand => TryStand(),
@@ -72,14 +72,18 @@ public class Soil : IInteractable
         return false;
     }
 
-    private bool TryWater()
+    private bool TryWater(Item item)
     {
-        if (_isPlowed && !_isDamp)
-        {
-            _isDamp = true;
-            return true;
-        }
-        return false;
+        if (!_isPlowed || _isDamp)
+            return false;
+
+        /*if (item is not ToolItem tool || !tool.HasResource || !tool.Resource.CanSpend(10))
+            return false;
+
+        tool.Resource.SpendResource(10); FOR LATER*/
+        
+        _isDamp = true;
+        return true;
     }
 
     private bool TryPlant()

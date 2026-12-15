@@ -15,7 +15,7 @@ public class DayManager : MonoBehaviour
     [Range(0,1)] 
     [SerializeField] private float rainChance;
     [SerializeField] private HashSet<Seed> seeds;
-    [SerializeField] private HashSet<Smash> smashes;
+    [SerializeField] private List<Smash> smashes;
     [SerializeField] private TileDictionary tiles;
 
     public bool DayChanged { get; private set; }
@@ -36,7 +36,7 @@ public class DayManager : MonoBehaviour
         Instance = this;
 
         seeds = new HashSet<Seed>();
-        smashes = new HashSet<Smash>();
+        smashes = new List<Smash>();
     }
 
     private void Start()

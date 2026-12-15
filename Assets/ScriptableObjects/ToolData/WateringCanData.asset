@@ -21,3 +21,5 @@ MonoBehaviour:
   Prefab: {fileID: 0}
   UIPrefab: {fileID: 0}
   ToolType: 2
+  HasResource: 1
+  maxResourceCapacity: 100
