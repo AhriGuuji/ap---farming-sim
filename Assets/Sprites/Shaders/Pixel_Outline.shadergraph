@@ -880,7 +880,7 @@
     "m_ObjectId": "0272f56adcf641f78d70b483fec37fe7",
     "m_Title": "Outline Sample (-1, -1)",
     "m_Position": {
-        "x": -2134.0009765625,
+        "x": -2134.0,
         "y": 2454.0
     }
 }
@@ -898,7 +898,7 @@
     "m_Title": "Combine Texture and Outlines",
     "m_Position": {
         "x": 911.0,
-        "y": 547.9999389648438
+        "y": 548.0
     }
 }
 
@@ -1344,7 +1344,7 @@
     "m_Group": {
         "m_Id": ""
     },
-    "m_Name": "Outline Sample",
+    "m_Name": "Outline_Sample",
     "m_DrawState": {
         "m_Expanded": true,
         "m_Position": {
@@ -1495,7 +1495,7 @@
     "m_Title": "Outline Sample (0, -1)",
     "m_Position": {
         "x": -1123.0,
-        "y": 1915.0001220703125
+        "y": 1915.0
     }
 }
 
@@ -1505,7 +1505,7 @@
     "m_ObjectId": "2889e8a1bdc74109beb16278926473dd",
     "m_Title": "Combine Corner Outlines",
     "m_Position": {
-        "x": -1361.0009765625,
+        "x": -1361.0,
         "y": 2460.0
     }
 }
@@ -2278,7 +2278,7 @@
     "m_ObjectId": "4aef545f7b244b939d4047d069b398a9",
     "m_Title": "Outline Sample (1, -1)",
     "m_Position": {
-        "x": -2133.0009765625,
+        "x": -2133.0,
         "y": 2879.0
     }
 }
@@ -2373,8 +2373,8 @@
     "m_ObjectId": "51534124c2cd4e1db7d31b053da49562",
     "m_Title": "Outline Sample (1, 1)",
     "m_Position": {
-        "x": -2135.000732421875,
-        "y": 2030.000244140625
+        "x": -2135.0,
+        "y": 2030.0
     }
 }
 
@@ -2478,7 +2478,7 @@
     "m_Group": {
         "m_Id": ""
     },
-    "m_Name": "Outline Sample",
+    "m_Name": "Outline_Sample",
     "m_DrawState": {
         "m_Expanded": true,
         "m_Position": {
@@ -2780,7 +2780,7 @@
     "m_Group": {
         "m_Id": ""
     },
-    "m_Name": "Outline Sample",
+    "m_Name": "Outline_Sample",
     "m_DrawState": {
         "m_Expanded": true,
         "m_Position": {
@@ -3533,7 +3533,7 @@
     "m_Group": {
         "m_Id": ""
     },
-    "m_Name": "Outline Sample",
+    "m_Name": "Outline_Sample",
     "m_DrawState": {
         "m_Expanded": true,
         "m_Position": {
@@ -3864,7 +3864,7 @@
     "m_ObjectId": "a9c6c4be2b0f44beb238934174cea1b7",
     "m_Title": "Outline Sample (-1, 0)",
     "m_Position": {
-        "x": -1119.9996337890625,
+        "x": -1120.0,
         "y": 1061.0
     }
 }
@@ -4130,7 +4130,7 @@
     "m_Group": {
         "m_Id": ""
     },
-    "m_Name": "Outline Sample",
+    "m_Name": "Outline_Sample",
     "m_DrawState": {
         "m_Expanded": true,
         "m_Position": {
@@ -4188,7 +4188,7 @@
     "m_Group": {
         "m_Id": ""
     },
-    "m_Name": "Outline Sample",
+    "m_Name": "Outline_Sample",
     "m_DrawState": {
         "m_Expanded": true,
         "m_Position": {
@@ -4259,7 +4259,7 @@
     "m_Title": "Outline Sample (0, 1)",
     "m_Position": {
         "x": -1123.0,
-        "y": 1472.0001220703125
+        "y": 1472.0
     }
 }
 
@@ -4452,7 +4452,7 @@
     "m_Title": "Combine Outlines",
     "m_Position": {
         "x": -411.0,
-        "y": 1187.0001220703125
+        "y": 1187.0
     }
 }
 
@@ -5398,7 +5398,7 @@
     "m_Group": {
         "m_Id": ""
     },
-    "m_Name": "Outline Sample",
+    "m_Name": "Outline_Sample",
     "m_DrawState": {
         "m_Expanded": true,
         "m_Position": {
@@ -5456,7 +5456,7 @@
     "m_Group": {
         "m_Id": ""
     },
-    "m_Name": "Outline Sample",
+    "m_Name": "Outline_Sample",
     "m_DrawState": {
         "m_Expanded": true,
         "m_Position": {

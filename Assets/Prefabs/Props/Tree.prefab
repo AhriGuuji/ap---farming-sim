@@ -218,7 +218,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Highlight
   highlight: {fileID: 7936493145104529765}
-  outlineMaterial: {fileID: -876546973899608171, guid: 4143e395fdf5d144fbb47a6e3ed05d7e, type: 3}
+  outlineMaterial: {fileID: 2100000, guid: a5f9764657fae1244b90468d2c361320, type: 2}
   defaultMaterial: {fileID: 2100000, guid: d831b9986f8e0634cab2a7f549ffdaa5, type: 2}
 --- !u!1 &7521251406298839953
 GameObject:
