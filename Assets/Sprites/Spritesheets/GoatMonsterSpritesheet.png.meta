@@ -210,8 +210,8 @@ TextureImporter:
       name: GoatMonsterSpritesheet_3
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
+        x: 96
+        y: 32
         width: 32
         height: 32
       alignment: 7
@@ -232,8 +232,8 @@ TextureImporter:
       name: GoatMonsterSpritesheet_4
       rect:
         serializedVersion: 2
-        x: 32
-        y: 0
+        x: 128
+        y: 32
         width: 32
         height: 32
       alignment: 7
@@ -254,8 +254,8 @@ TextureImporter:
       name: GoatMonsterSpritesheet_5
       rect:
         serializedVersion: 2
-        x: 64
-        y: 0
+        x: 160
+        y: 32
         width: 32
         height: 32
       alignment: 7
@@ -276,6 +276,72 @@ TextureImporter:
       name: GoatMonsterSpritesheet_6
       rect:
         serializedVersion: 2
+        x: 0
+        y: 0
+        width: 32
+        height: 32
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6abef80301cdd0646aa04171d7272237
+      internalID: -552939359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoatMonsterSpritesheet_7
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 32
+        height: 32
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 693ec92ee864c614a9701c7c27b1851f
+      internalID: 1289069251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoatMonsterSpritesheet_8
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 32
+        height: 32
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d335c9a049ecb748b0f3c6818685f5a
+      internalID: -1423608103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GoatMonsterSpritesheet_9
+      rect:
+        serializedVersion: 2
         x: 96
         y: 0
         width: 32
@@ -288,14 +354,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6d96c84a94509fd498c68b80b96a2b37
-      internalID: -552939359
+      spriteID: 76179e5cde67fd643a3c41b87634be29
+      internalID: -1508810946
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GoatMonsterSpritesheet_7
+      name: GoatMonsterSpritesheet_10
       rect:
         serializedVersion: 2
         x: 128
@@ -310,14 +376,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d1d0388744476194f83e7a01d57c07bd
-      internalID: 1289069251
+      spriteID: 67d99f47ae7e0ff46a3cf126eb587d7e
+      internalID: 1367747204
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GoatMonsterSpritesheet_8
+      name: GoatMonsterSpritesheet_11
       rect:
         serializedVersion: 2
         x: 160
@@ -332,8 +398,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3e144de642e36fe498c83219faa13b0c
-      internalID: -1423608103
+      spriteID: 7a04a1662dffcf3449b421425326648b
+      internalID: -1538778440
       vertices: []
       indices: 
       edges: []
@@ -356,6 +422,8 @@ TextureImporter:
     nameFileIdTable:
       GoatMonsterSpritesheet_0: 6556173130671044980
       GoatMonsterSpritesheet_1: -8150306444238410566
+      GoatMonsterSpritesheet_10: 1367747204
+      GoatMonsterSpritesheet_11: -1538778440
       GoatMonsterSpritesheet_2: -7509995724587058885
       GoatMonsterSpritesheet_3: 1028339704867153619
       GoatMonsterSpritesheet_4: -7536315958283802614
@@ -363,6 +431,7 @@ TextureImporter:
       GoatMonsterSpritesheet_6: -552939359
       GoatMonsterSpritesheet_7: 1289069251
       GoatMonsterSpritesheet_8: -1423608103
+      GoatMonsterSpritesheet_9: -1508810946
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
