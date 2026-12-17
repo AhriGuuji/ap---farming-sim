@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 using System.Collections.Generic;
 using System.Linq;
 using System;
+using Unity.VisualScripting;
 
 public class PauseManager : MonoBehaviour
 {
@@ -11,7 +12,7 @@ public class PauseManager : MonoBehaviour
     private readonly HashSet<IPausable> _pausables = new HashSet<IPausable>();
     private readonly HashSet<IMenu> _otherMenus = new HashSet<IMenu>();
     public bool IsPaused { get; private set; }
-    public bool ExistOpenMenu { get; private set; }
+    public bool ExistOpenMenu => _otherMenus.Any(m => m.IsOpen());
 
     [SerializeField] private string pauseActionName = "Pause";
     [SerializeField] private GameObject pauseMenu;
@@ -22,13 +23,12 @@ public class PauseManager : MonoBehaviour
         // Singleton setup
         if (Instance != null && Instance != this) 
         {
-            Destroy(gameObject);
+            Destroy(this);
             return;
         }
         Instance = this;
-        
-        _pauseInput = InputSystem.actions.FindAction(pauseActionName);
-        ExistOpenMenu = false;
+
+        _pauseInput = InputSystem.actions?.FindAction(pauseActionName);
     }
 
     private void Start()
@@ -37,8 +37,21 @@ public class PauseManager : MonoBehaviour
             DayManager.Instance.OnDayEnd += ForceToCloseAllMenus;
     }
 
-    private void OnEnable() => _pauseInput.performed += OnPauseInput;
-    private void OnDisable() => _pauseInput.performed -= OnPauseInput;
+    private void OnEnable() 
+    {
+        if (_pauseInput != null) _pauseInput.performed += OnPauseInput;
+    }
+    private void OnDisable()
+    {
+        if (_pauseInput != null) _pauseInput.performed -= OnPauseInput;
+    }
+
+    private void OnDestroy()
+    {
+        if (DayManager.Instance != null)
+            DayManager.Instance.OnDayEnd -= ForceToCloseAllMenus;
+        if (Instance == this) Instance = null;
+    }
 
     private void OnPauseInput(InputAction.CallbackContext context)
     {
@@ -48,32 +61,24 @@ public class PauseManager : MonoBehaviour
     public void TogglePause()
     {
         if (ExistOpenMenu) return;
-
-        IsPaused = !IsPaused;
-
-        foreach (IPausable pausable in _pausables)
-        {
-            if (IsPaused) pausable.Pause();
-            else          pausable.Resume();
-        }
-
-        pauseMenu.SetActive(IsPaused);
+        SetPaused(!IsPaused);
     }
 
     public void MenuTogglePause()
     {
-        ExistOpenMenu = _otherMenus.Any(menu => menu.IsOpen());
+        if (ExistOpenMenu) SetPaused(true);
+        else if (!pauseMenu.activeSelf) SetPaused(false);
+    }
 
-        if(!ExistOpenMenu && !pauseMenu.activeSelf)
-            IsPaused = !IsPaused;
-        else
-            IsPaused = true;
-
-        foreach (IPausable pausable in _pausables)
+    private void SetPaused(bool paused)
+    {
+        if (IsPaused == paused) return;
+        IsPaused = paused;
+        foreach (IPausable p in _pausables.ToArray())
         {
-            if (IsPaused) pausable.Pause();
-            else          pausable.Resume();
+            if (paused) p.Pause(); else p.Resume();
         }
+        if (!ExistOpenMenu) pauseMenu.SetActive(paused);
     }
 
     public void Register(IPausable pausable)
@@ -94,24 +99,23 @@ public class PauseManager : MonoBehaviour
     public void RegisterMenu(IMenu menu)
     {
         if (menu == null) return;
-
-        menu.OnMenuChange += MenuTogglePause;
-        
-        _otherMenus.Add(menu);
+        if (_otherMenus.Add(menu))
+            menu.OnMenuChange += MenuTogglePause;
     }
 
     public void UnregisterMenu(IMenu menu)
     {
         if (menu == null) return;
+        menu.OnMenuChange -= MenuTogglePause;
         _otherMenus.Remove(menu);
     }
 
     private void ForceToCloseAllMenus()
     {
-        foreach (IMenu menu in _otherMenus)
+        foreach (IMenu menu in _otherMenus.ToArray())
         {
             menu.CloseMenu();
         }
-        IsPaused = false;
+        if (IsPaused) SetPaused(false);
     }
 }

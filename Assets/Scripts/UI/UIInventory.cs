@@ -29,8 +29,8 @@ public class UIInventory : MonoBehaviour, IMenu
 
     public void OpenMenu()
     {
-        OnMenuChange?.Invoke();
         inventoryMenu.SetActive(true);
+        OnMenuChange?.Invoke();
     }
 
     public void CloseMenu()
