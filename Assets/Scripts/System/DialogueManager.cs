@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using Yarn.Unity;
+using System;
 
 public class DialogueManager : MonoBehaviour
 {
@@ -13,12 +14,15 @@ public class DialogueManager : MonoBehaviour
 
     private void Awake()
     {
+        DontDestroyOnLoad(gameObject);
+
         if (Instance != null && Instance != this) 
         {
             Destroy(gameObject);
             return;
         }
         Instance = this;
+        Debug.Log(name + ": Hi I started!!");
 
         _npcs = new();
     }
@@ -52,5 +56,10 @@ public class DialogueManager : MonoBehaviour
     public void ResumeDialogue()
     {
         _currentNPC?.RunDialogue();
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
     }
 }

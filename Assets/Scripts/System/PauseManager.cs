@@ -2,8 +2,6 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
 using System.Linq;
-using System;
-using Unity.VisualScripting;
 
 public class PauseManager : MonoBehaviour
 {
@@ -20,6 +18,8 @@ public class PauseManager : MonoBehaviour
 
     private void Awake()
     {
+        DontDestroyOnLoad(gameObject);
+
         // Singleton setup
         if (Instance != null && Instance != this) 
         {
@@ -27,6 +27,7 @@ public class PauseManager : MonoBehaviour
             return;
         }
         Instance = this;
+        Debug.Log(name + ": Hi I started!!");
 
         _pauseInput = InputSystem.actions?.FindAction(pauseActionName);
     }

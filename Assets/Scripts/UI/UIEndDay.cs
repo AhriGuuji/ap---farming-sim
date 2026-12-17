@@ -14,7 +14,14 @@ public class UIEndDay : MonoBehaviour, IMenu
 
     private void Start()
     {
-        PauseManager.Instance.RegisterMenu(this);
+        if (PauseManager.Instance != null)
+            PauseManager.Instance.RegisterMenu(this);
+    }
+
+    private void OnDestroy()
+    {
+        if (PauseManager.Instance != null)
+            PauseManager.Instance.UnregisterMenu(this);
     }
 
     private void Update()
@@ -42,6 +49,8 @@ public class UIEndDay : MonoBehaviour, IMenu
 
     public void OpenMenu()
     {
+        print(name + "!!!");
+        print(endDayMenu);
         endDayMenu.SetActive(true);
         OnMenuChange?.Invoke();
     }
