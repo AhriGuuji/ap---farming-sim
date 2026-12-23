@@ -73481,6 +73481,7 @@ MonoBehaviour:
   dropItem: {fileID: 11400000, guid: 128e84b2b72c4044da4b8452303d9951, type: 2}
   quantityOfDrops: 1
   smashNeeded: 3
+  dropPosition: {fileID: 0}
 --- !u!114 &6083834321338967291
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -73497,6 +73498,7 @@ MonoBehaviour:
   dropItem: {fileID: 11400000, guid: 128e84b2b72c4044da4b8452303d9951, type: 2}
   quantityOfDrops: 1
   smashNeeded: 3
+  dropPosition: {fileID: 0}
 --- !u!114 &6083834321674597640
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -73513,6 +73515,7 @@ MonoBehaviour:
   dropItem: {fileID: 11400000, guid: 128e84b2b72c4044da4b8452303d9951, type: 2}
   quantityOfDrops: 1
   smashNeeded: 3
+  dropPosition: {fileID: 0}
 --- !u!1 &6401697372568182696
 GameObject:
   m_ObjectHideFlags: 0
