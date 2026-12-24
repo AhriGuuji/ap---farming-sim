@@ -46030,7 +46030,7 @@ RectTransform:
   m_GameObject: {fileID: 675013338}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 6, y: 6, z: 6}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1387280051}
@@ -69256,7 +69256,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1928585395
 RectTransform:
   m_ObjectHideFlags: 0
@@ -73441,6 +73441,7 @@ MonoBehaviour:
   dropItem: {fileID: 11400000, guid: 128e84b2b72c4044da4b8452303d9951, type: 2}
   quantityOfDrops: 1
   smashNeeded: 3
+  dropPosition: {fileID: 0}
 --- !u!114 &6083834321338967291
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -73457,6 +73458,7 @@ MonoBehaviour:
   dropItem: {fileID: 11400000, guid: 128e84b2b72c4044da4b8452303d9951, type: 2}
   quantityOfDrops: 1
   smashNeeded: 3
+  dropPosition: {fileID: 0}
 --- !u!114 &6083834321674597640
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -73473,6 +73475,7 @@ MonoBehaviour:
   dropItem: {fileID: 11400000, guid: 128e84b2b72c4044da4b8452303d9951, type: 2}
   quantityOfDrops: 1
   smashNeeded: 3
+  dropPosition: {fileID: 0}
 --- !u!1 &6401697372568182696
 GameObject:
   m_ObjectHideFlags: 0
