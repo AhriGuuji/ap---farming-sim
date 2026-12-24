@@ -12,7 +12,8 @@ public class Spawn : MonoBehaviour, IMenu
 
     private void Start()
     {
-        PauseManager.Instance.RegisterMenu(this);
+        if (PauseManager.Instance != null)
+            PauseManager.Instance.RegisterMenu(this);
     }
 
     private void OnDestroy()

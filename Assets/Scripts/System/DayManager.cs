@@ -28,6 +28,8 @@ public class DayManager : MonoBehaviour
 
     private void Awake()
     {
+        DontDestroyOnLoad(gameObject);
+
         if (Instance != null && Instance != this) 
         {
             Destroy(gameObject);
@@ -37,6 +39,8 @@ public class DayManager : MonoBehaviour
 
         seeds = new HashSet<Seed>();
         smashes = new List<Smash>();
+
+        Debug.Log(name + ": Hi I started!!");
     }
 
     private void Start()
@@ -47,6 +51,19 @@ public class DayManager : MonoBehaviour
 
         StartNewDay();
     }
+
+    private void OnDestroy()
+        {
+            TimeManager.OnDayChanged -= EndDay;
+
+            if (playerInventory != null)
+                playerInventory.Wallet.OnMoneyChange -= UpdateProfit;
+
+            if (endDayMenu != null)
+                endDayMenu.OnMenuChange -= StartNewDay;
+
+            if (Instance == this) Instance = null;
+        }
 
     private void StartNewDay()
     {
@@ -125,4 +142,5 @@ public class DayManager : MonoBehaviour
     {
         smashes.Remove(smash);
     }
+
 }

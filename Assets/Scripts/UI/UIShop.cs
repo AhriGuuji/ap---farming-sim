@@ -29,7 +29,14 @@ public class UIShop : MonoBehaviour, IMenu
     private void Start()
     {
         _itemsToSell = new List<GameObject>();
-        PauseManager.Instance.RegisterMenu(this);
+        if (PauseManager.Instance != null)
+            PauseManager.Instance.RegisterMenu(this);
+    }
+
+    private void OnDestroy()
+    {
+        if (PauseManager.Instance != null)
+            PauseManager.Instance.UnregisterMenu(this);
     }
 
     public void OpenMenu()

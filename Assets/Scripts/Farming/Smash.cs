@@ -7,6 +7,8 @@ public class Smash : MonoBehaviour, IInteractable
     [SerializeField] private ItemData dropItem;
     [SerializeField] private int quantityOfDrops = 1;
     [SerializeField] private int smashNeeded = 3;
+    [Header("Optional")]
+    [SerializeField] private Transform dropPosition;
     private int _smashCount = 0;
 
     public event Action OnInteract;
@@ -44,7 +46,10 @@ public class Smash : MonoBehaviour, IInteractable
                     GameObject drop = Instantiate(dropItem.Prefab, transform.position, Quaternion.identity);
                     Drop dropComponent = drop.GetComponent<Drop>(); 
                     dropComponent.EnableCollect();
-                    dropComponent.DropItem();
+                    if (dropPosition == null)
+                        dropComponent.DropItem();
+                    else
+                        dropComponent.DropItem(dropPosition.localPosition);
                 }
                 gameObject.SetActive(false);
             }

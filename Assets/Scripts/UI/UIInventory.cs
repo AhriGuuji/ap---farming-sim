@@ -23,14 +23,21 @@ public class UIInventory : MonoBehaviour, IMenu
     private IEnumerator Start()
     {
         yield return new WaitForSeconds(0.1f);
-        PauseManager.Instance.RegisterMenu(this);
+        if (PauseManager.Instance != null)
+            PauseManager.Instance.RegisterMenu(this);
         UpdateUI();
+    }
+
+    private void OnDestroy()
+    {
+        if (PauseManager.Instance != null)
+            PauseManager.Instance.UnregisterMenu(this);
     }
 
     public void OpenMenu()
     {
-        OnMenuChange?.Invoke();
         inventoryMenu.SetActive(true);
+        OnMenuChange?.Invoke();
     }
 
     public void CloseMenu()

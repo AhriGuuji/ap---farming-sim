@@ -22,7 +22,14 @@ public class UICrafting : MonoBehaviour, IMenu
     private void Start()
     {
         validateButton.interactable = false;
-        PauseManager.Instance.RegisterMenu(this);
+        if (PauseManager.Instance != null)
+            PauseManager.Instance.RegisterMenu(this);
+    }
+
+    private void OnDestroy()
+    {
+        if (PauseManager.Instance != null)
+            PauseManager.Instance.UnregisterMenu(this);
     }
 
     public void OpenMenu()

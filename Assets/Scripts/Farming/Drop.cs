@@ -10,10 +10,10 @@ public class Drop : MonoBehaviour
     public ItemData Item => item;
     public bool IsCollected => isCollected;
 
-    public void DropItem()
+    public void DropItem(Vector3? position = null)
     {
         Vector3 startPos = transform.position;
-        Vector3 endPos = targetPosition.position; // Target ground position
+        Vector3 endPos = position == null ? targetPosition.localPosition : (Vector3)position; // Target ground position
         Vector3 midPos = (startPos + endPos) / 2 + Vector3.up * jumpHeight; // Apex
 
         iTween.MoveTo(gameObject, iTween.Hash(
