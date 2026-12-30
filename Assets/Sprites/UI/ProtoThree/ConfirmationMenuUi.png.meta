@@ -1,13 +1,10 @@
 fileFormatVersion: 2
-guid: b141f927b85fdfa4fa5bc957517988a0
+guid: 2ca520aaed622ec4280d1cc4e9f37885
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4415566167486092859
-    second: EndOne_0
-  - first:
-      213: -4507719647370804098
-    second: EndOne_1
+      213: 1788688451830581636
+    second: EndOfDayUi_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -129,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: EndOne_0
+      name: EndOfDayUi_0
       rect:
         serializedVersion: 2
-        x: 186
-        y: 685
-        width: 517
-        height: 249
+        x: 30
+        y: 0
+        width: 260
+        height: 180
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -144,30 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5c922c027f1c8b2c0800000000000000
-      internalID: -4415566167486092859
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: EndOne_1
-      rect:
-        serializedVersion: 2
-        x: 246
-        y: 125
-        width: 392
-        height: 491
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e740a671ddc5171c0800000000000000
-      internalID: -4507719647370804098
+      spriteID: 48984398ba2b2d810800000000000000
+      internalID: 1788688451830581636
       vertices: []
       indices: 
       edges: []
@@ -186,8 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      EndOne_0: -4415566167486092859
-      EndOne_1: -4507719647370804098
+      EndOfDayUi_0: 1788688451830581636
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
