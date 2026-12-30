@@ -52254,6 +52254,7 @@ GameObject:
   - component: {fileID: 1049251374}
   - component: {fileID: 1049251376}
   - component: {fileID: 1049251375}
+  - component: {fileID: 1049251377}
   m_Layer: 5
   m_Name: EndDayMenu
   m_TagString: Untagged
@@ -52301,7 +52302,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 108d5ce722c77ff42ae7c44f65dbfb6b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a1c168f01771cbb49b02eb1ec8d6a659, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -52319,6 +52320,28 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1049251373}
   m_CullTransparentMesh: 1
+--- !u!95 &1049251377
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1049251373}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: a91fbadae71b20b419d364dad91e0943, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1063382503
 GameObject:
   m_ObjectHideFlags: 0
