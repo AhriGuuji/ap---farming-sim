@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 7c06f008f26b3d1499a9c57add3e07ce
+guid: 9e103ff450c0c9943ad320cc5cf8b8ba
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7249434164337467651
-    second: Inventory8_0
+      213: 8421296047068351614
+    second: FireTwo_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Inventory8_0
+      name: FireTwo_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 12
-        height: 12
+        width: 10
+        height: 10
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: dfe95146906d46b90800000000000000
-      internalID: -7249434164337467651
+      spriteID: e7c09e903247ed470800000000000000
+      internalID: 8421296047068351614
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Inventory8_0: -7249434164337467651
+      FireTwo_0: 8421296047068351614
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

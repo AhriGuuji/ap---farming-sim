@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 39181702e18f485498b365f1cfd7b513
+guid: fe97db873d401b64381b8bf00eb99b3c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6429812289845007154
-    second: Inventory4_0
+      213: -7909816364910153968
+    second: WalletUI_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Inventory4_0
+      name: WalletUI_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 12
-        height: 12
+        width: 43
+        height: 21
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ecce85bf9c7b4c6a0800000000000000
-      internalID: -6429812289845007154
+      spriteID: 01f65f29cefaa3290800000000000000
+      internalID: -7909816364910153968
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Inventory4_0: -6429812289845007154
+      WalletUI_0: -7909816364910153968
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
