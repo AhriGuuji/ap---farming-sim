@@ -1767,7 +1767,7 @@ RectTransform:
   m_GameObject: {fileID: 122792553}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.21, y: 0.21, z: 0.21}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 2092338063}
@@ -6352,7 +6352,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2012242565}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 0.40215218}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
@@ -46607,7 +46607,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -0.000045776}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0.0001, y: 259.7}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &726159450
@@ -62584,7 +62584,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0.000015258789}
   m_SizeDelta: {x: 0.0001, y: 259.7}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1427888864
@@ -67572,8 +67572,8 @@ RectTransform:
   m_GameObject: {fileID: 1821589621}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 307839305}
   - {fileID: 1690250130}
@@ -67582,7 +67582,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -24.0675, y: 14.5675}
+  m_AnchoredPosition: {x: 0.5, y: -1.2}
   m_SizeDelta: {x: 700, y: 320}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1832249755
@@ -71183,7 +71183,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 131207090}
   m_Direction: 3
   m_Value: 0
-  m_Size: 1
+  m_Size: 0.5978478
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
